@@ -128,3 +128,16 @@ mark.right-ans { background: #bff0cf; color: #1f7a4a; } mark.wrong-ans { backgro
 .chip small { display: block; font-size: .5em; font-weight: 400; opacity: .7; }
 .rec { display: flex; gap: 10px; justify-content: center; align-items: center; flex-wrap: wrap; }
 .rec .btn { font-size: .9em; padding: 8px 20px; }
+
+/* 문법 레슨 (grammar.js) */
+.gram .gh { text-align: center; margin: 0; font-size: 1.6em; } .gram .gnote { text-align: center; margin: 0; opacity: .8; line-height: 1.5; }
+.gram .grows { display: flex; flex-direction: column; gap: 10px; }
+.gram .grow { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 14px; text-align: left; border-radius: 20px; padding: 12px 18px; box-shadow: 0 4px 0 rgba(0,0,0,.1); background: #fff; }
+.gram .grow.c0 { background: #ffe3e3; } .gram .grow.c1 { background: #dff7e6; } .gram .grow.c2 { background: #dbeaff; }
+.gram .gl { flex: 1 1 100%; font-size: .9em; opacity: .7; font-weight: 700; }
+.gram .gf { font-size: 1.7em; font-weight: 800; } .gram .gex { font-size: 1.15em; font-weight: 700; flex: 1 1 14em; }
+.gram .grow small { flex: 1 1 100%; opacity: .6; }
+.gram mark { background: #ffe27a; border-radius: 8px; padding: 0 6px; }
+.gram .sopts { display: flex; flex-direction: column; gap: 12px; align-items: stretch; }
+.gram .opt.wide { font-size: 1.3em; min-width: 0; padding: 14px 20px; text-align: center; }
+.gram .tag { background: #fff; border-radius: 99px; padding: 2px 12px; margin-left: 6px; }

@@ -25,4 +25,16 @@ const COURSES = [
     cover: "courses/readinggate/img/mimi.png",
     color: "#ffb86b",
   },
+  {
+    id: "grammar-be-have",
+    type: "grammar",                     // grammar = 문법 레슨 교재
+    grade: "초등 1학년",
+    subject: "영어 문법",
+    title: "문법 친구들 (be · have)",
+    en: "Grammar Friends",
+    desc: "am · is · are 와 have · has 가 주어 따라 바뀌는 것, 부정문(not · don't · doesn't), 의문문(Is · Are · Do · Does)을 리딩게이트 문장으로 익혀요.",
+    lessons: 7,
+    cover: "courses/grammar-be-have/img/mimi.png",
+    color: "#7bd88f",
+  },
 ];

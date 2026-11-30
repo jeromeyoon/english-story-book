@@ -8,9 +8,9 @@ const fs = require("fs"), cp = require("child_process"), os = require("os"), pat
 const ID = process.argv[2] || "opposites-g1", C = `courses/${ID}`, OUT = `${C}/audio`;
 const hasStory = fs.existsSync(`${C}/story.js`);   // 동화 교재(PAIRS/STORIES) 또는 날짜별 문장 교재(DAYS)
 const src = fs.readFileSync(`${C}/data.js`, "utf8") + (hasStory ? fs.readFileSync(`${C}/story.js`, "utf8") : "") +
-  ";module.exports={PAIRS:typeof PAIRS==='undefined'?[]:PAIRS,STORIES:typeof STORIES==='undefined'?[]:STORIES,DAYS:typeof DAYS==='undefined'?[]:DAYS}";
+  ";module.exports={PAIRS:typeof PAIRS==='undefined'?[]:PAIRS,STORIES:typeof STORIES==='undefined'?[]:STORIES,DAYS:typeof DAYS==='undefined'?[]:DAYS,TEXTS:typeof GRAM==='undefined'?[]:GRAM.texts()}";
 const m = { exports: {} }; new Function("module", src)(m);
-const { PAIRS, STORIES, DAYS } = m.exports;
+const { PAIRS, STORIES, DAYS, TEXTS } = m.exports;
 const slug = t => t.toLowerCase().replace(/___/g, " blank ").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); // app.js 와 같은 규칙
 const blank = side => side.s.replace(new RegExp(side.w[0], "i"), "___");
 // 목소리: 엄마·진행(기본)=af_heart, 아이(Mimi)=af_heart 를 15% 높인 소리. 바꾸려면 아래를 고치고 audio/ 의 해당 파일을 지운 뒤 다시 실행
@@ -37,6 +37,7 @@ for (const D of DAYS) for (const x of D.sentences) {
   for (const sw of x.swap || []) for (const alt of sw.alts) texts.add(x.en.replace(new RegExp("\\b" + sw.w + "\\b", "i"), alt.w));   // 단어 바꿔 말하기 문장
   x.en.split(/\s+/).map(w => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "")).filter(Boolean).forEach(w => texts.add(w));
 }
+TEXTS.forEach(t => texts.add(t));   // 문법 교재(GRAM): 문장 + 짧은 대답 + 낱말
 fs.mkdirSync(OUT, { recursive: true });
 const keys = []; let made = 0;
 const SLOW = { ...VOICES.default, speed: 0.65 };

@@ -1,0 +1,197 @@
+/* 문법 레슨 — 규칙 보기 → 듣기 → 빈칸 → (문장 바꾸기) → (짧은 대답) → 순서 맞추기. 레슨 데이터는 courses/<id>/data.js 의 GRAM */
+(() => {
+  const BASE = window.COURSE_BASE, KEY = "oq:" + window.COURSE_ID;
+  const { speak, beep } = window.Sound;
+  const app = document.getElementById("app"); app.classList.add("daily", "gram");
+  const back = document.getElementById("back"), title = document.getElementById("title");
+  const { LESSONS, byId, parts, en, blank, ko, wrong, wrongAns, tokens } = GRAM;
+
+  const store = {
+    get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
+    set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
+  };
+  const state = () => { const s = store.get(); s.lessons = s.lessons || {}; return s; };
+  const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
+  const stars = (n, max = 3) => "⭐".repeat(n) + "<span class='dim'>" + "☆".repeat(max - n) + "</span>";
+  const LABEL = { form: "문장", neg: "~이 아니에요 (부정문)", q: "~예요? (의문문)" };
+
+  const scene = (it, color) => it.scene
+    ? `<div class="scene big" style="--c:${color}"><span class="emo">${it.emoji}</span><img alt="" src="${BASE}img/story/${it.id}.jpg" onerror="this.parentNode.classList.add('fb');this.remove()"></div>`
+    : `<div class="scene big fb" style="--c:${color}"><span class="emo">${it.emoji}</span></div>`;
+  const mimi = (mood = "") => `<span class="pic mimi ${mood}"><span class="emo">🐰</span><img alt="" src="${BASE}img/mimi${mood ? "-" + mood : ""}.png" onerror="this.parentNode.classList.add('fb');this.remove()"></span>`;
+  // 바뀌는 말(am/is/are, has/have, Do/Does …)에 색을 칠한 문장
+  const marked = (it, kind) => { const P = parts(it, kind); return [esc(P.pre), `<mark>${esc(P.ans)}</mark>`, esc(P.post)].filter(Boolean).join(" ") + P.end; };
+
+  let backFn = null, timers = [];
+  const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
+  const show = (html, { t = window.COURSE.title, onBack = null } = {}) => {
+    timers.forEach(clearTimeout); timers = [];
+    app.innerHTML = html; title.textContent = t; backFn = onBack;
+    back.style.visibility = onBack ? "visible" : "hidden"; app.scrollTop = 0;
+  };
+  back.addEventListener("click", () => backFn && backFn());
+  const on = (sel, fn) => app.querySelectorAll(sel).forEach((el) => el.addEventListener("click", () => fn(el)));
+  const bar = (i, n) => `<div class="progress"><i style="width:${Math.round(i / n * 100)}%"></i></div>`;
+
+  function home() {
+    const s = state(), next = LESSONS.find((L) => !s.lessons[L.id]);
+    show(`
+      <section class="hero">${mimi()}<div class="hello"><h2>Grammar Friends</h2><p>be 와 have 를 놀이처럼 익혀요 🎈</p></div></section>
+      <div class="grid units">${LESSONS.map((L, n) => `
+        <button class="card unit" data-l="${L.id}" style="--c:${L.color}">
+          ${next && next.id === L.id ? '<em class="today">다음 차례</em>' : ""}
+          <span class="big-emoji">${L.emoji}</span>
+          <b>${n + 1}. ${esc(L.title)}</b><span>${esc(L.ko)}</span>
+          <span class="stars">${stars((s.lessons[L.id] || {}).stars || 0)}</span>
+        </button>`).join("")}</div>`, { onBack: () => { location.href = "index.html"; } });
+    on("[data-l]", (el) => startLesson(el.dataset.l));
+  }
+
+  function run(steps, onDone) {
+    let i = 0, mist = 0;
+    const ctx = { miss() { mist++; }, next() { i++; go(); }, pos: () => [i, steps.length], back: () => home() };
+    function go() { if (i >= steps.length) return onDone(mist); steps[i].f(steps[i].x, ctx); }
+    go();
+  }
+  const name0 = () => title.textContent;
+  const feedback = (ctx, el, ok, okFn) => { if (ok) { el.classList.add("good"); beep(true); okFn(); } else { ctx.miss(); el.classList.add("bad"); beep(false); } };
+
+  // 규칙 보기: 줄을 누르면 예문을 읽어 줘요
+  function sRule(L, ctx) {
+    show(`<div class="book"><div class="step">📘 규칙 보기</div>
+      <h2 class="gh">${esc(L.title)}</h2><p class="gnote">${esc(L.note)}</p>
+      <div class="grows">${L.rows.map((r, n) => { const it = byId[r.id], short = r.k === "yes" || r.k === "no";
+        return `<button class="grow c${r.c}" data-r="${n}"><span class="gl">${esc(r.l)}</span>
+          <span class="gf">${short ? esc(en(it, r.k)) : esc(parts(it, r.k).ans) + (r.k === "q" ? " … ?" : "")}</span>
+          ${short ? "" : `<span class="gex">${marked(it, r.k)}</span><small>${esc(ko(it, r.k))}</small>`}</button>`; }).join("")}</div>
+      <div class="opts"><button class="btn good big" id="go">알았어요! ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
+    on("[data-r]", (el) => { const r = L.rows[+el.dataset.r]; speak([en(byId[r.id], r.k)]); });
+    on("#go", () => ctx.next());
+  }
+
+  // 듣고 따라 말하기
+  function sListen({ it, kind, color }, ctx) {
+    const [i, tot] = ctx.pos(); let heard = 0;
+    show(`${bar(i, tot)}<div class="book">${scene(it, color)}<div class="step">🎧 듣고 따라 말해요</div>
+      <p class="sent">${marked(it, kind)}</p><p class="ko">${esc(ko(it, kind))}</p>
+      <div class="opts"><button class="btn" id="p1">🔊 듣기</button></div>
+      <div class="opts"><button class="btn good big" id="said">따라 말했어요</button></div></div>`, { t: name0(), onBack: ctx.back });
+    const hear = () => speak([en(it, kind)]);
+    on("#p1", hear); on("#said", () => { beep(true); heard++; ctx.next(); }); later(hear, 250);
+  }
+
+  // 빈칸 고르기
+  function sPick({ it, kind, color }, ctx) {
+    const [i, tot] = ctx.pos(), P = parts(it, kind);
+    show(`${bar(i, tot)}<div class="book">${scene(it, color)}<div class="step">✏️ 빈칸에 알맞은 말은?</div>
+      <p class="sent">${esc(blank(it, kind)).replace("___", '<mark id="m">____</mark>')}</p><p class="ko">${esc(ko(it, kind))}</p>
+      <div class="opts">${shuffle(P.opts).map((o) => `<button class="opt" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
+    let solved = false;
+    on(".opt", (el) => {
+      if (solved) return;
+      feedback(ctx, el, el.dataset.w === P.ans, () => {
+        solved = true; const m = app.querySelector("#m"); m.textContent = P.ans; m.className = "right-ans";
+        speak([en(it, kind)]); app.querySelector("#nx").hidden = false;
+      });
+    });
+    on("#nx", () => ctx.next());
+  }
+
+  // 문장 고르기: from 이 있으면 '이 문장을 바꾸면?', 없으면 한국어 뜻에 맞는 문장 찾기
+  function sConv({ it, kind, color, from }, ctx) {
+    const [i, tot] = ctx.pos(), good = en(it, kind), opts = shuffle([good, ...wrong(it, kind)]);
+    const ask = from ? (kind === "neg" ? "🚫 부정문으로 바꾸면?" : kind === "q" ? "❓ 질문으로 바꾸면?" : "✏️ 바르게 바꾸면?") : `🔎 알맞은 영어 문장은? <b class="tag">${LABEL[kind]}</b>`;
+    show(`${bar(i, tot)}<div class="book">${scene(it, color)}<div class="step">${ask}</div>
+      ${from ? `<p class="sent">${esc(en(it, "form"))}</p>` : ""}<p class="ko">${esc(ko(it, kind))}</p>
+      <div class="sopts">${opts.map((o) => `<button class="opt wide" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
+    let solved = false;
+    on(".opt", (el) => {
+      if (solved) return;
+      feedback(ctx, el, el.dataset.w === good, () => { solved = true; speak([good]); app.querySelector("#nx").hidden = false; });
+    });
+    on("#nx", () => ctx.next());
+  }
+
+  // 짧은 대답 고르기 (Yes, he is. / No, he doesn't.)
+  function sAns({ it, color }, ctx) {
+    const [i, tot] = ctx.pos(), truth = Math.random() < 0.5 ? "yes" : "no", good = en(it, truth), opts = shuffle([good, ...wrongAns(it, truth)]);
+    show(`${bar(i, tot)}<div class="book">${scene(it, color)}<div class="step">💬 알맞은 대답은?</div>
+      <p class="sent">${esc(en(it, "q"))}</p>
+      <p class="ko">👀 사실: ${esc(ko(it, truth === "yes" ? "form" : "neg"))}</p>
+      <div class="sopts">${opts.map((o) => `<button class="opt wide" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>
+      <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
+    let solved = false; speak([en(it, "q")]);
+    on(".opt", (el) => {
+      if (solved) return;
+      feedback(ctx, el, el.dataset.w === good, () => { solved = true; speak([good]); app.querySelector("#nx").hidden = false; });
+    });
+    on("#nx", () => ctx.next());
+  }
+
+  // 낱말 순서 맞추기
+  function sOrder({ it, kind, color }, ctx) {
+    const [i, tot] = ctx.pos(), words = tokens(en(it, kind));
+    let bank = words.map((w, k) => ({ w, k })), put = [], wrongN = 0, over = false;
+    for (let t = 0; t < 8; t++) { bank = shuffle(bank); if (bank.map((o) => o.w).join() !== words.join()) break; }
+    show(`${bar(i, tot)}<div class="book">${scene(it, color)}<div class="step">🧩 순서대로 말을 눌러요</div>
+      <p class="ko">${esc(ko(it, kind))}</p>
+      <div class="slots" id="slots"></div><div class="bank" id="bank"></div>
+      <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
+    const draw = () => {
+      app.querySelector("#slots").innerHTML = put.map((o, j) => `<button class="chip" data-j="${j}">${esc(o.w)}</button>`).join("") || `<span class="ph">여기에 순서대로</span>`;
+      app.querySelector("#bank").innerHTML = bank.map((o, j) => `<button class="chip bk" data-b="${j}">${esc(o.w)}</button>`).join("");
+      on("[data-b]", (el) => { if (over) return; const o = bank.splice(+el.dataset.b, 1)[0]; put.push(o); speak([o.w]); draw(); if (!bank.length) check(); });
+      on("[data-j]", (el) => { if (over) return; bank.push(put.splice(+el.dataset.j, 1)[0]); draw(); });
+    };
+    const finish = () => { over = true; app.querySelector("#slots").classList.add("ok"); beep(true); speak([en(it, kind)]); app.querySelector("#nx").hidden = false; };
+    const check = () => {
+      if (put.every((o, j) => o.w === words[j])) return finish();
+      ctx.miss(); wrongN++; beep(false); app.querySelector("#slots").classList.add("shake");
+      later(() => {
+        if (wrongN >= 3) { put = words.map((w, k) => ({ w, k })); bank = []; draw(); finish(); }
+        else { bank = put.concat(bank); put = []; draw(); }
+      }, 600);
+    };
+    draw(); on("#nx", () => ctx.next());
+  }
+
+  function startLesson(id) {
+    const L = LESSONS.find((l) => l.id === id), color = L.color, mix = L.kind === "mix";
+    const pool = shuffle(L.items.map((x) => byId[x])), kq = (it) => (it.noq ? ["form", "neg"] : ["form", "neg", "q"]);
+    const mk = (f, arr, kind, extra = {}) => arr.map((it) => ({ f, x: { it, kind, color, ...extra } }));
+    let steps = [{ f: sRule, x: L }];
+    if (!mix) {
+      const kind = L.kind, q = pool.filter((x) => !(kind === "q" && x.noq));
+      steps.push(...mk(sListen, q.slice(0, 3), kind), ...mk(sPick, q.slice(0, 5), kind));
+      if (kind !== "form") steps.push(...mk(sConv, q.slice(3, 6), kind, { from: true }));
+      if (kind === "q") steps.push(...mk(sAns, q.slice(5, 8), kind));
+      steps.push(...mk(sOrder, q.slice(2, kind === "form" ? 5 : 4), kind));
+    } else {
+      const picks = pool.slice(0, 8).map((it) => ({ it, kind: shuffle(kq(it))[0] }));
+      steps.push(...picks.map((p) => ({ f: sConv, x: { ...p, color } })), ...pool.slice(8, 11).map((it) => ({ f: sOrder, x: { it, kind: shuffle(kq(it))[0], color } })),
+        ...pool.filter((x) => !x.noq).slice(0, 2).map((it) => ({ f: sAns, x: { it, kind: "q", color } })));
+    }
+    title.textContent = L.title;
+    run(steps, (mist) => {
+      const s = state(), st = mist <= 1 ? 3 : mist <= 4 ? 2 : 1;
+      s.lessons[id] = { stars: Math.max((s.lessons[id] || {}).stars || 0, st), date: new Date().toISOString().slice(0, 10) };
+      store.set(s); finish(L, pool, st);
+    });
+  }
+
+  function finish(L, pool, st) {
+    const i = LESSONS.indexOf(L), nx = LESSONS[i + 1], kind = L.kind === "mix" ? "form" : L.kind, ex = pool.filter((x) => !(kind === "q" && x.noq)).slice(0, 4);
+    show(`<div class="result">${mimi("happy")}<h2>Great job!</h2><div class="bigstars">${stars(st)}</div>
+      <p>${esc(L.title)} 끝! 👏</p>
+      <div class="review">${ex.map((x, n) => `<button class="listen" data-n="${n}">🔊 ${esc(en(x, kind))} <small>${esc(ko(x, kind))}</small></button>`).join("")}</div>
+      <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${nx ? `<button class="btn good big" id="n">다음 레슨 ▶</button>` : ""}</div></div>`, { t: L.title, onBack: home });
+    on("[data-n]", (el) => speak([en(ex[+el.dataset.n], kind)]));
+    on("#h", home); const nb = app.querySelector("#n"); if (nb) nb.addEventListener("click", () => startLesson(nx.id));
+  }
+
+  home();
+  if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(() => {});
+})();
