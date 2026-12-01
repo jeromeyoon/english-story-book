@@ -28,4 +28,4 @@
 ## 문법 교재 (`type: "grammar"`, 예: grammar-be-have)
 - 데이터: `courses/<id>/data.js` 의 `GRAM` — `RAW` 에 문장 한 줄(동사, 주어, 사람 p, 대답 대명사 pr, 나머지 말, 한국어 긍정/부정/의문, 이모지)만 적으면 부정문·의문문(Is/Are/Do/Does)·짧은 대답·틀린 보기가 규칙으로 자동 생성돼요. 레슨은 `LESSONS` 에서 고르는 문장(ids)과 규칙 표(rows)를 적어요.
 - 소리: `node tools/gen_audio.js grammar-be-have` (문장 + 짧은 대답 + 낱말). 화면: `js/grammar.js`.
-- 그림: 기본은 이모지 카드. 꼭 필요한 문장만 RAW 11번째 칸에 scene(영어 장면 설명)을 적고 Codex 로 `courses/<id>/img/story/<문장id>.jpg` 를 그려요(리딩게이트와 같은 worktree 방식).
+- 그림: be·have 문장은 주어 카드 7장(`img/subj/<i|you|he|she|it|we|they>.jpg`)을 자동으로 써요(이름 주어는 대답 대명사로 연결). RAW 11번째 칸에 1 을 적은 문장(can)은 전용 그림 `img/story/<문장id>.jpg` 를 써요. 부정문에는 🚫, 의문문에는 ❓ 표시가 그림 위에 얹혀요. Codex 로 그릴 때는 worktree 를 나눠 병렬로 돌려요(주어 카드 / can 1~6 / can 7~12).
