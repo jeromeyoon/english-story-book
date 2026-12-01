@@ -71,8 +71,8 @@ const GRAM = (() => {
     const sg = it.p === "sg", L = lc(it.subj), o = it.obj;
     if (it.verb === "can") {
       if (kind === "form") return { pre: it.subj, ans: "can", post: o, opts: ["can", "can't"], end: "." };
-      if (kind === "neg") return { pre: it.subj, ans: "can't", post: o, opts: ["can't", "don't", "doesn't"], end: "." };
-      return { pre: "", ans: "Can", post: j(L, o), opts: ["Can", "Do", "Does"], end: "?" };
+      if (kind === "neg") return { pre: it.subj, ans: "can't", post: o, opts: ["can't", "can"], end: "." };
+      return { pre: "", ans: "Can", post: j(L, o), opts: ["Can", "Does"], end: "?" };
     }
     if (it.verb === "be") {
       if (kind === "form") return { pre: it.subj, ans: BE[it.p], post: o, opts: ["am", "is", "are"], end: "." };
@@ -94,7 +94,7 @@ const GRAM = (() => {
   function wrong(it, kind) {
     const P = parts(it, kind), s = it.subj, L = lc(s), o = it.obj, sg = it.p === "sg", w = P.opts.filter((x) => x !== P.ans);
     if (it.verb === "can") {
-      if (kind === "form") return [j(s, "cans", o) + ".", j(s, "can", v3(o)) + "."];                      // He cans swim. / He can swims.
+      if (kind === "form") return [j(s, "can", v3(o)) + ".", j(s, "cans", o) + "."];                      // He can swims. / He cans swim.
       if (kind === "neg") return [j(s, "can", o) + ".", j(s, "can't", v3(o)) + "."];                      // 긍정으로 말함 / He can't swims.
       return [j(sg ? "Does" : "Do", L, "can", o) + "?", j(L[0].toUpperCase() + L.slice(1), "can", o) + "?"];   // Does he can swim? / He can swim?
     }
@@ -132,31 +132,31 @@ const GRAM = (() => {
     { id: "who", title: "주어 친구들", ko: "I · You · He · She · It · We · They", emoji: "👋", color: "#ffb86b", kind: "subj", items: [],
       note: "문장에서 '누가'를 말하는 낱말이에요. 그림을 보고 누구인지 알아맞혀 봐요." },
     { id: "be-1", title: "be동사 ① 주어 따라 바뀌어요", ko: "am · is · are", emoji: "🟢", color: "#7bd88f", kind: "form", items: ids("b", rng(1, 10)),
-      note: "be동사는 '~이에요 / ~에 있어요'라는 뜻이에요. 주어를 보고 am · is · are 중에 골라요.",
+      note: "주어에 따라 am · is · are 로 바뀌어요.",
       rows: [{ l: "I (나)", id: "b1", k: "form", c: 0 }, { l: "He · She · It · 이름 하나", id: "b3", k: "form", c: 1 }, { l: "You · We · They · 여럿", id: "b7", k: "form", c: 2 }] },
     { id: "be-2", title: "be동사 ② 아니에요", ko: "am not · isn't · aren't", emoji: "🚫", color: "#f28b82", kind: "neg", items: ids("b", rng(1, 10)),
-      note: "be동사 뒤에 not 을 붙이면 '~이 아니에요 / ~에 없어요'가 돼요. isn't = is not, aren't = are not 이에요.",
+      note: "be동사 뒤에 not! isn't · aren't 는 줄임말이에요.",
       rows: [{ l: "I (나)", id: "b1", k: "neg", c: 0 }, { l: "He · She · It · 이름 하나", id: "b3", k: "neg", c: 1 }, { l: "You · We · They · 여럿", id: "b7", k: "neg", c: 2 }] },
     { id: "be-3", title: "be동사 ③ ~예요? 물어봐요", ko: "Is · Are", emoji: "❓", color: "#6cc4f2", kind: "q", items: ids("b", rng(2, 10)),
-      note: "물어볼 때는 be동사를 맨 앞으로! 대답도 be동사로 해요. (You 로 물으면 I 로 대답해요)",
+      note: "be동사를 맨 앞으로 보내서 물어봐요.",
       rows: [{ l: "He · She · It · 이름 하나", id: "b3", k: "q", c: 1 }, { l: "You · We · They · 여럿", id: "b7", k: "q", c: 2 }, { l: "네", id: "b3", k: "yes", c: 1 }, { l: "아니요", id: "b3", k: "no", c: 1 }] },
     { id: "have-1", title: "have ① 주어 따라 바뀌어요", ko: "have · has", emoji: "🎒", color: "#ffb86b", kind: "form", items: ids("h", rng(1, 18)),
-      note: "have 는 '가지고 있어요 / 있어요'라는 뜻이에요. he · she · it (하나) 이 주어일 때만 has 로 바뀌어요. 물건이 여러 개여도 (two pencils) 주어만 보고 골라요! (He has two pencils ⭕ / He have two pencils ❌)",
+      note: "he · she · it 이면 has, 나머지는 have! 물건이 몇 개든 주어만 보면 돼요.",
       rows: [{ l: "I · You · We · They", id: "h6", k: "form", c: 0 }, { l: "I · You · We · They + 물건 여러 개", id: "h12", k: "form", c: 0 }, { l: "He · She · It + 물건 하나", id: "h3", k: "form", c: 1 }, { l: "He · She · It + 물건 여러 개 → 그래도 has!", id: "h14", k: "form", c: 1 }] },
     { id: "have-2", title: "have ② 없어요", ko: "don't · doesn't", emoji: "🙅", color: "#c58bf2", kind: "neg", items: ids("h", rng(1, 18)),
-      note: "have 앞에 don't / doesn't 를 붙여요. doesn't 뒤에는 has 가 아니라 have! (doesn't have ⭕ / doesn't has ❌)",
+      note: "don't · doesn't 뒤에는 항상 have 예요.",
       rows: [{ l: "I · You · We · They", id: "h6", k: "neg", c: 0 }, { l: "I · You · We · They + 물건 여러 개", id: "h12", k: "neg", c: 0 }, { l: "He · She · It + 물건 하나", id: "h3", k: "neg", c: 1 }, { l: "He · She · It + 물건 여러 개", id: "h14", k: "neg", c: 1 }] },
     { id: "have-3", title: "have ③ 있어요? 물어봐요", ko: "Do · Does", emoji: "🔍", color: "#5eb0ef", kind: "q", items: ids("h", rng(2, 18)),
-      note: "Do / Does 로 시작해서 물어요. he · she · it 이 주어이면 Does, 나머지(여럿 포함)는 Do. 질문 속 동사는 has 가 아니라 have 예요. 대답도 do / does 로 해요.",
+      note: "Do · Does 로 시작해요. he · she · it 은 Does!",
       rows: [{ l: "I · You · We · They", id: "h6", k: "q", c: 0 }, { l: "He · She · It + 물건 하나", id: "h3", k: "q", c: 1 }, { l: "He · She · It + 물건 여러 개", id: "h14", k: "q", c: 1 }, { l: "네 (you → I)", id: "h2", k: "yes", c: 0 }, { l: "아니요 (you → I)", id: "h2", k: "no", c: 0 }, { l: "네 (he)", id: "h3", k: "yes", c: 1 }, { l: "아니요 (he)", id: "h3", k: "no", c: 1 }] },
     { id: "can-1", title: "can ① 할 수 있어요", ko: "can + swim · climb · ride · walk · fly", emoji: "💪", color: "#4cc9b0", kind: "form", items: ids("c", rng(1, 12)),
-      note: "can 은 '~할 수 있어요'. 주어가 누구든 can + 동사 그대로예요! (He can swims ❌ / He cans swim ❌)",
+      note: "can 뒤에는 동사 그대로! 주어가 누구든 같아요.",
       rows: [{ l: "I · You · We · They", id: "c7", k: "form", c: 0 }, { l: "He · She · It", id: "c3", k: "form", c: 1 }, { l: "동사는 그대로 (flies ❌ → fly ⭕)", id: "c5", k: "form", c: 2 }] },
     { id: "can-2", title: "can ② 할 수 없어요", ko: "can't", emoji: "🙈", color: "#f2a65e", kind: "neg", items: ids("c", rng(1, 12)),
-      note: "can 에 not 을 붙인 can't 는 '~할 수 없어요'. 모든 주어가 can't + 동사 그대로예요. (don't can ❌)",
+      note: "can't 뒤에도 동사 그대로예요.",
       rows: [{ l: "I · You · We · They", id: "c7", k: "neg", c: 0 }, { l: "He · She · It", id: "c3", k: "neg", c: 1 }, { l: "동사는 그대로 (flies ❌ → fly ⭕)", id: "c5", k: "neg", c: 2 }] },
     { id: "can-3", title: "can ③ 할 수 있어요? 물어봐요", ko: "Can ~?", emoji: "🙋", color: "#5eb0ef", kind: "q", items: ids("c", rng(2, 12)),
-      note: "Can 을 맨 앞에 놓고 물어요. Do / Does 는 필요 없어요! 대답은 Yes, he can. / No, he can't.",
+      note: "Can 을 맨 앞에! Do · Does 는 필요 없어요.",
       rows: [{ l: "I · You · We · They", id: "c7", k: "q", c: 0 }, { l: "He · She · It", id: "c3", k: "q", c: 1 }, { l: "네", id: "c3", k: "yes", c: 1 }, { l: "아니요", id: "c3", k: "no", c: 1 }, { l: "you 로 물으면 I 로 대답", id: "c2", k: "yes", c: 0 }] },
     { id: "mix", title: "섞어서 도전!", ko: "be · have · can · 부정 · 질문", emoji: "🏆", color: "#ff8fa3", kind: "mix", items: ITEMS.map((x) => x.id),
       note: "지금까지 배운 것을 모두 섞었어요. 한국어 뜻을 보고 알맞은 영어 문장을 골라요.",

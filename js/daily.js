@@ -46,6 +46,9 @@
   };
   back.addEventListener("click", () => backFn && backFn());
   const on = (sel, fn) => app.querySelectorAll(sel).forEach((el) => el.addEventListener("click", () => fn(el)));
+  // 한국어 뜻은 처음에는 숨기고 "뜻 보기"를 누르면 보여요 (영어를 먼저 보게)
+  const koHide = (t) => `<p class="ko kohide"><button class="koreveal" type="button">🇰🇷 뜻 보기</button><span class="kotext" hidden>${esc(t)}</span></p>`;
+  app.addEventListener("click", (e) => { const b = e.target.closest && e.target.closest(".koreveal"); if (!b) return; b.parentNode.querySelector(".kotext").hidden = false; b.hidden = true; });
   const bar = (i, n) => `<div class="progress"><i style="width:${Math.round(i / n * 100)}%"></i></div>`;
 
   // ---------- 내 목소리 녹음해서 비교 (녹음은 기기 안에서만 잠깐 쓰고 저장·전송하지 않음) ----------
@@ -117,11 +120,11 @@
   // ---------- 단계 실행기 ----------
   // steps: [{ f: 화면함수(x, ctx), x }] — 각 화면은 끝나면 ctx.next() 를, 틀리면 ctx.miss() 를 부릅니다.
   function run(steps, name, onDone) {
-    let i = 0, mist = 0, stepMiss = 0; const sid = Date.now(), grew = [];
-    const ctx = { miss() { mist++; stepMiss++; noteMiss(steps[i].x, sid); },
+    let i = 0, mist = 0, stepMiss = 0; const sid = Date.now(), grew = [], missed = new Set();
+    const ctx = { miss() { mist++; stepMiss++; noteMiss(steps[i].x, sid); missed.add(keyOf(steps[i].x)); },
       next() { if (!stepMiss && steps[i].f !== sListen) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } stepMiss = 0; i++; go(); },
       pos: () => [i, steps.length], back: () => home() };
-    function go() { if (i >= steps.length) return onDone(mist, grew); steps[i].f(steps[i].x, ctx); }
+    function go() { if (i >= steps.length) return onDone(mist, grew, missed); steps[i].f(steps[i].x, ctx); }
     go();
   }
 
@@ -130,13 +133,13 @@
     let n = 0; const [i, tot] = ctx.pos();
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
       <div class="step">① 듣고 따라 말해요</div>
-      <p class="sent">${esc(x.en)}</p><p class="ko">${esc(x.ko)}</p>
+      <p class="sent">${esc(x.en)}</p>${koHide(x.ko)}
       <div class="opts"><button class="btn" id="p1">🔊 듣기</button><button class="btn" id="p2">🐢 천천히</button></div>
       ${recHtml()}
-      <div class="opts"><button class="btn good big" id="said">따라 말했어요 <small id="n">0/3</small></button></div></div>`, { t: name0(), onBack: ctx.back });
+      <div class="opts"><button class="btn good big" id="said">따라 말했어요 <small id="n">0/2</small></button></div></div>`, { t: name0(), onBack: ctx.back });
     const hear = () => speak([x.en]);
     on("#p1", hear); on("#p2", () => speak([[x.en, "slow"]]));
-    on("#said", () => { n++; app.querySelector("#n").textContent = n + "/3"; beep(true); if (n >= 3) later(() => ctx.next(), 350); else hear(); });
+    on("#said", () => { n++; app.querySelector("#n").textContent = n + "/2"; beep(true); if (n >= 2) later(() => ctx.next(), 350); else hear(); });
     later(hear, 250); bindRec(x);
   }
 
@@ -150,7 +153,7 @@
     const parts = x.words.map((w, k) => (k === pick.k ? `<mark id="m">____</mark>` : esc(w))).join(" ");
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
       <div class="step">② 빈칸에 알맞은 말은?</div>
-      <p class="sent">${parts}.</p><p class="ko">${esc(x.ko)}</p>
+      <p class="sent">${parts}.</p>${koHide(x.ko)}
       <div class="opts">${opts.map((o) => `<button class="opt" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>
       <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
     let solved = false;
@@ -173,7 +176,7 @@
     for (let t = 0; t < 8; t++) { const sh = shuffle(bank); bank = sh; if (sh.map((o) => o.k).join() !== x.words.map((_, k) => k).join()) break; }
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
       <div class="step">③ 순서대로 말을 눌러요</div>
-      <p class="ko">${esc(x.ko)}</p>
+      ${koHide(x.ko)}
       <div class="slots" id="slots"></div><div class="bank" id="bank"></div>
       <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
     const draw = () => {
@@ -232,25 +235,32 @@
   // ---------- Day 학습 ----------
   function startDay(n) {
     const D = DAYS.find((d) => d.day === n), xs = byDay(n), name = `Day ${n} · ${D.title}`;
-    const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sBlank, x })), ...xs.map((x) => ({ f: sOrder, x })), ...xs.map((x) => ({ f: sRecall, x })), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
+    // 오늘의 한 판(약 5분) = 듣기 → 순서 맞추기 → 떠올리기. 더 하고 싶으면 마지막에 빈칸 · 바꿔 말하기
+    const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sOrder, x })), ...xs.map((x) => ({ f: sRecall, x }))];
+    const extra = [...xs.map((x) => ({ f: sBlank, x })), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
     title.textContent = name;
-    run(steps, name, (mist, grew) => {
+    run(steps, name, (mist, grew, missed) => {
       const s = state(), t = today(), st = 3;   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
-      xs.forEach((x) => { if (!s.sent[x.id]) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });
+      xs.forEach((x) => { if (!s.sent[x.id] || missed.has(x.id)) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });   // 틀린 문장은 내일 다시 복습
       s.days[n] = { stars: Math.max((s.days[n] || {}).stars || 0, st), date: t };
       if (!s.log.includes(t)) s.log.push(t);
-      store.set(s); finishDay(D, xs, st, grew);
+      store.set(s); finishDay(D, xs, st, grew, extra, name);
     });
   }
 
-  function finishDay(D, xs, st, grew = []) {
+  function finishDay(D, xs, st, grew = [], extra = [], name = "") {
     const hasNext = DAYS.some((d) => d.day === D.day + 1);
     show(`<div class="result">${mimi("happy")}<h2>Great job!</h2><div class="bigstars">${stars(st)}</div>
       <p>오늘의 문장을 외웠어요! 내일 다시 만나요 🌙</p>
       ${grewBox(grew, "💪 전에는 헷갈렸는데 이번엔 해냈어요!")}
       <div class="review">${xs.map((x) => `<button class="listen" data-s="${x.id}">🔊 ${esc(x.en)} <small>${esc(x.ko)}</small></button>`).join("")}</div>
+      ${extra.length ? `<div class="opts"><button class="btn big" id="more" style="background:#4b6bfb;box-shadow:0 5px 0 #3149c4">🎮 더 해 볼까요? <small>빈칸 · 바꿔 말하기</small></button></div>` : ""}
       <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${hasNext ? `<button class="btn good big" id="n">Day ${D.day + 1} ▶</button>` : ""}</div></div>`, { t: "Day " + D.day, onBack: home });
     bindGrew(grew); on("[data-s]", (el) => speak([ALL.find((y) => y.id === el.dataset.s).en]));
+    on("#more", () => run(extra, name, (m, g, missed) => {
+      const s = state(), t = today(); xs.forEach((x) => { if (missed.has(x.id)) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });
+      store.set(s); finishDay(D, xs, 3, g, [], name);
+    }));
     on("#h", home); const nb = app.querySelector("#n"); if (nb) nb.addEventListener("click", () => startDay(D.day + 1));
   }
 
