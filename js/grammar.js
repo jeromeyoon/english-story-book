@@ -38,6 +38,7 @@
     const s = state(), next = LESSONS.find((L) => !s.lessons[L.id]);
     show(`
       <section class="hero">${mimi()}<div class="hello"><h2>Grammar Friends</h2><p>be 와 have 를 놀이처럼 익혀요 🎈</p></div></section>
+      ${grewBox(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4), "💪 내가 늘었어요! (전에는 어려웠던 문장)")}
       <div class="grid units">${LESSONS.map((L, n) => `
         <button class="card unit" data-l="${L.id}" style="--c:${L.color}">
           ${next && next.id === L.id ? '<em class="today">다음 차례</em>' : ""}
@@ -45,13 +46,26 @@
           <b>${n + 1}. ${esc(L.title)}</b><span>${esc(L.ko)}</span>
           <span class="stars">${stars((s.lessons[L.id] || {}).stars || 0)}</span>
         </button>`).join("")}</div>`, { onBack: () => { location.href = "index.html"; } });
+    bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
     on("[data-l]", (el) => startLesson(el.dataset.l));
   }
 
+  // ---------- 내가 늘었어요: 전에 틀렸던 것을 나중에 한 번에 맞히면 기록해 줘요 ----------
+  const keyOf = (x) => x && x.it && x.it.id && x.kind ? x.it.id + ":" + x.kind : null, textOf = (x) => ({ en: en(x.it, x.kind), ko: ko(x.it, x.kind) });
+  const noteMiss = (x, sid) => { const k = keyOf(x); if (!k) return; const s = state(); s.struggle = s.struggle || {}; s.struggle[k] = { sid, ...textOf(x) }; store.set(s); };
+  const noteClean = (x, sid) => {
+    const k = keyOf(x), s = state(); if (!k || !s.struggle || !s.struggle[k] || s.struggle[k].sid === sid) return null;
+    const g = { ...textOf(x), date: new Date().toISOString().slice(0, 10) }; s.grew = s.grew || {}; s.grew[k] = g; delete s.struggle[k]; store.set(s); return g;
+  };
+  const grewBox = (list, head) => list.length ? `<div class="grew"><h3>${head}</h3>${list.map((g, n) => `<button class="listen" data-g="${n}">🔊 ${esc(g.en)} <small>${esc(g.ko)}</small></button>`).join("")}</div>` : "";
+  const bindGrew = (list) => on("[data-g]", (el) => speak([list[+el.dataset.g].en]));
+
   function run(steps, onDone) {
-    let i = 0, mist = 0;
-    const ctx = { miss() { mist++; }, next() { i++; go(); }, pos: () => [i, steps.length], back: () => home() };
-    function go() { if (i >= steps.length) return onDone(mist); steps[i].f(steps[i].x, ctx); }
+    let i = 0, mist = 0, stepMiss = 0; const sid = Date.now(), grew = [];
+    const ctx = { miss() { mist++; stepMiss++; noteMiss(steps[i].x, sid); },
+      next() { if (!stepMiss && steps[i].f !== sListen && steps[i].f !== sRule) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } stepMiss = 0; i++; go(); },
+      pos: () => [i, steps.length], back: () => home() };
+    function go() { if (i >= steps.length) return onDone(mist, grew); steps[i].f(steps[i].x, ctx); }
     go();
   }
   const name0 = () => title.textContent;
@@ -175,20 +189,21 @@
         ...pool.filter((x) => !x.noq).slice(0, 2).map((it) => ({ f: sAns, x: { it, kind: "q", color } })));
     }
     title.textContent = L.title;
-    run(steps, (mist) => {
-      const s = state(), st = mist <= 1 ? 3 : mist <= 4 ? 2 : 1;
+    run(steps, (mist, grew) => {
+      const s = state(), st = 3;   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
       s.lessons[id] = { stars: Math.max((s.lessons[id] || {}).stars || 0, st), date: new Date().toISOString().slice(0, 10) };
-      store.set(s); finish(L, pool, st);
+      store.set(s); finish(L, pool, st, grew);
     });
   }
 
-  function finish(L, pool, st) {
+  function finish(L, pool, st, grew = []) {
     const i = LESSONS.indexOf(L), nx = LESSONS[i + 1], kind = L.kind === "mix" ? "form" : L.kind, ex = pool.filter((x) => !(kind === "q" && x.noq)).slice(0, 4);
     show(`<div class="result">${mimi("happy")}<h2>Great job!</h2><div class="bigstars">${stars(st)}</div>
       <p>${esc(L.title)} 끝! 👏</p>
+      ${grewBox(grew, "💪 전에는 헷갈렸는데 이번엔 해냈어요!")}
       <div class="review">${ex.map((x, n) => `<button class="listen" data-n="${n}">🔊 ${esc(en(x, kind))} <small>${esc(ko(x, kind))}</small></button>`).join("")}</div>
       <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${nx ? `<button class="btn good big" id="n">다음 레슨 ▶</button>` : ""}</div></div>`, { t: L.title, onBack: home });
-    on("[data-n]", (el) => speak([en(ex[+el.dataset.n], kind)]));
+    bindGrew(grew); on("[data-n]", (el) => speak([en(ex[+el.dataset.n], kind)]));
     on("#h", home); const nb = app.querySelector("#n"); if (nb) nb.addEventListener("click", () => startLesson(nx.id));
   }
 

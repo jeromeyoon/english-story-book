@@ -88,6 +88,7 @@
     show(`
       <section class="hero">${mimi()}<div class="hello"><h2>Today's Sentences</h2><p>오늘도 문장 ${done ? "친구가 " + done + "개 있어요" : "을 외워 봐요"} 🎈</p></div></section>
       <div class="streak"><span>🔥 ${st}일 연속</span><span class="week">${week}</span></div>
+      ${grewBox(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4), "💪 내가 늘었어요! (전에는 어려웠던 문장)")}
       ${due.length ? `<button class="btn good big" id="rev" style="width:100%;margin-bottom:18px">🔁 복습하기 <small>${due.length}문장</small></button>` : ""}
       <div class="grid units">
         ${DAYS.map((D) => `
@@ -98,16 +99,29 @@
             <span class="stars">${stars((s.days[D.day] || {}).stars || 0)}</span>
           </button>`).join("")}
       </div>`, { onBack: () => { location.href = "index.html"; } });
+    bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
     on("[data-d]", (el) => startDay(+el.dataset.d));
     const r = app.querySelector("#rev"); if (r) r.addEventListener("click", () => startReview(due));
   }
 
+  // ---------- 내가 늘었어요: 전에 틀렸던 것을 나중에 한 번에 맞히면 기록해 줘요 ----------
+  const keyOf = (x) => x && x.id, textOf = (x) => ({ en: x.en, ko: x.ko });
+  const noteMiss = (x, sid) => { const k = keyOf(x); if (!k) return; const s = state(); s.struggle = s.struggle || {}; s.struggle[k] = { sid, ...textOf(x) }; store.set(s); };
+  const noteClean = (x, sid) => {
+    const k = keyOf(x), s = state(); if (!k || !s.struggle || !s.struggle[k] || s.struggle[k].sid === sid) return null;
+    const g = { ...textOf(x), date: iso(new Date()) }; s.grew = s.grew || {}; s.grew[k] = g; delete s.struggle[k]; store.set(s); return g;
+  };
+  const grewBox = (list, head) => list.length ? `<div class="grew"><h3>${head}</h3>${list.map((g, n) => `<button class="listen" data-g="${n}">🔊 ${esc(g.en)} <small>${esc(g.ko)}</small></button>`).join("")}</div>` : "";
+  const bindGrew = (list) => on("[data-g]", (el) => speak([list[+el.dataset.g].en]));
+
   // ---------- 단계 실행기 ----------
   // steps: [{ f: 화면함수(x, ctx), x }] — 각 화면은 끝나면 ctx.next() 를, 틀리면 ctx.miss() 를 부릅니다.
   function run(steps, name, onDone) {
-    let i = 0, mist = 0;
-    const ctx = { miss() { mist++; }, next() { i++; go(); }, pos: () => [i, steps.length], back: () => home() };
-    function go() { if (i >= steps.length) return onDone(mist); steps[i].f(steps[i].x, ctx); }
+    let i = 0, mist = 0, stepMiss = 0; const sid = Date.now(), grew = [];
+    const ctx = { miss() { mist++; stepMiss++; noteMiss(steps[i].x, sid); },
+      next() { if (!stepMiss && steps[i].f !== sListen) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } stepMiss = 0; i++; go(); },
+      pos: () => [i, steps.length], back: () => home() };
+    function go() { if (i >= steps.length) return onDone(mist, grew); steps[i].f(steps[i].x, ctx); }
     go();
   }
 
@@ -220,22 +234,23 @@
     const D = DAYS.find((d) => d.day === n), xs = byDay(n), name = `Day ${n} · ${D.title}`;
     const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sBlank, x })), ...xs.map((x) => ({ f: sOrder, x })), ...xs.map((x) => ({ f: sRecall, x })), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
     title.textContent = name;
-    run(steps, name, (mist) => {
-      const s = state(), t = today(), st = mist <= 1 ? 3 : mist <= 4 ? 2 : 1;
+    run(steps, name, (mist, grew) => {
+      const s = state(), t = today(), st = 3;   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
       xs.forEach((x) => { if (!s.sent[x.id]) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });
       s.days[n] = { stars: Math.max((s.days[n] || {}).stars || 0, st), date: t };
       if (!s.log.includes(t)) s.log.push(t);
-      store.set(s); finishDay(D, xs, st);
+      store.set(s); finishDay(D, xs, st, grew);
     });
   }
 
-  function finishDay(D, xs, st) {
+  function finishDay(D, xs, st, grew = []) {
     const hasNext = DAYS.some((d) => d.day === D.day + 1);
     show(`<div class="result">${mimi("happy")}<h2>Great job!</h2><div class="bigstars">${stars(st)}</div>
       <p>오늘의 문장을 외웠어요! 내일 다시 만나요 🌙</p>
+      ${grewBox(grew, "💪 전에는 헷갈렸는데 이번엔 해냈어요!")}
       <div class="review">${xs.map((x) => `<button class="listen" data-s="${x.id}">🔊 ${esc(x.en)} <small>${esc(x.ko)}</small></button>`).join("")}</div>
       <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${hasNext ? `<button class="btn good big" id="n">Day ${D.day + 1} ▶</button>` : ""}</div></div>`, { t: "Day " + D.day, onBack: home });
-    on("[data-s]", (el) => speak([ALL.find((y) => y.id === el.dataset.s).en]));
+    bindGrew(grew); on("[data-s]", (el) => speak([ALL.find((y) => y.id === el.dataset.s).en]));
     on("#h", home); const nb = app.querySelector("#n"); if (nb) nb.addEventListener("click", () => startDay(D.day + 1));
   }
 
@@ -243,7 +258,7 @@
   function startReview(due) {
     const list = shuffle(due).slice(0, 6), results = {};
     const steps = list.map((x) => ({ f: (xx, ctx) => sRecall(xx, { ...ctx, miss: () => { results[xx.id] = false; ctx.miss(); } }, true), x }));
-    run(steps, "복습", () => {
+    run(steps, "복습", (mist, grew) => {
       const s = state(), t = today();
       list.forEach((x) => {
         const r = s.sent[x.id]; if (!r) return;
@@ -252,9 +267,9 @@
       });
       if (!s.log.includes(t)) s.log.push(t);
       store.set(s);
-      show(`<div class="result">${mimi("happy")}<h2>복습 끝!</h2><p>${list.length}문장을 다시 봤어요 👏</p>
+      show(`<div class="result">${mimi("happy")}<h2>복습 끝!</h2><p>${list.length}문장을 다시 봤어요 👏</p>${grewBox(grew, "💪 전에는 헷갈렸는데 이번엔 해냈어요!")}
         <div class="opts"><button class="btn good big" id="h">🏠 처음으로</button></div></div>`, { t: "복습", onBack: home });
-      on("#h", home);
+      bindGrew(grew); on("#h", home);
     });
   }
 

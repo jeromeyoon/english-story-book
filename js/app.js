@@ -151,7 +151,7 @@
     };
 
     function theEnd() {
-      const n = run.first, s = n >= N - 1 ? 3 : n >= N * 0.6 ? 2 : 1;
+      const n = run.first, s = n >= N - 1 ? 3 : 2;
       saveStars("story" + u, s);
       show(`<section class="book cover"><h2>The End 🎉</h2>
         <div class="who">${char("mom")}${char("mimi", "happy")}</div>
@@ -229,7 +229,7 @@
       });
     };
     const finish = () => {
-      const n = st.first, s = n >= q.length - 1 ? 3 : n >= q.length * 0.6 ? 2 : 1;
+      const n = st.first, s = n >= q.length - 1 ? 3 : 2;
       saveStars("chat" + u, s);
       show(`<section class="result">${mimi("happy")}<h2>Great job!</h2>
         <div class="bigstars">${stars(s)}</div><p>${q.length}문제 중 ${n}개를 한 번에 맞혔어요</p>

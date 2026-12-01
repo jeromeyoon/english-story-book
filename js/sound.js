@@ -48,14 +48,26 @@
       } else tts(t, after, who === "slow");
     })(0);
   };
+  // 틀렸을 때: 경고음이 아니라 부드러운 '뽀잉' 소리 + 응원 말풍선 (틀려도 괜찮다는 느낌)
+  const OOPS = ["괜찮아요, 다시 해 볼까요? 🐰", "아깝다! 한 번 더! 🌱", "좋은 시도예요! 다시! ✨", "틀려도 괜찮아요. 배우는 중이에요 💛", "거의 다 왔어요! 🌈"];
+  let oopsN = 0, oopsT = null;
+  const toast = () => {
+    try {
+      let el = document.getElementById("oops");
+      if (!el) { el = document.createElement("div"); el.id = "oops"; el.setAttribute("role", "status"); document.body.appendChild(el); }
+      el.textContent = OOPS[oopsN++ % OOPS.length]; el.classList.add("on");
+      clearTimeout(oopsT); oopsT = setTimeout(() => el.classList.remove("on"), 1600);
+    } catch (e) {}
+  };
   const beep = (ok) => {
     try {
       const c = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)());
-      const o = c.createOscillator(), g = c.createGain();
-      o.connect(g); g.connect(c.destination);
-      o.frequency.value = ok ? 880 : 220; g.gain.value = 0.08;
-      o.start(); o.stop(c.currentTime + (ok ? 0.15 : 0.25));
+      const o = c.createOscillator(), g = c.createGain(), t = c.currentTime;
+      o.type = "sine"; o.connect(g); g.connect(c.destination);
+      if (ok) { o.frequency.value = 880; g.gain.value = 0.08; o.start(); o.stop(t + 0.15); }
+      else { o.frequency.setValueAtTime(392, t); o.frequency.exponentialRampToValueAtTime(523, t + 0.18); g.gain.setValueAtTime(0.05, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.3); o.start(); o.stop(t + 0.3); }
     } catch (e) {}
+    if (!ok) toast();
   };
   window.Sound = { speak, beep, slug, stop: stopSound };
 })();
