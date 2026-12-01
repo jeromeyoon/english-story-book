@@ -163,6 +163,34 @@ const GRAM = (() => {
       rows: [{ l: "be동사", id: "b3", k: "form", c: 1 }, { l: "be동사 아니에요", id: "b3", k: "neg", c: 1 }, { l: "be동사 질문", id: "b3", k: "q", c: 1 }, { l: "have 동사", id: "h3", k: "form", c: 1 }, { l: "have 아니에요", id: "h3", k: "neg", c: 1 }, { l: "have 질문", id: "h3", k: "q", c: 1 }, { l: "can", id: "c3", k: "form", c: 1 }, { l: "can't", id: "c3", k: "neg", c: 1 }, { l: "Can ~?", id: "c3", k: "q", c: 1 }] },
   ];
 
+  // ----- Mimi와 이야기해요 (평가 없는 말하기 연습): Mimi 가 아이에게 묻고, 아이가 소리 내어 대답해요 -----
+  //  q: Mimi 의 질문 / yes · no: 아이가 말할 대답 / rYes · rNo · rAny: Mimi 의 맞장구(대답에 따라 · 아무 대답에나)
+  const DIALOGS = [
+    { id: "talk-be", title: "Mimi와 이야기해요 ① be", ko: "Are you ~?", emoji: "💬", color: "#7bd88f", turns: [
+      { q: "Are you happy?", yes: "Yes, I am.", no: "No, I'm not.", rYes: "Me too! I am happy!", rNo: "That's okay. I am here!", rAny: "Thank you for telling me!" },
+      { q: "Are you my friend?", yes: "Yes, I am.", no: "No, I'm not.", rYes: "Yay! We are friends!", rNo: "Oh! Let's play, then!", rAny: "I like you!" },
+      { q: "Are you hungry?", yes: "Yes, I am.", no: "No, I'm not.", rYes: "Me too! Let's eat!", rNo: "OK! Let's play!", rAny: "Okay!" },
+      { q: "Are you tired?", yes: "Yes, I am.", no: "No, I'm not.", rYes: "Let's rest, then!", rNo: "Great! You are strong!", rAny: "I see!" },
+      { q: "Are you ready?", yes: "Yes, I am.", no: "No, I'm not.", rYes: "Great! Let's go!", rNo: "OK. Take your time.", rAny: "Good job!" },
+    ] },
+    { id: "talk-have", title: "Mimi와 이야기해요 ② have", ko: "Do you have ~?", emoji: "💬", color: "#ffb86b", turns: [
+      { q: "Do you have a pencil?", yes: "Yes, I do.", no: "No, I don't.", rYes: "Great! I have a pencil, too!", rNo: "That's okay! I have two!", rAny: "Okay!" },
+      { q: "Do you have a pet?", yes: "Yes, I do.", no: "No, I don't.", rYes: "Wow! I love pets!", rNo: "OK! Pets are fun!", rAny: "Pets are fun!" },
+      { q: "Do you have a bike?", yes: "Yes, I do.", no: "No, I don't.", rYes: "Cool! Let's ride!", rNo: "OK! We can walk!", rAny: "Nice!" },
+      { q: "Do you have a kite?", yes: "Yes, I do.", no: "No, I don't.", rYes: "Fun! Let's fly it!", rNo: "OK! I have a kite.", rAny: "Nice!" },
+      { q: "Do you have two eyes?", yes: "Yes, I do.", no: "No, I don't.", rYes: "Me too! I have two eyes!", rNo: "Ha ha! You are funny!", rAny: "Ha ha!" },
+    ] },
+    { id: "talk-can", title: "Mimi와 이야기해요 ③ can", ko: "Can you ~?", emoji: "💬", color: "#4cc9b0", turns: [
+      { q: "Can you swim?", yes: "Yes, I can.", no: "No, I can't.", rYes: "Wow! You can swim!", rNo: "That's okay. You can learn!", rAny: "Nice!" },
+      { q: "Can you ride a bike?", yes: "Yes, I can.", no: "No, I can't.", rYes: "Cool! Let's ride!", rNo: "OK! You can learn!", rAny: "Nice!" },
+      { q: "Can you climb a tree?", yes: "Yes, I can.", no: "No, I can't.", rYes: "Wow! You are strong!", rNo: "OK! Trees are tall!", rAny: "Nice!" },
+      { q: "Can you fly?", yes: "Yes, I can.", no: "No, I can't.", rYes: "Wow! Fly with me!", rNo: "Me too! I can't fly!", rAny: "Ha ha!" },
+      { q: "Can you walk to the lake?", yes: "Yes, I can.", no: "No, I can't.", rYes: "Great! Let's go!", rNo: "OK! Let's take the bus!", rAny: "Let's go!" },
+    ] },
+  ];
+  // Mimi(아이 목소리)가 말하는 대사 전부 — tools/gen_audio.js 가 사용
+  const mimiTexts = () => [...new Set(DIALOGS.flatMap((d) => d.turns.flatMap((t) => [t.q, t.rYes, t.rNo, t.rAny])))];
+
   // 소리를 만들어야 하는 모든 문장 + 낱말 (tools/gen_audio.js 가 사용)
   function texts() {
     const set = new Set();
@@ -171,7 +199,8 @@ const GRAM = (() => {
       const t = en(it, k); set.add(t); tokens(t).forEach((w) => set.add(w));
     }
     SUBJECTS.forEach((x) => set.add(x.en));
+    DIALOGS.forEach((d) => d.turns.forEach((t) => [t.yes, t.no].forEach((x) => set.add(x))));   // 아이가 따라 말할 대답
     return [...set];
   }
-  return { ITEMS, byId, LESSONS, SUBJECTS, parts, en, blank, ko, wrong, wrongAns, tokens, texts, KIND };
+  return { ITEMS, byId, LESSONS, SUBJECTS, DIALOGS, mimiTexts, parts, en, blank, ko, wrong, wrongAns, tokens, texts, KIND };
 })();

@@ -15,7 +15,7 @@
   const today = () => iso(new Date());
   const addDays = (n) => { const d = new Date(); d.setDate(d.getDate() + n); return iso(d); };
   const INTERVALS = [1, 3, 7, 14, 30];   // 틀린 문장 다시 보기 간격(일)
-  const state = () => { const s = store.get(); s.lessons = s.lessons || {}; s.rev = s.rev || {}; return s; };
+  const state = () => { const s = store.get(); s.lessons = s.lessons || {}; s.rev = s.rev || {}; s.talk = s.talk || {}; return s; };
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const stars = (n, max = 3) => "⭐".repeat(n) + "<span class='dim'>" + "☆".repeat(max - n) + "</span>";
@@ -34,10 +34,10 @@
   // 바뀌는 말(am/is/are, has/have, Do/Does …)에 색을 칠한 문장
   const marked = (it, kind) => { const P = parts(it, kind); return [esc(P.pre), `<mark>${esc(P.ans)}</mark>`, esc(P.post)].filter(Boolean).join(" ") + P.end; };
 
-  let backFn = null, timers = [];
+  let backFn = null, timers = [], cleanup = null;
   const later = (fn, ms) => { timers.push(setTimeout(fn, ms)); };
   const show = (html, { t = window.COURSE.title, onBack = null } = {}) => {
-    timers.forEach(clearTimeout); timers = [];
+    timers.forEach(clearTimeout); timers = []; if (cleanup) { cleanup(); cleanup = null; }
     app.innerHTML = html; title.textContent = t; backFn = onBack;
     back.style.visibility = onBack ? "visible" : "hidden"; app.scrollTop = 0;
   };
@@ -60,9 +60,13 @@
           <span class="big-emoji">${L.emoji}</span>
           <b>${n}. ${esc(L.title)}</b><span>${esc(L.ko)}</span>
           <span class="stars">${stars((s.lessons[L.id] || {}).stars || 0)}</span>
-        </button>`).join("")}</div>`, { onBack: () => { location.href = "index.html"; } });
+        </button>`).join("")}</div>
+      <h3 class="sec">💬 Mimi와 이야기해요 <small>말하기 연습 · 틀림 없음</small></h3>
+      <div class="grid units">${GRAM.DIALOGS.map((d) => `
+        <button class="card unit" data-t="${d.id}" style="--c:${d.color}"><span class="big-emoji">💬</span><b>${esc(d.title)}</b><span>${esc(d.ko)}</span>
+          <span class="stars">${s.talk[d.id] ? "🗣️".repeat(s.talk[d.id].stage) : "<span class='dim'>🗣️</span>"}</span></button>`).join("")}</div>`, { onBack: () => { location.href = "index.html"; } });
     bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
-    on("[data-l]", (el) => startLesson(el.dataset.l)); on("#retry", startRetry);
+    on("[data-l]", (el) => startLesson(el.dataset.l)); on("#retry", startRetry); on("[data-t]", (el) => talkHome(el.dataset.t));
   }
 
   // ---------- 내가 늘었어요: 전에 틀렸던 것을 나중에 한 번에 맞히면 기록해 줘요 ----------
@@ -204,6 +208,66 @@
       }, 600);
     };
     draw(); on("#nx", () => ctx.next());
+  }
+
+  // ---------- Mimi와 이야기해요: 평가 없이 소리 내어 말해 보기 ----------
+  //  1단계 Mimi 를 따라 말해요 → 2단계 대답을 골라서 말해요 → 3단계 보기 없이 내 말로 (마이크는 "말했는지"만 확인, 내용은 평가하지 않아요)
+  const STAGES = [["1", "따라 말해요", "Mimi가 알려 주는 대답을 따라 해요"], ["2", "골라서 말해요", "대답을 골라서 말해요"], ["3", "내 말로 해요", "보기 없이 내 말로 해요"]];
+  function talkHome(id) {
+    const d = GRAM.DIALOGS.find((t) => t.id === id), done = (state().talk[id] || {}).stage || 0, rec = Math.min(done + 1, 3);
+    show(`<div class="result">${mimi()}<h2>${esc(d.title)}</h2><p>Mimi가 물어보면 소리 내어 대답해 봐요.<br>틀려도 괜찮아요. 말하는 것만으로 충분해요! 🐰</p>
+      <div class="stages">${STAGES.map(([n, t, h]) => `<button class="stage ${+n === rec ? "rec" : ""}" data-st="${n}"><b>${n}단계 · ${esc(t)}</b><small>${esc(h)}</small>${done >= +n ? "<i>✅</i>" : +n === rec ? "<i>👉 추천</i>" : ""}</button>`).join("")}</div>
+      <div class="opts"><button class="btn" id="h">◀ 돌아가기</button></div></div>`, { t: d.title, onBack: home });
+    on("[data-st]", (el) => startTalk(d, +el.dataset.st)); on("#h", home);
+  }
+  function startTalk(d, stage) {
+    let spoke = 0; const steps = d.turns.map((t) => ({ f: sTurn, x: { d, t, stage, said: () => spoke++ } }));
+    run(steps, () => {
+      const s = state(); if (spoke >= 3) s.talk[d.id] = { stage: Math.max(stage, (s.talk[d.id] || {}).stage || 0), date: today() }; store.set(s);
+      show(`<div class="result">${mimi("happy")}<h2>Great talking!</h2>
+        <p>${spoke ? `Mimi와 ${spoke}번 말했어요 🎉` : "다음에 또 같이 말해 봐요 🐰"}</p>
+        <div class="opts"><button class="btn big" id="h">🏠 처음으로</button><button class="btn big" id="again">🔁 한 번 더</button>${stage < 3 && spoke >= 3 ? `<button class="btn good big" id="nx">${stage + 1}단계 ▶</button>` : ""}</div></div>`, { t: d.title, onBack: home });
+      on("#h", home); on("#again", () => startTalk(d, stage)); on("#nx", () => startTalk(d, stage + 1));
+    });
+  }
+  function sTurn({ d, t, stage, said }, ctx) {
+    const [i, tot] = ctx.pos(); let choice = null, ctl = null, busy = false;
+    const chips = (a) => a.map((x) => `<button class="opt" data-a="${esc(x)}">${esc(x)}</button>`).join("");
+    show(`${bar(i, tot)}<div class="book talk">
+      <div class="mimisay">${mimi()}<div class="bubble"><p class="sent">${esc(t.q)}</p><button class="btn" id="rq">🔊</button></div></div>
+      <div class="step">${stage === 1 ? "🎧 Mimi를 따라 말해요" : stage === 2 ? "👆 대답을 골라서 말해요" : "💬 내 말로 대답해요"}</div>
+      ${stage === 1 ? `<p class="sent ans">${esc(t.yes)}</p><div class="opts"><button class="btn" id="ra">🔊 대답 듣기</button></div>` : ""}
+      ${stage === 2 ? `<div class="opts" id="ch">${chips([t.yes, t.no])}</div>` : ""}
+      ${stage === 3 ? `<div class="opts"><button class="btn" id="hint">💡 힌트</button></div><div class="opts" id="ch" hidden>${chips([t.yes, t.no])}</div>` : ""}
+      <div id="micbox" ${stage === 2 ? "hidden" : ""}>
+        <div class="opts">${Talk.OK ? '<button class="btn big" id="mic">🎙️ 말해 보세요</button>' : ""}<button class="btn good big" id="manual" ${Talk.OK ? "hidden" : ""}>말했어요</button></div>
+        <div class="meter"><i id="lvl"></i></div><p class="hint" id="mmsg" style="text-align:center"></p></div>
+      <p class="mreact" id="react"></p>
+      <div class="opts"><button class="btn good big" id="nx" hidden>다음 ▶</button><button class="btn" id="skip">다음에 할래요 ▶</button></div></div>`, { t: d.title, onBack: home });
+    cleanup = () => ctl && ctl.cancel();
+    const $ = (s) => app.querySelector(s), msg = (m) => { $("#mmsg").textContent = m; };
+    const finishTurn = () => {   // 말한 뒤: Mimi 가 맞장구
+      const r = stage === 2 ? (choice === t.yes ? t.rYes : t.rNo) : t.rAny; said(); beep(true);
+      $("#react").textContent = "🐰 " + r; speak([[r, "mimi"]]); $("#nx").hidden = false; $("#skip").hidden = true; $("#micbox").hidden = true;
+    };
+    const ask = () => speak(stage === 1 ? [[t.q, "mimi"], t.yes] : [[t.q, "mimi"]]);
+    on("#rq", () => speak([[t.q, "mimi"]])); if ($("#ra")) on("#ra", () => speak([t.yes]));
+    on("[data-a]", (el) => {
+      const a = el.dataset.a; speak([a]);
+      if (stage === 2) { choice = a; app.querySelectorAll("[data-a]").forEach((b) => b.classList.toggle("good", b === el)); $("#micbox").hidden = false; msg("이제 소리 내어 말해 봐요 🎙️"); }
+    });
+    if ($("#hint")) on("#hint", (b) => { $("#ch").hidden = false; b.hidden = true; });
+    if ($("#mic")) on("#mic", (b) => {
+      if (busy) return; busy = true; Sound.stop(); b.textContent = "🎙️ 듣고 있어요…"; msg("말해 보세요 🐰");
+      ctl = Talk.listen({
+        onLevel: (v) => { $("#lvl").style.width = Math.round(v * 100) + "%"; },
+        onHeard: () => { busy = false; finishTurn(); },
+        onNone: () => { busy = false; b.textContent = "🎙️ 다시 말해 보세요"; $("#lvl").style.width = "0"; msg("잘 안 들렸어요. 조금 더 크게 말해 볼까요?"); },
+        onFail: () => { busy = false; b.hidden = true; $("#manual").hidden = false; msg("마이크를 쓸 수 없어요. 소리 내어 말한 뒤 눌러 주세요."); },
+      });
+    });
+    on("#manual", finishTurn); on("#skip", () => ctx.next()); on("#nx", () => ctx.next());
+    later(ask, 300);
   }
 
   function startLesson(id) {

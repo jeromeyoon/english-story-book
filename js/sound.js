@@ -35,10 +35,11 @@
   // 말하는 사람: "mimi"=아이 목소리, "slow"=천천히 읽기
   // speak("문장") / speak(["단어", "문장"]) / 말하는 사람 지정: speak([["문장", "mimi"]]) — 여러 개면 차례로 읽음
   // (주의: speak(["문장", "mimi"])는 두 문장으로 읽힘. 사람 지정은 항상 [문장, 사람] 짝으로 감싸기)
-  const speak = (parts) => {
+  const speak = (parts, done) => {
     parts = [].concat(parts); const my = ++token; stopSound();
     (function next(i) {
-      if (i >= parts.length || my !== token) return;
+      if (my !== token) return;
+      if (i >= parts.length) { if (done) done(); return; }
       const part = parts[i], t = [].concat(part)[0], who = Array.isArray(part) ? part[1] : "";   // ["문장", "mimi"] 이면 아이 목소리
       const k = (who === "mimi" ? "mimi_" : who === "slow" ? "slow_" : "") + slug(t), after = () => next(i + 1);
       if (AUDIO.has(k)) {
@@ -69,5 +70,5 @@
     } catch (e) {}
     if (!ok) toast();
   };
-  window.Sound = { speak, beep, slug, stop: stopSound };
+  window.Sound = { speak, beep, slug, stop: stopSound, player };
 })();

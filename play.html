@@ -29,8 +29,8 @@
     window.COURSE = c; window.COURSE_ID = c.id; window.COURSE_BASE = "courses/" + c.id + "/";
     document.title = c.title;
     var t = c.type, light = t === "daily" || t === "grammar";   // daily = 날짜별 문장, grammar = 문법 레슨, 그 외 = 동화 교재
-    (light ? ["data.js", "audio.js"] : ["data.js", "story.js", "audio.js"]).forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
-    document.write('<script src="js/sound.js"><\/script>');
+    (t === "daily" ? ["data.js", "audio.js", "timings.js"] : light ? ["data.js", "audio.js"] : ["data.js", "story.js", "audio.js"]).forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
+    document.write('<script src="js/sound.js"><\/script><script src="js/karaoke.js"><\/script><script src="js/talk.js"><\/script>');
     document.write('<script src="' + (t === "daily" ? "js/daily.js" : t === "grammar" ? "js/grammar.js" : "js/app.js") + '"><\/script>');
   })();
 </script>

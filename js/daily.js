@@ -40,7 +40,7 @@
   let backFn = null, timers = [], recCleanup = null;
   const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); };
   const show = (html, { t = window.COURSE.title, onBack = null } = {}) => {
-    timers.forEach(clearTimeout); timers = []; if (recCleanup) { recCleanup(); recCleanup = null; }
+    timers.forEach(clearTimeout); timers = []; if (window.Karaoke) window.Karaoke.stop(); if (recCleanup) { recCleanup(); recCleanup = null; }
     app.innerHTML = html; title.textContent = t; backFn = onBack;
     back.style.visibility = onBack ? "visible" : "hidden"; app.scrollTop = 0;
   };
@@ -128,17 +128,22 @@
     go();
   }
 
-  // 1) 듣고 따라 말하기
+  // 1) 함께 읽기: 소리를 들으며 단어가 하나씩 켜져요 · 단어를 누르면 그 단어 소리가 나요
+  let hlOn = true;   // 단어 따라가기 (끄면 혼자 읽기 연습)
+  const words = (en) => en.split(/\s+/).filter(Boolean);
+  const cleanW = (w) => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
   function sListen(x, ctx) {
     let n = 0; const [i, tot] = ctx.pos();
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
-      <div class="step">① 듣고 따라 말해요</div>
-      <p class="sent">${esc(x.en)}</p>${koHide(x.ko)}
-      <div class="opts"><button class="btn" id="p1">🔊 듣기</button><button class="btn" id="p2">🐢 천천히</button></div>
+      <div class="step">① 함께 읽어요 <small class="hint">(단어를 누르면 소리가 나요)</small></div>
+      <p class="sent" id="rd">${words(x.en).map((w) => `<button class="w" type="button" data-w="${esc(cleanW(w))}">${esc(w)}</button>`).join(" ")}</p>${koHide(x.ko)}
+      <div class="opts"><button class="btn" id="p1">🔊 듣기</button><button class="btn" id="p2">🐢 천천히</button><button class="btn" id="hl">${hlOn ? "✨ 따라가기 켜짐" : "🙈 따라가기 꺼짐"}</button></div>
       ${recHtml()}
       <div class="opts"><button class="btn good big" id="said">따라 말했어요 <small id="n">0/2</small></button></div></div>`, { t: name0(), onBack: ctx.back });
-    const hear = () => speak([x.en]);
-    on("#p1", hear); on("#p2", () => speak([[x.en, "slow"]]));
+    const box = app.querySelector("#rd"), hear = () => window.Karaoke.say(box, x.en, "", hlOn);
+    on("#p1", hear); on("#p2", () => window.Karaoke.say(box, x.en, "slow", hlOn));
+    on("#hl", (b) => { hlOn = !hlOn; b.textContent = hlOn ? "✨ 따라가기 켜짐" : "🙈 따라가기 꺼짐"; });
+    on(".w", (b) => { window.Karaoke.stop(); speak([b.dataset.w]); });
     on("#said", () => { n++; app.querySelector("#n").textContent = n + "/2"; beep(true); if (n >= 2) later(() => ctx.next(), 350); else hear(); });
     later(hear, 250); bindRec(x);
   }
