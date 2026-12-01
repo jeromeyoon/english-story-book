@@ -149,7 +149,7 @@ mark.right-ans { background: #bff0cf; color: #1f7a4a; } mark.wrong-ans { backgro
 .grew h3 { margin: 0 0 8px; font-size: 1.1em; } .grew .listen { width: 100%; margin-top: 8px; }
 
 /* 문법: 주어 카드 · 그림 위 이모지 배지 */
-.gram .scene .badge { position: absolute; right: 12px; bottom: 10px; font-style: normal; font-size: clamp(30px, 7vmin, 56px); background: #fff; border: 4px solid var(--ink); border-radius: 50%; width: 1.7em; height: 1.7em; display: grid; place-items: center; line-height: 1; }
+.gram .scene .badge { position: absolute; right: 12px; bottom: 10px; font-style: normal; font-size: clamp(30px, 7vmin, 56px); background: #fff; border: 4px solid var(--ink); border-radius: 999px; min-width: 1.7em; height: 1.7em; padding: 0 .25em; display: grid; place-items: center; line-height: 1; white-space: nowrap; }
 .gram .scene.fb .badge { display: none; }
 .gram .subjgrid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .gram .subjcard { display: flex; flex-direction: column; align-items: center; gap: 2px; background: color-mix(in srgb, var(--c) 28%, #fff); border-radius: 22px; padding: 10px; box-shadow: 0 5px 0 rgba(0,0,0,.1); border: 4px solid var(--c); }
