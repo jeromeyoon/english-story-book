@@ -13,7 +13,7 @@
   },
   "story": {
    "total": 15,
-   "missing": 4
+   "missing": 0
   }
  },
  "items": [
@@ -175,7 +175,7 @@
     "We can find a barn on a farm. (우리는 농장에서 헛간을 찾을 수 있어요.)"
    ],
    "placeholder": "🏚️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -186,7 +186,7 @@
     "Farmers keep crops in the barn. (농부들은 곡식을 헛간에 보관해요.)"
    ],
    "placeholder": "🌾",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -197,7 +197,7 @@
     "A barn keeps the animals from the rain. (헛간은 동물들을 비로부터 지켜 줘요.)"
    ],
    "placeholder": "🌧️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -208,7 +208,7 @@
     "They are safe there. (그들은 거기에서 안전해요.)"
    ],
    "placeholder": "😊",
-   "done": false
+   "done": true
   }
  ]
 }
