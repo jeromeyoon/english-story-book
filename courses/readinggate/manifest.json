@@ -13,7 +13,7 @@
   },
   "story": {
    "total": 19,
-   "missing": 4
+   "missing": 0
   }
  },
  "items": [
@@ -219,7 +219,7 @@
     "When they were born, they looked the same. (그들이 태어났을 때, 둘은 똑같아 보였어요.)"
    ],
    "placeholder": "🐶",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -230,7 +230,7 @@
     "They did everything the same. (그들은 모든 것을 똑같이 했어요.)"
    ],
    "placeholder": "👯",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -241,7 +241,7 @@
     "Things became challenging. One began overtaking the other. (상황이 어려워졌어요. 한 마리가 다른 한 마리를 앞지르기 시작했어요.)"
    ],
    "placeholder": "🏃",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -252,7 +252,7 @@
     "Mum and dad stepped in. They put everything right. (엄마와 아빠가 나섰어요. 그들이 모든 것을 바로잡았어요.)"
    ],
    "placeholder": "👨‍👩‍👧",
-   "done": false
+   "done": true
   }
  ]
 }
