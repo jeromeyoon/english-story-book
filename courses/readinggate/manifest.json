@@ -12,8 +12,8 @@
    "missing": 0
   },
   "story": {
-   "total": 19,
-   "missing": 0
+   "total": 23,
+   "missing": 4
   }
  },
  "items": [
@@ -253,6 +253,50 @@
    ],
    "placeholder": "👨‍👩‍👧",
    "done": true
+  },
+  {
+   "kind": "story",
+   "file": "story/d6-1.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a cheerful hat fair in a town square with colorful stalls of hats from many countries; characters: Mimi (child bunny), Hana (a little girl in a traditional Korean gat hat and hanbok) and Max (a little boy with curly hair, a friendly show-off); a separate story from the others (simple round faces, flat style). Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: Mimi (child bunny) holding up a row of colorful hats at a hat stall and asking Max and Hana, who point at their favorite hats with big smiles",
+   "dialogue": [
+    "Which is your favorite hat? (어느 모자가 네가 제일 좋아하는 모자야?)"
+   ],
+   "placeholder": "🎩",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d6-2.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a cheerful hat fair in a town square with colorful stalls of hats from many countries; characters: Mimi (child bunny), Hana (a little girl in a traditional Korean gat hat and hanbok) and Max (a little boy with curly hair, a friendly show-off); a separate story from the others (simple round faces, flat style). Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: A big hat fair table covered with many different hats (a sombrero, a beret, a straw hat, a turban, a fur hat) with small flags from different countries beside them and a globe in the middle",
+   "dialogue": [
+    "They come from all around the world. (그것들은 세계 곳곳에서 왔어요.)"
+   ],
+   "placeholder": "🌍",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d6-3.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a cheerful hat fair in a town square with colorful stalls of hats from many countries; characters: Mimi (child bunny), Hana (a little girl in a traditional Korean gat hat and hanbok) and Max (a little boy with curly hair, a friendly show-off); a separate story from the others (simple round faces, flat style). Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: Hana (little girl) proudly wearing a black traditional Korean gat hat and a colorful hanbok, smiling, with a small Korean flag beside her",
+   "dialogue": [
+    "She wears a hat from Korea. (그녀는 한국에서 온 모자를 써요.)"
+   ],
+   "placeholder": "🇰🇷",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d6-4.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a cheerful hat fair in a town square with colorful stalls of hats from many countries; characters: Mimi (child bunny), Hana (a little girl in a traditional Korean gat hat and hanbok) and Max (a little boy with curly hair, a friendly show-off); a separate story from the others (simple round faces, flat style). Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: Max (little boy) trying on a funny moose-antler hat with a red maple leaf on it from Canada, looking in a mirror while Mimi and Hana laugh",
+   "dialogue": [
+    "Max tries on a funny hat from Canada. (맥스는 캐나다에서 온 웃긴 모자를 써 봐요.)"
+   ],
+   "placeholder": "🍁",
+   "done": false
   }
  ]
 }
