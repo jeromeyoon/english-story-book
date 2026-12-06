@@ -13,7 +13,7 @@
   },
   "story": {
    "total": 23,
-   "missing": 4
+   "missing": 0
   }
  },
  "items": [
@@ -263,7 +263,7 @@
     "Which is your favorite hat? (어느 모자가 네가 제일 좋아하는 모자야?)"
    ],
    "placeholder": "🎩",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -274,7 +274,7 @@
     "They come from all around the world. (그것들은 세계 곳곳에서 왔어요.)"
    ],
    "placeholder": "🌍",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -285,7 +285,7 @@
     "She wears a hat from Korea. (그녀는 한국에서 온 모자를 써요.)"
    ],
    "placeholder": "🇰🇷",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -296,7 +296,7 @@
     "Max tries on a funny hat from Canada. (맥스는 캐나다에서 온 웃긴 모자를 써 봐요.)"
    ],
    "placeholder": "🍁",
-   "done": false
+   "done": true
   }
  ]
 }
