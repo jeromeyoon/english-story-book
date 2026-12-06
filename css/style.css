@@ -185,3 +185,14 @@ mark.right-ans { background: #bff0cf; color: #1f7a4a; } mark.wrong-ans { backgro
 .gram .stage { display: flex; flex-direction: column; gap: 2px; align-items: flex-start; text-align: left; background: #fff; border-radius: 22px; padding: 14px 20px; box-shadow: 0 5px 0 rgba(0,0,0,.1); position: relative; font-size: 1.1em; }
 .gram .stage small { opacity: .7; } .gram .stage i { position: absolute; right: 16px; top: 14px; font-style: normal; }
 .gram .stage.rec { border: 4px solid #ffd54a; background: #fff8d6; }
+
+/* ---- 강세(액센트) 표시 (js/stress-ui.js) : html.stress-on 일 때만 보여요 ---- */
+.sy.s { display: inline; }
+.stress-on .sy.s { font-weight: 900; color: #e0364f; text-decoration: underline; text-decoration-thickness: .09em; text-underline-offset: .14em; text-decoration-skip-ink: none; }
+.stress-on .sy:not(:last-child)::after { content: "·"; font-weight: 400; color: #8a93a8; margin: 0 .03em; }
+.stress-on .sy.s:not(:last-child)::after { text-decoration: none; display: inline-block; }
+.stress-on mark .sy.s, .stress-on .chip .sy.s { color: #c2203a; }
+#stressBtn { font: inherit; font-size: .8em; font-weight: 700; border: 2px solid #e0364f; color: #e0364f; background: #fff; border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+#stressBtn.off { border-color: #b8c0cf; color: #8a93a8; }
+#stressBtn.off .sy.s { font-weight: 400; }
+#stressBtn .sy.s { font-weight: 900; text-decoration: underline; }

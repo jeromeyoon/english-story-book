@@ -8,3 +8,8 @@
 - `tools/` 그림 지시서 생성·그림 용량 줄이기 / `docs/WORKFLOW.md` 새 교재 만드는 순서 / `art/` 그림 스타일 가이드와 원본
 
 실행: `python3 -m http.server` 후 http://localhost:8000
+
+## 강세(액센트) 표시
+- 2음절 이상 단어의 강세 음절을 **굵게+빨강+밑줄**로, 음절 사이에 작은 점(·)으로 보여줍니다. (예: Kev·in, a·**round**)
+- 켜고 끄기: 위쪽 "강세" 버튼(기억됨) · 주소 `?stress=0`/`?stress=1` · 콘솔 `Stress.set(false)`
+- 데이터는 `js/stress.js`(자동 생성). 새 단어를 추가한 뒤 `pip install cmudict` → `python3 tools/gen_stress.py` 로 다시 만들고 출력되는 "불확실" 목록을 확인하세요. 고칠 단어는 `tools/stress_overrides.json` (`"word": "FAR-mer"`, 빈 문자열이면 표시 안 함).
