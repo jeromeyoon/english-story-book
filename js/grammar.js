@@ -9,7 +9,7 @@
 
   const store = {
     get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
-    set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
+    set(o) { try { if (window.OQ) window.OQ.save(KEY, o); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
   };
   const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   const today = () => iso(new Date());
@@ -295,7 +295,11 @@
       const s = state(), st = 3;
       missed.forEach((k) => { if (k) s.rev[k] = { box: 1, next: addDays(INTERVALS[0]) }; });   // 틀린 문장은 내일 다시 나와요   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
       s.lessons[id] = { stars: Math.max((s.lessons[id] || {}).stars || 0, st), date: new Date().toISOString().slice(0, 10) };
-      store.set(s); finish(L, pool, st, grew);
+      if (s.part) delete s.part[id]; store.set(s); finish(L, pool, st, grew);
+    }, (x, clean) => {   // 문제를 하나 풀 때마다 바로 저장 (틀린 문장은 복습 목록에 먼저 올려요)
+      const s = state(), k = keyOf(x); s.part = s.part || {}; s.part[id] = { date: today() };
+      if (k && !clean && !s.rev[k]) s.rev[k] = { box: 1, next: addDays(INTERVALS[0]) };
+      store.set(s);
     });
   }
 

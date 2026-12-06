@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="영어 그림책">
 <meta name="theme-color" content="#bfe6ff">
 <link rel="manifest" href="manifest.webmanifest">
@@ -37,7 +39,19 @@
     </ol>
     <p class="note">소리는 기기의 영어 음성으로 읽어 줍니다. 무음 모드가 켜져 있으면 소리가 나지 않을 수 있어요.</p>
   </section>
+  <section class="backup" aria-labelledby="bk">
+    <h2 id="bk">내 기록 보관</h2>
+    <p class="note">공부 기록은 이 기기 안에만 저장돼요. 가끔 파일로 내보내 두면 안전해요.</p>
+    <div class="bkrow">
+      <button type="button" id="bk-out">📤 기록 내보내기</button>
+      <button type="button" id="bk-in">📥 기록 가져오기</button>
+      <input type="file" id="bk-file" accept="application/json,.json" hidden>
+    </div>
+    <p class="note" id="bk-msg" role="status"></p>
+    <p class="note" id="oq-saved"></p>
+  </section>
 </main>
+<script src="js/persist.js"></script>
 <script src="courses/courses.js"></script>
 <script>
   (function () {
@@ -78,6 +92,16 @@
       });
     }
     render();
+    var msg = document.getElementById("bk-msg"), file = document.getElementById("bk-file");
+    document.getElementById("bk-out").addEventListener("click", function () {
+      if (!OQ.keys().length) { msg.textContent = "아직 내보낼 기록이 없어요."; return; }
+      OQ.exportFile().then(function () { msg.textContent = "기록 파일을 만들었어요. 파일 앱이나 AirDrop으로 보관하세요."; });
+    });
+    document.getElementById("bk-in").addEventListener("click", function () { file.click(); });
+    file.addEventListener("change", function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      OQ.importFile(f, function (r) { msg.textContent = r.msg; if (r.ok) render(); file.value = ""; });
+    });
     if ("serviceWorker" in navigator && location.protocol.indexOf("http") === 0) navigator.serviceWorker.register("sw.js").catch(function () {});
   })();
 </script>

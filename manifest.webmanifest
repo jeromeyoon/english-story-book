@@ -1,7 +1,9 @@
 {
   "name": "영어 그림책",
   "short_name": "영어그림책",
+  "id": "./index.html",
   "start_url": "./index.html",
+  "scope": "./",
   "display": "standalone",
   "orientation": "any",
   "background_color": "#d6efff",

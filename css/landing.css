@@ -28,3 +28,6 @@ h2 { margin: 0 0 12px; font-size: 1.2em; }
 .howto { background: rgba(255,255,255,.75); border-radius: 24px; padding: 18px 22px; }
 .howto ol { margin: 0; padding-left: 1.3em; line-height: 1.7; } .note { opacity: .65; font-size: .85em; margin: 10px 0 0; }
 @media (max-width: 480px) { .hero { flex-direction: column; text-align: center; } }
+.backup .bkrow { display: flex; flex-wrap: wrap; gap: 10px; }
+.backup button { font: inherit; min-height: 44px; padding: 8px 18px; border: 0; border-radius: 999px; background: #fff; color: var(--ink); box-shadow: 0 3px 0 #cfd8e3; cursor: pointer; }
+.backup .note { margin: 8px 0 0; font-size: .85em; opacity: .75; }

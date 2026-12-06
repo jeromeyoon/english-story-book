@@ -8,7 +8,7 @@
   // ---------- 저장 ----------
   const store = {
     get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
-    set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
+    set(o) { try { if (window.OQ) window.OQ.save(KEY, o); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
   };
   const saveStars = (key, n) => {
     const s = store.get(); s.stars = s.stars || {};

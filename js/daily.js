@@ -8,7 +8,7 @@
   // ---------- 저장 / 날짜 ----------
   const store = {
     get() { try { return JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { return {}; } },
-    set(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
+    set(o) { try { if (window.OQ) window.OQ.save(KEY, o); else localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) {} },
   };
   const iso = (d) => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
   const today = () => iso(new Date());
@@ -100,6 +100,7 @@
             <span class="big-emoji">${D.emoji}</span>
             <b>Day ${D.day}</b><span>${D.title}</span><small>${D.ko} · 문장 ${D.sentences.length}개</small>
             <span class="stars">${stars((s.days[D.day] || {}).stars || 0)}</span>
+            ${s.part && s.part[D.day] && !(s.days[D.day] || {}).stars ? `<small>▶ 하던 중 ${Math.round(s.part[D.day].done / s.part[D.day].total * 100)}%</small>` : ""}
           </button>`).join("")}
       </div>`, { onBack: () => { location.href = "index.html"; } });
     bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
@@ -119,10 +120,10 @@
 
   // ---------- 단계 실행기 ----------
   // steps: [{ f: 화면함수(x, ctx), x }] — 각 화면은 끝나면 ctx.next() 를, 틀리면 ctx.miss() 를 부릅니다.
-  function run(steps, name, onDone) {
+  function run(steps, name, onDone, hook) {
     let i = 0, mist = 0, stepMiss = 0; const sid = Date.now(), grew = [], missed = new Set();
     const ctx = { miss() { mist++; stepMiss++; noteMiss(steps[i].x, sid); missed.add(keyOf(steps[i].x)); },
-      next() { if (!stepMiss && steps[i].f !== sListen) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } stepMiss = 0; i++; go(); },
+      next() { if (!stepMiss && steps[i].f !== sListen) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } if (hook) hook(steps[i], i + 1, steps.length, missed); stepMiss = 0; i++; go(); },
       pos: () => [i, steps.length], back: () => home() };
     function go() { if (i >= steps.length) return onDone(mist, grew, missed); steps[i].f(steps[i].x, ctx); }
     go();
@@ -244,13 +245,21 @@
     const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sOrder, x })), ...xs.map((x) => ({ f: sRecall, x }))];
     const extra = [...xs.map((x) => ({ f: sBlank, x })), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
     title.textContent = name;
+    // 한 문장을 끝낼 때마다(떠올리기 단계) 바로 저장: Day 중간에 닫아도 푼 문장은 복습에 남아요
+    const hook = (step, done, total, missed) => {
+      const s = state(), t = today(), x = step.x; s.part = s.part || {};
+      if (step.f === sRecall && (!s.sent[x.id] || missed.has(x.id))) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) };
+      s.part[n] = { done, total, date: t };
+      if (!s.log.includes(t)) s.log.push(t);
+      store.set(s);
+    };
     run(steps, name, (mist, grew, missed) => {
-      const s = state(), t = today(), st = 3;   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
+      const s = state(), t = today(), st = 3; if (s.part) delete s.part[n];   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
       xs.forEach((x) => { if (!s.sent[x.id] || missed.has(x.id)) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });   // 틀린 문장은 내일 다시 복습
       s.days[n] = { stars: Math.max((s.days[n] || {}).stars || 0, st), date: t };
       if (!s.log.includes(t)) s.log.push(t);
       store.set(s); finishDay(D, xs, st, grew, extra, name);
-    });
+    }, hook);
   }
 
   function finishDay(D, xs, st, grew = [], extra = [], name = "") {
