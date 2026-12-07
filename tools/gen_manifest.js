@@ -12,10 +12,13 @@ const { PAIRS, STORIES, DAYS } = m.exports;
 const byId = Object.fromEntries(PAIRS.map(p => [p.id, p]));
 const items = [];
 const char = (file, desc) => items.push({ kind: "character", file, size: "512x512", desc });
+const BLOCK = ID === "jjmikey";   // 게임 교재: Mimi/Mom 대신 일반적인 블록형 게임 캐릭터(특정 유튜버 캐릭터 금지)
+if (!BLOCK) {
 char("mimi.png", "Mimi, white child bunny, pink inner ears, blue overalls, waving, friendly smile");
 char("mimi-happy.png", "Mimi jumping with joy (correct answer)");
 char("mimi-oops.png", "Mimi tilting head, small sweat drop, encouraging (wrong answer)");
 char("mom.png", "Mimi's mom: adult white bunny, pink inner ears, yellow apron, warm kind smile");
+}
 for (const S of STORIES) {
   items.push({ kind: "story", file: `story/${S.unit}-cover.png`, size: "1024x768", desc: `Book cover: "${S.title}". Mom bunny and Mimi (child bunny) in ${S.setting}. No text.` });
   S.panels.forEach((pn, i) => {
@@ -27,7 +30,8 @@ for (const S of STORIES) {
 }
 // 날짜별 문장 교재: 문장마다 장면 1장 (story/d<Day>-<번호>.png)
 for (const D of DAYS) D.sentences.forEach((x, i) => x.scene && items.push({ kind: "story", file: `story/d${D.day}-${i + 1}.png`, size: "1024x768",
-  desc: `Comic panel (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: ${x.scene}`,
+  desc: BLOCK ? `Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Show this sentence clearly: ${x.scene}`
+    : `Comic panel (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: ${x.scene}`,
   dialogue: [x.en + " (" + x.ko + ")"], placeholder: x.emoji }));
 for (const p of PAIRS) for (const s of ["a", "b"]) {
   const x = p[s];
@@ -59,5 +63,11 @@ for (const k of ["character", "story", "word"]) {
   md += `\n### ${k} (${g.length})\n`;
   for (const i of g) md += `- \`${i.file}\` (${i.size}) — ${i.desc}${i.dialogue ? `\n  - dialogue: ${i.dialogue.join(" / ")}` : ""}\n`;
 }
+if (BLOCK) md = md.replace(/먼저 `art\/STYLE\.md`[^\n]*\n/, `## 이 교재의 그림 기준 (art/STYLE.md의 토끼 캐릭터 대신 이 기준을 따르세요)
+- 스타일: 마인크래프트·로블록스 느낌의 **아이용 블록(큐브) 게임 일러스트**. 밝고 선명한 색, 네모난 픽셀 질감, 부드러운 그림자, 무섭지 않게(몹도 귀엽게). 4:3 가로, 글자·로고·UI 금지, 위쪽 30%는 단순하게.
+- 주인공은 **일반적인 블록형 게임 캐릭터 2명**입니다. 둘은 모든 그림에서 똑같이 보여야 해요: ① 청록색 셔츠에 파란 바지 ② 주황색 후드티에 갈색 바지. 얼굴은 네모난 머리에 단순한 눈·입(스티브 같은 일반 블록형 캐릭터).
+- 몹(괴물)은 **일반적인 블록형 몹**: 초록 네모 몸의 크리퍼 같은 몹, 초록 피부 좀비 같은 몹, 블록형 소·돼지·늑대. 특정 영상·채널·유튜버(JJ, Mikey, Maizen 등)의 캐릭터나 로고, 공식 스킨을 그대로 그리지 마세요. 마인크래프트·로블록스의 로고·상표도 넣지 마세요.
+- 첫 그림(d1-1)을 기준 그림으로 만들고, 이후 모든 그림에서 두 캐릭터의 옷 색과 생김새를 같게 유지하세요.
+`);
 fs.writeFileSync(`art/BRIEF-${ID}.md`, md);
 console.log(JSON.stringify(counts), "missing:", missing.length);

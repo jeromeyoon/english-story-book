@@ -37,4 +37,17 @@ const COURSES = [
     cover: "courses/grammar-be-have/img/mimi.png",
     color: "#7bd88f",
   },
+  {
+    id: "jjmikey",
+    type: "daily",
+    grade: "초등 1학년",
+    subject: "영어",
+    title: "게임 영상 영어",
+    en: "Game Video English",
+    desc: "게임 영상에서 자주 나오는 구동사 26개와 문장 패턴 38개를 하루 4문장씩 듣고, 따라 말하고, 빈칸 · 순서 맞추기로 익혀요.",
+    days: 16,
+    sentences: 64,
+    cover: "courses/jjmikey/img/story/d1-1.jpg",
+    color: "#7bd88f",
+  },
 ];

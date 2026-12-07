@@ -1,0 +1,145 @@
+# Codex 작업 지시서 (자동 생성: node tools/gen_manifest.js)
+
+## 이 교재의 그림 기준 (art/STYLE.md의 토끼 캐릭터 대신 이 기준을 따르세요)
+- 스타일: 마인크래프트·로블록스 느낌의 **아이용 블록(큐브) 게임 일러스트**. 밝고 선명한 색, 네모난 픽셀 질감, 부드러운 그림자, 무섭지 않게(몹도 귀엽게). 4:3 가로, 글자·로고·UI 금지, 위쪽 30%는 단순하게.
+- 주인공은 **일반적인 블록형 게임 캐릭터 2명**입니다. 둘은 모든 그림에서 똑같이 보여야 해요: ① 청록색 셔츠에 파란 바지 ② 주황색 후드티에 갈색 바지. 얼굴은 네모난 머리에 단순한 눈·입(스티브 같은 일반 블록형 캐릭터).
+- 몹(괴물)은 **일반적인 블록형 몹**: 초록 네모 몸의 크리퍼 같은 몹, 초록 피부 좀비 같은 몹, 블록형 소·돼지·늑대. 특정 영상·채널·유튜버(JJ, Mikey, Maizen 등)의 캐릭터나 로고, 공식 스킨을 그대로 그리지 마세요. 마인크래프트·로블록스의 로고·상표도 넣지 마세요.
+- 첫 그림(d1-1)을 기준 그림으로 만들고, 이후 모든 그림에서 두 캐릭터의 옷 색과 생김새를 같게 유지하세요.
+
+## 규칙
+- 아래 **없는 그림만** 만듭니다. 이미 있는 파일은 건드리지 마세요.
+- 단어 그림: 512×512 투명 PNG → `courses/jjmikey/img/<file>`
+- 동화 장면: 1024×768 PNG → `courses/jjmikey/img/<file>` 로 저장(앱 쪽에서 JPEG로 변환하니 PNG로 두면 됨). 글자 금지, 위쪽 35%는 단순하게. 아래 dialogue(말하거나 읽는 문장)에 맞게 인물의 행동/표정이 보이게. 반대말 교재는 반대 개념 두 가지가 한 장면에 함께 보이게.
+- 코드(js/css/html)는 수정 금지. 끝나면 만든 파일 목록과 크기를 보고하세요.
+
+## 만들어야 할 그림 (64개)
+
+### story (64)
+- `story/d1-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a green blocky survival world with grass hills, trees and a cave entrance; two generic blocky game adventurers (one in a teal shirt, one in an orange hoodie) look the same in every picture. Show this sentence clearly: The orange-hoodie blocky adventurer runs behind with one hand raised to say wait; the teal-shirt one turns around
+  - dialogue: Hang on! Wait for me. (잠깐만! 나 기다려 줘.)
+- `story/d1-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a green blocky survival world with grass hills, trees and a cave entrance; two generic blocky game adventurers (one in a teal shirt, one in an orange hoodie) look the same in every picture. Show this sentence clearly: A green blocky creeper-like mob stands right behind the teal adventurer; the orange adventurer points and warns
+  - dialogue: Watch out! A creeper is behind you. (조심해! 네 뒤에 크리퍼가 있어.)
+- `story/d1-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a green blocky survival world with grass hills, trees and a cave entrance; two generic blocky game adventurers (one in a teal shirt, one in an orange hoodie) look the same in every picture. Show this sentence clearly: Both adventurers walk toward a dark cave entrance in a hill, one waving the other forward
+  - dialogue: Let's go to the cave. (동굴로 가자.)
+- `story/d1-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a green blocky survival world with grass hills, trees and a cave entrance; two generic blocky game adventurers (one in a teal shirt, one in an orange hoodie) look the same in every picture. Show this sentence clearly: An adventurer at a crafting table puts blocks together to make a wooden sword
+  - dialogue: I'll make a sword. (내가 칼을 만들게.)
+- `story/d2-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky world with a sandy desert, a small treasure chest and a half-built wooden house; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer runs ahead and waves the teal one over with a big smile
+  - dialogue: Come on, follow me! (어서, 날 따라와!)
+- `story/d2-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky world with a sandy desert, a small treasure chest and a half-built wooden house; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Both adventurers stand in front of a closed wooden chest, curious faces, lid slightly open with a glow
+  - dialogue: Let's find out what is in the chest. (상자 안에 뭐가 있는지 알아보자.)
+- `story/d2-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky world with a sandy desert, a small treasure chest and a half-built wooden house; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer places a wooden block on a half-built blocky house, looking proud
+  - dialogue: I'm going to build a house. (나는 집을 지을 거야.)
+- `story/d2-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky world with a sandy desert, a small treasure chest and a half-built wooden house; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers look at a huge dark cave opening in a mountain, one pointing
+  - dialogue: It looks like a big cave. (큰 동굴처럼 보여.)
+- `story/d3-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky mine with torches, stone walls, gold and diamond ore; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer stands wide-eyed in front of a wall of shiny gold blocks, the other points at it
+  - dialogue: Look at all this gold! (여기 금 좀 봐!)
+- `story/d3-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky mine with torches, stone walls, gold and diamond ore; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers hold torches and look around a dark cave for a safe spot
+  - dialogue: Let's look for a safe place. (안전한 곳을 찾아보자.)
+- `story/d3-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky mine with torches, stone walls, gold and diamond ore; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers freeze with surprised faces, ears perked, as a dark tunnel ahead glows slightly
+  - dialogue: What's that sound? (저 소리 뭐야?)
+- `story/d3-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky mine with torches, stone walls, gold and diamond ore; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer points at a green blocky creeper-like mob around a corner while the other steps back
+  - dialogue: There's a creeper! (크리퍼가 있어!)
+- `story/d4-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky forest with a river, a wooden bridge and apple trees; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Both adventurers run out of a dark cave mouth into sunlight, looking back nervously
+  - dialogue: Get out of here! (여기서 나가!)
+- `story/d4-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky forest with a river, a wooden bridge and apple trees; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Both adventurers walk across a wooden bridge toward a bright castle on a hill, one cheering the other on
+  - dialogue: Keep going! We're almost there. (계속 가! 거의 다 왔어.)
+- `story/d4-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky forest with a river, a wooden bridge and apple trees; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer with sparkling eyes looks at a giant glowing blocky tree house
+  - dialogue: This is amazing! (이거 정말 멋져!)
+- `story/d4-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky forest with a river, a wooden bridge and apple trees; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer hands a loaf of blocky bread to the teal adventurer with a smile
+  - dialogue: You can eat the bread. (빵을 먹어도 돼.)
+- `story/d5-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky snowy mountain and a lava lake with stone paths; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The teal adventurer runs far ahead on a path; the orange adventurer waves and jogs behind
+  - dialogue: I'll catch up to you. (금방 따라갈게.)
+- `story/d5-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky snowy mountain and a lava lake with stone paths; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: A blocky grass field changes into bright orange lava blocks while two adventurers watch in surprise
+  - dialogue: Everything turns into lava! (모든 게 용암으로 변해요!)
+- `story/d5-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky snowy mountain and a lava lake with stone paths; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers sit by a campfire with a cooked blocky fish
+  - dialogue: We can eat the fish. (우리 물고기를 먹을 수 있어.)
+- `story/d5-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky snowy mountain and a lava lake with stone paths; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer climbs up a tall blocky tree with leaves, the other looks up
+  - dialogue: I can climb the tree. (나는 나무에 올라갈 수 있어.)
+- `story/d6-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky night plain with a few zombie-like green mobs, a campfire and a small tent; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Both adventurers sprint away from a slow green blocky zombie-like mob under the moon
+  - dialogue: Run away from the zombie! (좀비한테서 도망쳐!)
+- `story/d6-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky night plain with a few zombie-like green mobs, a campfire and a small tent; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer proudly stands by a little tent and a campfire he just set up
+  - dialogue: I set up a camp. (내가 캠프를 차렸어.)
+- `story/d6-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky night plain with a few zombie-like green mobs, a campfire and a small tent; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers look from far away at a spotted blocky cow-like animal, thinking with a hand on the chin
+  - dialogue: I think it is a cow. (소인 것 같아.)
+- `story/d6-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky night plain with a few zombie-like green mobs, a campfire and a small tent; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer points at a small treasure chest half-hidden in the grass, asking the other
+  - dialogue: Is that a chest? (저거 상자야?)
+- `story/d7-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky village with small houses, a well and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer steps aside and gestures the teal one to go through a village gate first
+  - dialogue: Go ahead, you can go first. (먼저 해, 네가 먼저 가도 돼.)
+- `story/d7-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky village with small houses, a well and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers at a table with a simple map; a light bulb floats over one's head
+  - dialogue: We need to come up with a plan. (우리 계획을 생각해 내야 해.)
+- `story/d7-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky village with small houses, a well and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer pats the worried teal adventurer on the shoulder with a calm smile
+  - dialogue: Don't worry! (걱정 마!)
+- `story/d7-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky village with small houses, a well and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer holds up a sparkling blue diamond and jumps with joy
+  - dialogue: I got a diamond! (나 다이아몬드 얻었어!)
+- `story/d8-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ocean shore with a wooden dock, a small boat and a blocky aquarium; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers at an aquarium glass looking at a big black-and-white blocky whale
+  - dialogue: Check out this orca! (이 범고래 좀 봐!)
+- `story/d8-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ocean shore with a wooden dock, a small boat and a blocky aquarium; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer sits in a small wooden boat and holds a hand out to the teal adventurer on the dock
+  - dialogue: Get in the boat! (배에 타!)
+- `story/d8-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ocean shore with a wooden dock, a small boat and a blocky aquarium; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers smile at a group of tiny blocky kittens
+  - dialogue: They're so cute! (걔네 정말 귀여워!)
+- `story/d8-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ocean shore with a wooden dock, a small boat and a blocky aquarium; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Both adventurers run down a path with the sun setting behind blocky hills
+  - dialogue: We have to hurry. (우린 서둘러야 해.)
+- `story/d9-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky castle yard with a big wooden door, a drawbridge and a few stairs; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Both adventurers run through the open door of a small blocky house
+  - dialogue: Go in the house! (집 안으로 들어가!)
+- `story/d9-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky castle yard with a big wooden door, a drawbridge and a few stairs; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer runs so fast he leaves dust trails; the teal one holds up a hand to stop him
+  - dialogue: Slow down! You're too fast. (천천히! 너무 빨라.)
+- `story/d9-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky castle yard with a big wooden door, a drawbridge and a few stairs; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The teal adventurer sits on the ground rubbing his knee; the orange one leans in with a worried face
+  - dialogue: Are you okay? (너 괜찮아?)
+- `story/d9-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky castle yard with a big wooden door, a drawbridge and a few stairs; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers stand in front of a big locked door with question marks floating above them
+  - dialogue: What do we do now? (우리 이제 뭐 하지?)
+- `story/d10-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ruined temple with falling stone blocks, a long hallway and torches; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer gently puts a stone sword on the ground while the other watches
+  - dialogue: Put down the sword. (칼을 내려놓아.)
+- `story/d10-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ruined temple with falling stone blocks, a long hallway and torches; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Stone blocks fall from the temple ceiling; both adventurers cover their heads and jump back
+  - dialogue: Look out! Blocks are falling. (조심해! 블록이 떨어져.)
+- `story/d10-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ruined temple with falling stone blocks, a long hallway and torches; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers with torches look down a hallway, one points toward a far glowing door
+  - dialogue: Do you see the door? (문이 보여?)
+- `story/d10-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky ruined temple with falling stone blocks, a long hallway and torches; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer jumps with excitement in front of a big wrapped-up present block
+  - dialogue: I can't wait! (너무 기다려져!)
+- `story/d11-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky shoreline at dusk with a wooden dock, stars appearing, and a half-built boat; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers run toward their house while the sky turns purple and the first stars appear
+  - dialogue: Hurry up! It's getting dark. (서둘러! 어두워지고 있어.)
+- `story/d11-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky shoreline at dusk with a wooden dock, stars appearing, and a half-built boat; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The teal adventurer holds wood blocks and asks the other, with a half-built boat on the beach
+  - dialogue: Can we build a boat? (우리 배를 만들어도 돼?)
+- `story/d11-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky shoreline at dusk with a wooden dock, stars appearing, and a half-built boat; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer checks empty hands with a worried face and an empty inventory bar
+  - dialogue: I don't have a sword. (나는 칼이 없어.)
+- `story/d11-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky shoreline at dusk with a wooden dock, stars appearing, and a half-built boat; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers lie on a grassy hill looking up at a sky full of square stars
+  - dialogue: I want to see the stars. (별을 보고 싶어.)
+- `story/d12-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky savanna with a huge elephant-like animal, a lava pit with a fence, and a path; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer waves the teal one over to see something on the ground
+  - dialogue: Come here! Look at this. (이리 와! 이것 좀 봐.)
+- `story/d12-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky savanna with a huge elephant-like animal, a lava pit with a fence, and a path; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two small adventurers stand next to a huge blocky elephant-like animal looking up in awe
+  - dialogue: It's so big! (정말 커!)
+- `story/d12-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky savanna with a huge elephant-like animal, a lava pit with a fence, and a path; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer holds the other's arm near a glowing orange lava pit behind a fence
+  - dialogue: Be careful with the lava. (용암 조심해.)
+- `story/d12-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky savanna with a huge elephant-like animal, a lava pit with a fence, and a path; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer gives a thumbs-up to a finished colorful blocky tower
+  - dialogue: That looks great! (그거 멋있어 보여!)
+- `story/d13-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky obstacle course with colorful platforms, a finish flag and a maze of blocks; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: A tired adventurer sits on the ground waving a small white flag, the other encourages him
+  - dialogue: I give up! (나 포기!)
+- `story/d13-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky obstacle course with colorful platforms, a finish flag and a maze of blocks; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer looks around a maze of stone walls, scratching his head
+  - dialogue: Where is the door? (문이 어디 있어?)
+- `story/d13-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky obstacle course with colorful platforms, a finish flag and a maze of blocks; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers run on a race track toward a finish flag, both smiling
+  - dialogue: We're going to win! (우리가 이길 거야!)
+- `story/d13-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky obstacle course with colorful platforms, a finish flag and a maze of blocks; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer stands on top of a finished tower with both arms up and confetti blocks around
+  - dialogue: I did it! (내가 해냈어!)
+- `story/d14-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky farm with fences, pigs, a barn and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer pulls the teal one back as a green blocky zombie-like mob walks nearer
+  - dialogue: Back up! The zombie is close. (뒤로 물러서! 좀비가 가까이 있어.)
+- `story/d14-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky farm with fences, pigs, a barn and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer holds a carrot toward a pink blocky pig on a farm
+  - dialogue: I have to feed the pig. (나는 돼지에게 먹이를 줘야 해.)
+- `story/d14-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky farm with fences, pigs, a barn and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The teal adventurer nods happily and points at the orange adventurer who just gave a good idea
+  - dialogue: You're right! (네 말이 맞아!)
+- `story/d14-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky farm with fences, pigs, a barn and a wheat field; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer chops a tree with an axe next to a small stack of wood logs
+  - dialogue: I need to get more wood. (나는 나무가 더 필요해.)
+- `story/d15-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky orchard with apple trees, a crafting table and a small shop; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer bends down to pick a red blocky apple from the grass under a tree
+  - dialogue: Pick up the apple. (사과를 주워.)
+- `story/d15-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky orchard with apple trees, a crafting table and a small shop; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer holds up a sparkling blue diamond in a cave and shouts with joy
+  - dialogue: I found a diamond! (나 다이아몬드를 찾았어!)
+- `story/d15-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky orchard with apple trees, a crafting table and a small shop; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Two adventurers stand in a stone room with no door, thinking, with question marks above their heads
+  - dialogue: How do we get out? (우리 어떻게 나가?)
+- `story/d15-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky orchard with apple trees, a crafting table and a small shop; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The teal adventurer counts a pile of red blocky apples while the orange one watches
+  - dialogue: How many apples do you have? (사과가 몇 개 있어?)
+- `story/d16-1.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky grass field at sunrise with a lookout tower and a row of wooden fences; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: An adventurer puts on a shiny blocky armor set in front of a wooden fence
+  - dialogue: Put on the armor. (갑옷을 입어.)
+- `story/d16-2.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky grass field at sunrise with a lookout tower and a row of wooden fences; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: A green blocky zombie-like mob walks toward two adventurers on a hill at sunrise
+  - dialogue: Here comes a zombie! (좀비가 와요!)
+- `story/d16-3.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky grass field at sunrise with a lookout tower and a row of wooden fences; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: The orange adventurer raises a hand, asking the teal adventurer to let him try a lever
+  - dialogue: Let me try. (내가 해 볼게.)
+- `story/d16-4.png` (1024x768) — Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a blocky grass field at sunrise with a lookout tower and a row of wooden fences; two generic blocky game adventurers (teal shirt, orange hoodie). Show this sentence clearly: Many green blocky zombie-like mobs walk toward a lookout tower while two adventurers watch from above
+  - dialogue: The zombies are coming! (좀비들이 오고 있어!)
