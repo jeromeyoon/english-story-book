@@ -9,7 +9,7 @@
  "counts": {
   "story": {
    "total": 102,
-   "missing": 38
+   "missing": 0
   }
  },
  "items": [
@@ -22,7 +22,7 @@
     "Thank you! (고마워!)"
    ],
    "placeholder": "🙏",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -77,7 +77,7 @@
     "Let's try it! (그거 해 보자!)"
    ],
    "placeholder": "💪",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -88,7 +88,7 @@
     "Sorry, my bad. (미안, 내 잘못이야.)"
    ],
    "placeholder": "😅",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -99,7 +99,7 @@
     "Can you help me? (나 좀 도와줄래?)"
    ],
    "placeholder": "🆘",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -154,7 +154,7 @@
     "No way! (말도 안 돼!)"
    ],
    "placeholder": "😲",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -165,7 +165,7 @@
     "Good job! (잘했어!)"
    ],
    "placeholder": "👏",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -242,7 +242,7 @@
     "Wow! Look at that! (우와! 저것 봐!)"
    ],
    "placeholder": "🤩",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -275,7 +275,7 @@
     "Jump! (점프해!)"
    ],
    "placeholder": "🦘",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -286,7 +286,7 @@
     "This way! (이쪽이야!)"
    ],
    "placeholder": "➡️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -297,7 +297,7 @@
     "Over there! (저쪽이야!)"
    ],
    "placeholder": "👉",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -308,7 +308,7 @@
     "Where are you? (너 어디 있어?)"
    ],
    "placeholder": "🔍",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -407,7 +407,7 @@
     "What's this? (이거 뭐야?)"
    ],
    "placeholder": "❓",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -418,7 +418,7 @@
     "It's chasing us! (그게 우릴 쫓아와!)"
    ],
    "placeholder": "🏃",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -451,7 +451,7 @@
     "Do you hear that? (저 소리 들려?)"
    ],
    "placeholder": "👂",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -484,7 +484,7 @@
     "Oh no! It's so big! (이런! 정말 커!)"
    ],
    "placeholder": "😱",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -517,7 +517,7 @@
     "Don't touch it! (그거 만지지 마!)"
    ],
    "placeholder": "🚫",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -539,7 +539,7 @@
     "It's going to blow up! (터질 거야!)"
    ],
    "placeholder": "💥",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -616,7 +616,7 @@
     "Get away from it! (그것에서 떨어져!)"
    ],
    "placeholder": "🏃‍♂️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -627,7 +627,7 @@
     "Hide behind the wall! (벽 뒤에 숨어!)"
    ],
    "placeholder": "🫣",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -671,7 +671,7 @@
     "It's done! (다 됐어!)"
    ],
    "placeholder": "✅",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -682,7 +682,7 @@
     "Make it bigger! (더 크게 만들어!)"
    ],
    "placeholder": "📏",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -693,7 +693,7 @@
     "We can use this. (이걸 쓸 수 있어.)"
    ],
    "placeholder": "🛠️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -715,7 +715,7 @@
     "Put the block here. (블록을 여기 놓아.)"
    ],
    "placeholder": "🧱",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -759,7 +759,7 @@
     "Check it out! (이것 좀 봐!)"
    ],
    "placeholder": "👀",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -770,7 +770,7 @@
     "Let's dig down. (아래로 파자.)"
    ],
    "placeholder": "⛏️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -781,7 +781,7 @@
     "Let's look around. (둘러보자.)"
    ],
    "placeholder": "🔦",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -858,7 +858,7 @@
     "Take this! (이거 받아!)"
    ],
    "placeholder": "🎁",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -869,7 +869,7 @@
     "Here you go. (자, 여기 있어.)"
    ],
    "placeholder": "🤲",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -880,7 +880,7 @@
     "Open the chest! (상자를 열어!)"
    ],
    "placeholder": "📦",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -979,7 +979,7 @@
     "Let's eat! (먹자!)"
    ],
    "placeholder": "🍽️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -990,7 +990,7 @@
     "I'm hungry. (배고파.)"
    ],
    "placeholder": "😋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1001,7 +1001,7 @@
     "It's so yummy! (정말 맛있어!)"
    ],
    "placeholder": "😋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1012,7 +1012,7 @@
     "Let's cook the fish. (물고기를 요리하자.)"
    ],
    "placeholder": "🍳",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1056,7 +1056,7 @@
     "I lost. (내가 졌어.)"
    ],
    "placeholder": "😢",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1078,7 +1078,7 @@
     "One more time! (한 번 더!)"
    ],
    "placeholder": "🔁",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1089,7 +1089,7 @@
     "It's time to go. (갈 시간이야.)"
    ],
    "placeholder": "⏰",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1111,7 +1111,7 @@
     "Let's start the game! (게임을 시작하자!)"
    ],
    "placeholder": "🏁",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -1133,7 +1133,7 @@
     "If you touch the lava, you lose. (용암을 만지면 져.)"
    ],
    "placeholder": "🌋",
-   "done": false
+   "done": true
   }
  ]
 }
