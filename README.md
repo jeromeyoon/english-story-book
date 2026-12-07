@@ -13,3 +13,8 @@
 - 2음절 이상 단어의 강세 음절을 **굵게+빨강+밑줄**로, 음절 사이에 작은 점(·)으로 보여줍니다. (예: Kev·in, a·**round**)
 - 켜고 끄기: 위쪽 "강세" 버튼(기억됨) · 주소 `?stress=0`/`?stress=1` · 콘솔 `Stress.set(false)`
 - 데이터는 `js/stress.js`(자동 생성). 새 단어를 추가한 뒤 `pip install cmudict` → `python3 tools/gen_stress.py` 로 다시 만들고 출력되는 "불확실" 목록을 확인하세요. 고칠 단어는 `tools/stress_overrides.json` (`"word": "FAR-mer"`, 빈 문자열이면 표시 안 함).
+
+## JJ and Mikey 에피소드 교재 (jjmikey)
+- 구조: 교재 `jjmikey` → 에피소드(영상 1편) → 상황 카드(1~2씬) → 씬(그림 1장 + 이어지는 약 4문장). 문장마다 영상 시간(`time`)을 달아 영상에서 찾아볼 수 있어요.
+- 에피소드 추가: ① `courses/jjmikey/episodes/<id>/data.js` 만들기(`backrooms/data.js` 를 본보기로: DAYS → scenes → 문장 `[id, en, ko, emoji, time, focus]`) ② `courses/jjmikey/episodes.js` 목록에 한 줄 + `courses/courses.js` 의 jjmikey 문장 수 갱신 ③ `node tools/gen_audio.js jjmikey/episodes/<id>` ④ `node tools/gen_manifest.js jjmikey/episodes/<id>` (그림 지시서 art/BRIEF-jjmikey.md) ⑤ `python3 tools/gen_stress.py` ⑥ `sw.js` 캐시 버전 올리기. 그림(`img/story/<씬 id>.jpg`)이 준비되면 data.js 의 `READY` 에 씬 id 를 추가하세요.
+- 학습 기록 키는 에피소드마다 `oq:jjmikey-<id>` (예전 `oq:jjmikey` 는 읽지 않고 그대로 둡니다). 옛 교재는 git 기록(커밋 63f0c5e 이전)에 남아 있어요.
