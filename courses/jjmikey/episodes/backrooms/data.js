@@ -7,6 +7,7 @@
 // 소리: node tools/gen_audio.js jjmikey/episodes/backrooms / 그림 지시서: node tools/gen_manifest.js jjmikey/episodes/backrooms
 const READY = new Set(["sc01", "sc02", "sc03", "sc04", "sc05", "sc06", "sc07", "sc08", "sc09", "sc10", "sc11", "sc12", "sc13", "sc14"]);   // 그림 파일(img/story/<씬 id>.jpg)을 넣은 씬 id(sc01~)를 여기에 추가하면 앱이 그림을 불러와요
 const setting0 = "a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture";
+const EPART = "마인크래프트를 따라 한 그림체의 \"백룸\" — 노란 벽지 같은 좁은 복도, 윙윙거리는 형광등, 눅눅한 바닥, 문·사물함·포스터·화살표, 큰 창고. 몹은 **독자적인 초록 블록 몹** 1종(초록 네모 몸, 단순한 얼굴, 모든 씬에서 같은 모습 — 공식 크리퍼를 그대로 복제하지 말 것). 기존 14장이 이미 완성돼 있으니 새로 그릴 필요는 없고, 캐릭터 일관성의 기준으로 참고하세요.";
 const DAYS = [
   { day: 1, unit: "상황 카드", title: "Monster!", ko: "몬스터가 나타났을 때", emoji: "👾", color: "#8bc34a", setting: setting0, scenes: [
     { id: "sc01", title: "Chased!", ko: "몬스터가 쫓아와요", brief: "Both adventurers notice the green blocky mob racing toward them down a long yellow hallway; A points back and shouts, B looks around for a place to hide behind boxes and lockers", sentences: [

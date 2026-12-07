@@ -46,9 +46,9 @@ const COURSES = [
     en: "JJ and Mikey Episodes",
     unit: "상황 카드",
     desc: "게임 영상 한 편마다 자막에서 자주 나오는 쉬운 문장을 상황별 카드(몬스터를 만났을 때, 길을 찾을 때 …)로 모아 듣고, 따라 말하고, 빈칸 · 순서 맞추기로 익혀요. 문장 옆 시간으로 영상에서 찾아볼 수 있어요.",
-    days: 7,                              // 에피소드 1개(BACKROOMS)의 상황 카드 수
-    sentences: 56,
-    episodes: 1,
+    days: 7,                              // 에피소드 1개(BACKROOMS·CURSED TUNNEL)의 상황 카드 수
+    sentences: 112,
+    episodes: 2,
     cover: "icon.svg",
     color: "#e0b341",
   },
