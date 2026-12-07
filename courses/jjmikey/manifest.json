@@ -9,7 +9,7 @@
  "counts": {
   "story": {
    "total": 64,
-   "missing": 64
+   "missing": 0
   }
  },
  "items": [
@@ -22,7 +22,7 @@
     "Hang on! Wait for me. (잠깐만! 나 기다려 줘.)"
    ],
    "placeholder": "✋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -33,7 +33,7 @@
     "Watch out! A creeper is behind you. (조심해! 네 뒤에 크리퍼가 있어.)"
    ],
    "placeholder": "⚠️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -44,7 +44,7 @@
     "Let's go to the cave. (동굴로 가자.)"
    ],
    "placeholder": "🕳️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -55,7 +55,7 @@
     "I'll make a sword. (내가 칼을 만들게.)"
    ],
    "placeholder": "🗡️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -66,7 +66,7 @@
     "Come on, follow me! (어서, 날 따라와!)"
    ],
    "placeholder": "👋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -77,7 +77,7 @@
     "Let's find out what is in the chest. (상자 안에 뭐가 있는지 알아보자.)"
    ],
    "placeholder": "🎁",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -88,7 +88,7 @@
     "I'm going to build a house. (나는 집을 지을 거야.)"
    ],
    "placeholder": "🏠",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -99,7 +99,7 @@
     "It looks like a big cave. (큰 동굴처럼 보여.)"
    ],
    "placeholder": "🌄",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -110,7 +110,7 @@
     "Look at all this gold! (여기 금 좀 봐!)"
    ],
    "placeholder": "🪙",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -121,7 +121,7 @@
     "Let's look for a safe place. (안전한 곳을 찾아보자.)"
    ],
    "placeholder": "🔍",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -132,7 +132,7 @@
     "What's that sound? (저 소리 뭐야?)"
    ],
    "placeholder": "🔊",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -143,7 +143,7 @@
     "There's a creeper! (크리퍼가 있어!)"
    ],
    "placeholder": "😱",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -154,7 +154,7 @@
     "Get out of here! (여기서 나가!)"
    ],
    "placeholder": "🚪",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -165,7 +165,7 @@
     "Keep going! We're almost there. (계속 가! 거의 다 왔어.)"
    ],
    "placeholder": "➡️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -176,7 +176,7 @@
     "This is amazing! (이거 정말 멋져!)"
    ],
    "placeholder": "🤩",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -187,7 +187,7 @@
     "You can eat the bread. (빵을 먹어도 돼.)"
    ],
    "placeholder": "🍞",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -198,7 +198,7 @@
     "I'll catch up to you. (금방 따라갈게.)"
    ],
    "placeholder": "🏃‍♂️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -209,7 +209,7 @@
     "Everything turns into lava! (모든 게 용암으로 변해요!)"
    ],
    "placeholder": "🌋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -220,7 +220,7 @@
     "We can eat the fish. (우리 물고기를 먹을 수 있어.)"
    ],
    "placeholder": "🐟",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -231,7 +231,7 @@
     "I can climb the tree. (나는 나무에 올라갈 수 있어.)"
    ],
    "placeholder": "🌳",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -242,7 +242,7 @@
     "Run away from the zombie! (좀비한테서 도망쳐!)"
    ],
    "placeholder": "🧟",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -253,7 +253,7 @@
     "I set up a camp. (내가 캠프를 차렸어.)"
    ],
    "placeholder": "⛺",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -264,7 +264,7 @@
     "I think it is a cow. (소인 것 같아.)"
    ],
    "placeholder": "🐄",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -275,7 +275,7 @@
     "Is that a chest? (저거 상자야?)"
    ],
    "placeholder": "📦",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -286,7 +286,7 @@
     "Go ahead, you can go first. (먼저 해, 네가 먼저 가도 돼.)"
    ],
    "placeholder": "👉",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -297,7 +297,7 @@
     "We need to come up with a plan. (우리 계획을 생각해 내야 해.)"
    ],
    "placeholder": "💡",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -308,7 +308,7 @@
     "Don't worry! (걱정 마!)"
    ],
    "placeholder": "😊",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -319,7 +319,7 @@
     "I got a diamond! (나 다이아몬드 얻었어!)"
    ],
    "placeholder": "💎",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -330,7 +330,7 @@
     "Check out this orca! (이 범고래 좀 봐!)"
    ],
    "placeholder": "🐋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -341,7 +341,7 @@
     "Get in the boat! (배에 타!)"
    ],
    "placeholder": "🚣",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -352,7 +352,7 @@
     "They're so cute! (걔네 정말 귀여워!)"
    ],
    "placeholder": "🐱",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -363,7 +363,7 @@
     "We have to hurry. (우린 서둘러야 해.)"
    ],
    "placeholder": "⏰",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -374,7 +374,7 @@
     "Go in the house! (집 안으로 들어가!)"
    ],
    "placeholder": "🏡",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -385,7 +385,7 @@
     "Slow down! You're too fast. (천천히! 너무 빨라.)"
    ],
    "placeholder": "🐢",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -396,7 +396,7 @@
     "Are you okay? (너 괜찮아?)"
    ],
    "placeholder": "🩹",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -407,7 +407,7 @@
     "What do we do now? (우리 이제 뭐 하지?)"
    ],
    "placeholder": "❓",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -418,7 +418,7 @@
     "Put down the sword. (칼을 내려놓아.)"
    ],
    "placeholder": "🗡️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -429,7 +429,7 @@
     "Look out! Blocks are falling. (조심해! 블록이 떨어져.)"
    ],
    "placeholder": "🧱",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -440,7 +440,7 @@
     "Do you see the door? (문이 보여?)"
    ],
    "placeholder": "🚪",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -451,7 +451,7 @@
     "I can't wait! (너무 기다려져!)"
    ],
    "placeholder": "🎉",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -462,7 +462,7 @@
     "Hurry up! It's getting dark. (서둘러! 어두워지고 있어.)"
    ],
    "placeholder": "🌆",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -473,7 +473,7 @@
     "Can we build a boat? (우리 배를 만들어도 돼?)"
    ],
    "placeholder": "⛵",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -484,7 +484,7 @@
     "I don't have a sword. (나는 칼이 없어.)"
    ],
    "placeholder": "🙅",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -495,7 +495,7 @@
     "I want to see the stars. (별을 보고 싶어.)"
    ],
    "placeholder": "🌟",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -506,7 +506,7 @@
     "Come here! Look at this. (이리 와! 이것 좀 봐.)"
    ],
    "placeholder": "👈",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -517,7 +517,7 @@
     "It's so big! (정말 커!)"
    ],
    "placeholder": "🐘",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -528,7 +528,7 @@
     "Be careful with the lava. (용암 조심해.)"
    ],
    "placeholder": "🌋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -539,7 +539,7 @@
     "That looks great! (그거 멋있어 보여!)"
    ],
    "placeholder": "👍",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -550,7 +550,7 @@
     "I give up! (나 포기!)"
    ],
    "placeholder": "🏳️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -561,7 +561,7 @@
     "Where is the door? (문이 어디 있어?)"
    ],
    "placeholder": "🚪",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -572,7 +572,7 @@
     "We're going to win! (우리가 이길 거야!)"
    ],
    "placeholder": "🥇",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -583,7 +583,7 @@
     "I did it! (내가 해냈어!)"
    ],
    "placeholder": "🎊",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -594,7 +594,7 @@
     "Back up! The zombie is close. (뒤로 물러서! 좀비가 가까이 있어.)"
    ],
    "placeholder": "🧟",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -605,7 +605,7 @@
     "I have to feed the pig. (나는 돼지에게 먹이를 줘야 해.)"
    ],
    "placeholder": "🐷",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -616,7 +616,7 @@
     "You're right! (네 말이 맞아!)"
    ],
    "placeholder": "☝️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -627,7 +627,7 @@
     "I need to get more wood. (나는 나무가 더 필요해.)"
    ],
    "placeholder": "🪵",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -638,7 +638,7 @@
     "Pick up the apple. (사과를 주워.)"
    ],
    "placeholder": "🍎",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -649,7 +649,7 @@
     "I found a diamond! (나 다이아몬드를 찾았어!)"
    ],
    "placeholder": "💎",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -660,7 +660,7 @@
     "How do we get out? (우리 어떻게 나가?)"
    ],
    "placeholder": "🧭",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -671,7 +671,7 @@
     "How many apples do you have? (사과가 몇 개 있어?)"
    ],
    "placeholder": "🔢",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -682,7 +682,7 @@
     "Put on the armor. (갑옷을 입어.)"
    ],
    "placeholder": "🛡️",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -693,7 +693,7 @@
     "Here comes a zombie! (좀비가 와요!)"
    ],
    "placeholder": "🧟",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -704,7 +704,7 @@
     "Let me try. (내가 해 볼게.)"
    ],
    "placeholder": "🙋",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -715,7 +715,7 @@
     "The zombies are coming! (좀비들이 오고 있어!)"
    ],
    "placeholder": "🏃",
-   "done": false
+   "done": true
   }
  ]
 }
