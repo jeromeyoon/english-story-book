@@ -9,7 +9,7 @@
  "counts": {
   "story": {
    "total": 14,
-   "missing": 14
+   "missing": 0
   }
  },
  "items": [
@@ -27,7 +27,7 @@
     "Where can we hide? (우리 어디에 숨을까?) [2:01]"
    ],
    "placeholder": "👾",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -43,7 +43,7 @@
     "Let's get out of here. (여기서 나가자.) [0:51]"
    ],
    "placeholder": "👾",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -59,7 +59,7 @@
     "Let's go this way. (이쪽으로 가 보자.) [35:51]"
    ],
    "placeholder": "🧭",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -75,7 +75,7 @@
     "Maybe this is the exit. (여기가 출구일지도 몰라.) [50:35]"
    ],
    "placeholder": "🧭",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -91,7 +91,7 @@
     "One more to go. (하나만 더 하면 돼.) [12:28]"
    ],
    "placeholder": "🔑",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -107,7 +107,7 @@
     "Let's take it with us. (가져가자.) [36:25]"
    ],
    "placeholder": "🔑",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -123,7 +123,7 @@
     "The door is open! (문이 열렸어!) [45:15]"
    ],
    "placeholder": "🚪",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -139,7 +139,7 @@
     "Don't fall! (떨어지지 마!) [34:56]"
    ],
    "placeholder": "🚪",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -155,7 +155,7 @@
     "Maybe it's a hint. (힌트일지도 몰라.) [0:37]"
    ],
    "placeholder": "📜",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -171,7 +171,7 @@
     "Let's try. (해 보자.) [33:38]"
    ],
    "placeholder": "📜",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -187,7 +187,7 @@
     "Let's keep going. (계속 가자.) [10:39]"
    ],
    "placeholder": "🤝",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -203,7 +203,7 @@
     "Sweet! (좋아!) [4:29]"
    ],
    "placeholder": "🤝",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -219,7 +219,7 @@
     "That was scary. (무서웠어.) [2:20]"
    ],
    "placeholder": "😱",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -235,7 +235,7 @@
     "That was close! (아슬아슬했어!) [48:20]"
    ],
    "placeholder": "😱",
-   "done": false
+   "done": true
   }
  ]
 }

@@ -5,7 +5,7 @@
 //   문장 = [id, en, ko, emoji, time, focus]: id 는 학습 기록 키(고정, 바꾸지 마세요) · time 은 영상에서 대략 나오는 시간(예: "12:30") · focus 는 핵심 패턴
 //   씬 그림이 없으면 이모지 카드로 보여요
 // 소리: node tools/gen_audio.js jjmikey/episodes/backrooms / 그림 지시서: node tools/gen_manifest.js jjmikey/episodes/backrooms
-const READY = new Set([]);   // 그림 파일(img/story/<씬 id>.jpg)을 넣은 씬 id(sc01~)를 여기에 추가하면 앱이 그림을 불러와요
+const READY = new Set(["sc01", "sc02", "sc03", "sc04", "sc05", "sc06", "sc07", "sc08", "sc09", "sc10", "sc11", "sc12", "sc13", "sc14"]);   // 그림 파일(img/story/<씬 id>.jpg)을 넣은 씬 id(sc01~)를 여기에 추가하면 앱이 그림을 불러와요
 const setting0 = "a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture";
 const DAYS = [
   { day: 1, unit: "상황 카드", title: "Monster!", ko: "몬스터가 나타났을 때", emoji: "👾", color: "#8bc34a", setting: setting0, scenes: [
