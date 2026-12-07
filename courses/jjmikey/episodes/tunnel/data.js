@@ -3,7 +3,7 @@
 // 형식: 상황 카드 1장 = DAYS 한 칸(day = 카드 번호). 씬 = 이어지는 4문장 + 그림 1장(img/story/<씬 id>.jpg).
 //   문장 = [id, en, ko, emoji, time, focus]: id 는 학습 기록 키(고정, 바꾸지 마세요) · time 은 영상에서 대략 나오는 시간 · focus 는 핵심 패턴
 // 소리: node tools/gen_audio.js jjmikey/episodes/tunnel / 그림 지시서: node tools/gen_manifest.js jjmikey/episodes/tunnel
-const READY = new Set([]);   // 그림 파일(img/story/<씬 id>.jpg)을 넣은 씬 id 를 여기에 추가하면 앱이 그림을 불러와요
+const READY = new Set(["sc01", "sc02", "sc03", "sc04", "sc05", "sc06", "sc07", "sc08", "sc09", "sc10", "sc11", "sc12", "sc13", "sc14"]);   // 그림 파일(img/story/<씬 id>.jpg)을 넣은 씬 id 를 여기에 추가하면 앱이 그림을 불러와요
 const setting0 = "a blocky Minecraft-style village of cube houses, farm plots and fenced crops, with a dark abandoned stone train tunnel and old rails at the edge of the village; everything built from cube blocks with pixel textures";
 const EPART = "마인크래프트를 따라 한 그림체의 마을 + 버려진 기차 터널. 마을: 큐브 집, 밭, 울타리, 풍차. 터널: 어두운 돌벽·낡은 철길·거미줄·부서진 나무 기둥. 몹은 **독자적인 '기차 몬스터'** 1종 — 검은색·짙은 보라색 블록으로 만든 길쭉한 기관차 모양, 빨갛게 빛나는 네모 눈 2개와 삐죽삐죽한 네모 이빨, 연기 대신 보라색 블록 입자(애니메이션 속 특정 기차 캐릭터의 얼굴·색·번호를 그대로 따라 그리지 마세요). 역무원 '미스터 어텐던트'는 **남색 역무원 모자와 조끼를 입은 블록 아저씨**(회색 콧수염, 각진 머리, 모든 씬에서 같은 모습) 한 명이고, 마을 사람들은 색깔만 다른 단순한 블록 주민들이에요(공식 주민 모습 복제 금지). 에피소드 1과 똑같이 A(청록 셔츠·파란 바지)와 B(주황 후드티·갈색 바지) 두 블록 캐릭터가 주인공이에요.";
 const DAYS = [

@@ -9,7 +9,7 @@
  "counts": {
   "story": {
    "total": 14,
-   "missing": 14
+   "missing": 0
   }
  },
  "items": [
@@ -27,7 +27,7 @@
     "It's a sunny day. (해가 쨍쨍한 날이야.) [0:28]"
    ],
    "placeholder": "🌞",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -43,7 +43,7 @@
     "There might be a monster in this tunnel. (이 터널에 괴물이 있을지도 몰라.) [0:57]"
    ],
    "placeholder": "🌞",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -59,7 +59,7 @@
     "You're just imagining things. (넌 그냥 상상하는 거야.) [2:44]"
    ],
    "placeholder": "👂",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -75,7 +75,7 @@
     "It was so noisy last night. (어젯밤에 너무 시끄러웠어.) [3:56]"
    ],
    "placeholder": "👂",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -91,7 +91,7 @@
     "That monster is too dangerous. (그 괴물은 너무 위험해.) [6:56]"
    ],
    "placeholder": "😨",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -107,7 +107,7 @@
     "Let's check the security cameras. (보안 카메라를 확인하자.) [5:14]"
    ],
    "placeholder": "😨",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -123,7 +123,7 @@
     "What's that? (저게 뭐지?) [5:55]"
    ],
    "placeholder": "📹",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -139,7 +139,7 @@
     "Our security system kept us safe. (보안 시스템이 우리를 지켜 줬어.) [6:18]"
    ],
    "placeholder": "📹",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -155,7 +155,7 @@
     "Nice job, Mr. Attendant! (잘했어요, 역무원 아저씨!) [7:48]"
    ],
    "placeholder": "🪤",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -171,7 +171,7 @@
     "The pit is full of acid. (구덩이가 산으로 가득해.) [9:38]"
    ],
    "placeholder": "🪤",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -187,7 +187,7 @@
     "I fixed the train. (기차를 고쳤어.) [12:50]"
    ],
    "placeholder": "🚆",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -203,7 +203,7 @@
     "It broke through! (뚫고 나왔어!) [13:57]"
    ],
    "placeholder": "🚆",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -219,7 +219,7 @@
     "It's a fast monster! (빠른 괴물이야!) [15:29]"
    ],
    "placeholder": "🏃",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -235,7 +235,7 @@
     "Let's find a safe village. (안전한 마을을 찾자.) [17:21]"
    ],
    "placeholder": "🏃",
-   "done": false
+   "done": true
   }
  ]
 }
