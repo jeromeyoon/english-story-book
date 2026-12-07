@@ -29,8 +29,23 @@
     var c = COURSES.filter(function (x) { return x.id === id; })[0] || COURSES[0];
     window.COURSE = c; window.COURSE_ID = c.id; window.COURSE_BASE = "courses/" + c.id + "/";
     document.title = c.title;
-    var t = c.type, light = t === "daily" || t === "grammar";   // daily = 날짜별 문장, grammar = 문법 레슨, 그 외 = 동화 교재
-    (t === "daily" ? ["data.js", "audio.js", "timings.js"] : light ? ["data.js", "audio.js"] : ["data.js", "story.js", "audio.js"]).forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
+    var t = c.type, ep = new URLSearchParams(location.search).get("e");
+    if (t === "episodes") {   // 에피소드 교재: ?e=<에피소드 id> 가 없으면 에피소드 목록, 있으면 그 에피소드를 날짜별(daily) 학습 화면으로 엽니다
+      document.write('<script src="' + window.COURSE_BASE + 'episodes.js"><\/script>');
+      if (ep && /^[a-z0-9-]+$/.test(ep)) {
+        window.EPISODE_ID = ep; window.COURSE_ID = c.id + "-" + ep;                    // 기록 키: oq:jjmikey-<에피소드 id> (예전 oq:jjmikey 는 읽지 않아요)
+        window.COURSE_BASE = "courses/" + c.id + "/episodes/" + ep + "/";
+        window.NO_MASCOT = true; window.HOME_URL = "play.html?c=" + encodeURIComponent(c.id);
+        c = Object.assign({}, c, { type: "daily" }); window.COURSE = c; t = "daily";
+        ["data.js", "audio.js", "timings.js"].forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
+        document.write('<script>(window.EPISODES||[]).forEach(function(e){if(e.id===window.EPISODE_ID)window.COURSE=Object.assign({},window.COURSE,{title:e.title});});<\/script>');
+      } else {
+        document.write('<script src="js/persist.js"><\/script><script src="js/episodes.js"><\/script>'); return;
+      }
+    } else {
+      var light = t === "daily" || t === "grammar";   // daily = 날짜별 문장, grammar = 문법 레슨, 그 외 = 동화 교재
+      (t === "daily" ? ["data.js", "audio.js", "timings.js"] : light ? ["data.js", "audio.js"] : ["data.js", "story.js", "audio.js"]).forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
+    }
     document.write('<script src="js/persist.js"><\/script><script src="js/stress.js"><\/script><script src="js/sound.js"><\/script><script src="js/karaoke.js"><\/script><script src="js/talk.js"><\/script>');
     document.write('<script src="' + (t === "daily" ? "js/daily.js" : t === "grammar" ? "js/grammar.js" : "js/app.js") + '"><\/script><script src="js/stress-ui.js"><\/script>');
   })();

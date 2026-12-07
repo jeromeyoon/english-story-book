@@ -25,6 +25,7 @@
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const tokens = (en) => en.split(/\s+/).map((w) => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "")).filter(Boolean);
   const ALL = DAYS.flatMap((D) => D.sentences.map((s, i) => ({ ...s, id: s.id || `d${D.day}s${i + 1}`, img: s.img || `d${D.day}-${i + 1}`, day: D.day, i, color: D.color, words: tokens(s.en) })));
+  const SCENES = {}; DAYS.forEach((D) => (D.scenes || []).forEach((sc) => { SCENES[sc.id] = sc; }));   // 씬 교재: 씬 id → 씬
   const byDay = (n) => ALL.filter((x) => x.day === n);
   // 상황 카드 교재(D.unit 이 있는 교재): 카드 번호가 Day 번호 자리를 쓰되, 진행 기록은 "c<번호>" 키에 따로 저장해서
   // 예전 Day 기록(s.days[1..16], s.part)은 지우지 않고 그대로 둡니다. 문장 기록(s.sent·struggle·grew)은 문장 id 그대로 이어져요.
@@ -39,8 +40,8 @@
     : `<div class="scene ${cls}" style="--c:${x.color}"><span class="emo">${x.emoji}</span>` +
     `<img alt="" src="${BASE}img/story/${x.img}.jpg" onerror="this.parentNode.classList.add('fb');this.remove()"></div>`;
   const mimi = (mood = "") =>
-    `<span class="pic mimi ${mood}"><span class="emo">🐰</span>` +
-    `<img alt="" src="${BASE}img/mimi${mood ? "-" + mood : ""}.png" onerror="this.parentNode.classList.add('fb');this.remove()"></span>`;
+    `<span class="pic mimi ${mood}${window.NO_MASCOT ? " fb" : ""}"><span class="emo">🐰</span>` +
+    (window.NO_MASCOT ? "" : `<img alt="" src="${BASE}img/mimi${mood ? "-" + mood : ""}.png" onerror="this.parentNode.classList.add('fb');this.remove()">`) + `</span>`;
 
   // ---------- 화면 틀 ----------
   let backFn = null, timers = [], recCleanup = null;
@@ -111,7 +112,7 @@
             ${D.unit && known ? `<small>🧠 외운 문장 ${known}/${D.sentences.length}</small>` : ""}
             ${s.part && s.part[k] && !(s.days[k] || {}).stars ? `<small>▶ 하던 중 ${Math.round(s.part[k].done / s.part[k].total * 100)}%</small>` : ""}
           </button>`; }).join("")}
-      </div>`, { onBack: () => { location.href = "index.html"; } });
+      </div>`, { onBack: () => { location.href = window.HOME_URL || "index.html"; } });
     bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
     on("[data-d]", (el) => { const n = +el.dataset.d, D = DAYS.find((d) => d.day === n), got = (state().cparts || {})[pk(D)] || 0, np = partsOf(n).length; startDay(n, got < np ? got : 0); });
     const r = app.querySelector("#rev"); if (r) r.addEventListener("click", () => startReview(due));
@@ -132,10 +133,23 @@
   function run(steps, name, onDone, hook) {
     let i = 0, mist = 0, stepMiss = 0; const sid = Date.now(), grew = [], missed = new Set();
     const ctx = { miss() { mist++; stepMiss++; noteMiss(steps[i].x, sid); missed.add(keyOf(steps[i].x)); },
-      next() { if (!stepMiss && steps[i].f !== sListen) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } if (hook) hook(steps[i], i + 1, steps.length, missed); stepMiss = 0; i++; go(); },
+      next() { if (!stepMiss && steps[i].f !== sListen && steps[i].f !== sScene) { const g = noteClean(steps[i].x, sid); if (g) grew.push(g); } if (hook) hook(steps[i], i + 1, steps.length, missed); stepMiss = 0; i++; go(); },
       pos: () => [i, steps.length], back: () => home() };
     function go() { if (i >= steps.length) return onDone(mist, grew, missed); steps[i].f(steps[i].x, ctx); }
     go();
+  }
+
+  // 0) 씬 읽기(씬 교재): 그림 1장 위에 두고, 그 씬의 이어지는 문장들을 차례로 듣고 읽어요 (문장을 누르면 그 문장만 들려요)
+  function sScene(g, ctx) {
+    const [i, tot] = ctx.pos(), xs = g.sentences;
+    show(`${bar(i, tot)}<div class="book">${scene(g, "big")}
+      <div class="step">🎬 장면 ${esc(g.title)} <small class="hint">(문장을 누르면 소리가 나요)</small></div>
+      <div class="review">${xs.map((x, k) => `<button class="listen" data-k="${k}">🔊 ${esc(x.en)}${x.time ? ` <span class="vtime">▶ ${esc(x.time)}</span>` : ""} <small>${esc(x.ko)}</small></button>`).join("")}</div>
+      <div class="opts"><button class="btn" id="all">▶ 처음부터 이어서 듣기</button><button class="btn good big" id="nx">다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
+    on("[data-k]", (el) => speak([xs[+el.dataset.k].en]));
+    on("#all", () => speak(xs.map((x) => x.en)));
+    on("#nx", () => ctx.next());
+    later(() => speak(xs.map((x) => x.en)), 300);
   }
 
   // 1) 함께 읽기: 소리를 들으며 단어가 하나씩 켜져요 · 단어를 누르면 그 단어 소리가 나요
@@ -145,7 +159,7 @@
   function sListen(x, ctx) {
     let n = 0; const [i, tot] = ctx.pos();
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
-      <div class="step">① 함께 읽어요 <small class="hint">(단어를 누르면 소리가 나요)</small></div>
+      <div class="step">① 함께 읽어요 <small class="hint">(단어를 누르면 소리가 나요)</small>${x.time ? `<span class="vtime" title="영상에서 나오는 대략의 시간">▶ 영상 ${esc(x.time)}</span>` : ""}</div>
       <p class="sent" id="rd">${words(x.en).map((w) => `<button class="w" type="button" data-w="${esc(cleanW(w))}">${esc(w)}</button>`).join(" ")}</p>${koHide(x.ko)}
       <div class="opts"><button class="btn" id="p1">🔊 듣기</button><button class="btn" id="p2">🐢 천천히</button><button class="btn" id="hl">${hlOn ? "✨ 따라가기 켜짐" : "🙈 따라가기 꺼짐"}</button></div>
       ${recHtml()}
@@ -253,7 +267,9 @@
     // 오늘의 한 판(약 5분) = 듣기 → 순서 맞추기 → 떠올리기. 더 하고 싶으면 마지막에 빈칸 · 바꿔 말하기
     // 상황 카드는 미니 퀴즈(빈칸)를 본 흐름에 넣어요: 듣기 → 순서 맞추기 → 빈칸 → 떠올리기
     const blanks = xs.map((x) => ({ f: sBlank, x }));
-    const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sOrder, x })), ...(D.unit ? blanks : []), ...xs.map((x) => ({ f: sRecall, x }))];
+    // 씬 교재: 먼저 씬(그림 1장 + 이어지는 문장들)을 읽고 시작해요
+    const scn = [], seen = new Set(); xs.forEach((x) => { if (x.sceneId && !seen.has(x.sceneId)) { seen.add(x.sceneId); scn.push({ f: sScene, x: { id: "scene:" + x.sceneId, title: SCENES[x.sceneId].title, scene: x.scene, img: x.img, emoji: x.emoji, color: x.color, sentences: xs.filter((y) => y.sceneId === x.sceneId) } }); } });
+    const steps = [...scn, ...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sOrder, x })), ...(D.unit ? blanks : []), ...xs.map((x) => ({ f: sRecall, x }))];
     const extra = [...(D.unit ? [] : blanks), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
     title.textContent = name;
     // 한 문장을 끝낼 때마다(떠올리기 단계) 바로 저장: Day 중간에 닫아도 푼 문장은 복습에 남아요

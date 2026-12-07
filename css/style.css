@@ -196,3 +196,6 @@ mark.right-ans { background: #bff0cf; color: #1f7a4a; } mark.wrong-ans { backgro
 #stressBtn.off { border-color: #b8c0cf; color: #8a93a8; }
 #stressBtn.off .sy.s { font-weight: 400; }
 #stressBtn .sy.s { font-weight: 900; text-decoration: underline; }
+
+/* 에피소드 교재: 문장이 나오는 영상 시간 */
+.vtime { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: #fff3c4; color: #7a5a00; font-size: .8em; font-weight: 700; vertical-align: middle; }

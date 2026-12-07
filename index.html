@@ -53,12 +53,14 @@
 </main>
 <script src="js/persist.js"></script>
 <script src="courses/courses.js"></script>
+<script src="courses/jjmikey/episodes.js"></script>
 <script>
   (function () {
     // 진행도: 동화 교재 = 책별 별 합계 / 날짜별 교재 = Day별 별 합계
     function stars(c) {
       try {
         var d = JSON.parse(localStorage.getItem("oq:" + c.id) || "{}"), n = 0, i;
+        if (c.type === "episodes") { var ids = (window.EPISODES || []).map(function (e) { return e.id; }); ids.forEach(function (e) { try { var x = JSON.parse(localStorage.getItem("oq:" + c.id + "-" + e) || "{}"); for (i in (x.days || {})) if (i.charAt(0) === 'c') n += x.days[i].stars || 0; } catch (er) {} }); return n; }
         if (c.type === "daily") { for (i in (d.days || {})) if (!c.unit || i.charAt(0) === 'c') n += d.days[i].stars || 0; return n; /* 상황 카드 교재는 카드 키(c1~)만 셈: 예전 Day 기록은 그대로 두고 합산하지 않음 */ }
         if (c.type === "grammar") { for (i in (d.lessons || {})) n += d.lessons[i].stars || 0; return n; }
         var s = d.stars || {};
@@ -72,14 +74,14 @@
     function render() {
       var box = document.getElementById("courses");
       box.innerHTML = COURSES.filter(function (c) { return cur === "전체" || c.grade === cur; }).map(function (c) {
-        var daily = c.type === "daily", gram = c.type === "grammar", n = stars(c), max = (daily ? c.days : gram ? c.lessons : c.books) * 3;
+        var epi = c.type === "episodes", daily = c.type === "daily" || epi, gram = c.type === "grammar", n = stars(c), max = (epi ? c.days * c.episodes : daily ? c.days : gram ? c.lessons : c.books) * 3;
         return '<a class="course" href="play.html?c=' + encodeURIComponent(c.id) + '" style="--c:' + c.color + '">' +
           '<span class="cover"><img src="' + c.cover + '" alt="" loading="lazy" onerror="this.remove()"></span>' +
           '<span class="body"><span class="tag">' + c.grade + ' · ' + c.subject + '</span>' +
           '<b>' + c.title + '</b><i>' + c.en + '</i><span class="desc">' + c.desc + '</span>' +
-          '<span class="meta">' + (daily ? (c.unit ? c.unit + ' ' + c.days + '장' : '매일 ' + c.days + 'Day') + ' · 문장 ' + c.sentences + '개' : gram ? '레슨 ' + c.lessons + '개 · be / have / can' : '동화 ' + c.books + '권 · 반대말 ' + c.pairs + '쌍') + '</span>' +
+          '<span class="meta">' + (epi ? '에피소드 ' + c.episodes + '편 · 문장 ' + c.sentences + '개' : daily ? (c.unit ? c.unit + ' ' + c.days + '장' : '매일 ' + c.days + 'Day') + ' · 문장 ' + c.sentences + '개' : gram ? '레슨 ' + c.lessons + '개 · be / have / can' : '동화 ' + c.books + '권 · 반대말 ' + c.pairs + '쌍') + '</span>' +
           '<span class="prog" aria-label="별 ' + n + '/' + max + '"><span style="width:' + (n / max * 100) + '%"></span></span>' +
-          '<span class="go">' + (daily ? '외우러 가기 ▶' : gram ? '배우러 가기 ▶' : '읽으러 가기 ▶') + '</span></span></a>';
+          '<span class="go">' + (epi ? '영상 고르러 가기 ▶' : daily ? '외우러 가기 ▶' : gram ? '배우러 가기 ▶' : '읽으러 가기 ▶') + '</span></span></a>';
       }).join("");
     }
     if (grades.length > 1) {
