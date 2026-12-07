@@ -24,14 +24,20 @@
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const shuffle = (a) => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
   const tokens = (en) => en.split(/\s+/).map((w) => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "")).filter(Boolean);
-  const ALL = DAYS.flatMap((D) => D.sentences.map((s, i) => ({ ...s, id: `d${D.day}s${i + 1}`, day: D.day, i, color: D.color, words: tokens(s.en) })));
+  const ALL = DAYS.flatMap((D) => D.sentences.map((s, i) => ({ ...s, id: s.id || `d${D.day}s${i + 1}`, img: s.img || `d${D.day}-${i + 1}`, day: D.day, i, color: D.color, words: tokens(s.en) })));
   const byDay = (n) => ALL.filter((x) => x.day === n);
+  // 상황 카드 교재(D.unit 이 있는 교재): 카드 번호가 Day 번호 자리를 쓰되, 진행 기록은 "c<번호>" 키에 따로 저장해서
+  // 예전 Day 기록(s.days[1..16], s.part)은 지우지 않고 그대로 둡니다. 문장 기록(s.sent·struggle·grew)은 문장 id 그대로 이어져요.
+  const label = (D) => (D.unit ? `${D.unit} ${D.day}` : `Day ${D.day}`);
+  const pk = (D) => (D.unit ? "c" + D.day : D.day);
+  const MAXPART = 6;   // 한 판에 최대 6문장 (8문장 이하 카드는 한 번에, 더 많으면 균등하게 나눔)
+  const partsOf = (n) => { const xs = byDay(n), k = xs.length <= 8 ? 1 : Math.ceil(xs.length / MAXPART), sz = Math.ceil(xs.length / k); return Array.from({ length: k }, (_, j) => xs.slice(j * sz, (j + 1) * sz)); };
   const stars = (n, max = 3) => "⭐".repeat(n) + "<span class='dim'>" + "☆".repeat(max - n) + "</span>";
 
   const scene = (x, cls = "") => !x.scene
     ? `<div class="scene ${cls} fb" style="--c:${x.color}"><span class="emo">${x.emoji}</span></div>`   // 그림 없는 문장: 이모지 카드
     : `<div class="scene ${cls}" style="--c:${x.color}"><span class="emo">${x.emoji}</span>` +
-    `<img alt="" src="${BASE}img/story/d${x.day}-${x.i + 1}.jpg" onerror="this.parentNode.classList.add('fb');this.remove()"></div>`;
+    `<img alt="" src="${BASE}img/story/${x.img}.jpg" onerror="this.parentNode.classList.add('fb');this.remove()"></div>`;
   const mimi = (mood = "") =>
     `<span class="pic mimi ${mood}"><span class="emo">🐰</span>` +
     `<img alt="" src="${BASE}img/mimi${mood ? "-" + mood : ""}.png" onerror="this.parentNode.classList.add('fb');this.remove()"></span>`;
@@ -86,7 +92,7 @@
     const s = state(), t = today();
     const due = ALL.filter((x) => s.sent[x.id] && s.sent[x.id].next <= t);
     const done = ALL.filter((x) => s.sent[x.id]).length, st = streak(s.log);
-    const next = DAYS.find((D) => !s.days[D.day]);
+    const next = DAYS.find((D) => !s.days[pk(D)]);
     const week = [6, 5, 4, 3, 2, 1, 0].map((k) => addDays(t, -k)).map((d) => `<i class="${s.log.includes(d) ? "on" : ""}">${s.log.includes(d) ? "⭐" : "·"}</i>`).join("");
     show(`
       <section class="hero">${mimi()}<div class="hello"><h2>Today's Sentences</h2><p>오늘도 문장 ${done ? "친구가 " + done + "개 있어요" : "을 외워 봐요"} 🎈</p></div></section>
@@ -94,17 +100,20 @@
       ${grewBox(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4), "💪 내가 늘었어요! (전에는 어려웠던 문장)")}
       ${due.length ? `<button class="btn good big" id="rev" style="width:100%;margin-bottom:18px">🔁 복습하기 <small>${due.length}문장</small></button>` : ""}
       <div class="grid units">
-        ${DAYS.map((D) => `
+        ${DAYS.map((D) => { const k = pk(D), np = partsOf(D.day).length, got = (s.cparts || {})[k] || 0, known = byDay(D.day).filter((x) => s.sent[x.id]).length;
+          return `
           <button class="card unit" data-d="${D.day}" style="--c:${D.color}">
             ${next && next.day === D.day ? '<em class="today">오늘 할 차례</em>' : ""}
             <span class="big-emoji">${D.emoji}</span>
-            <b>Day ${D.day}</b><span>${D.title}</span><small>${D.ko} · 문장 ${D.sentences.length}개</small>
-            <span class="stars">${stars((s.days[D.day] || {}).stars || 0)}</span>
-            ${s.part && s.part[D.day] && !(s.days[D.day] || {}).stars ? `<small>▶ 하던 중 ${Math.round(s.part[D.day].done / s.part[D.day].total * 100)}%</small>` : ""}
-          </button>`).join("")}
+            <b>${label(D)}</b><span>${D.title}</span><small>${D.ko} · 문장 ${D.sentences.length}개${np > 1 ? " · " + np + "묶음" : ""}</small>
+            <span class="stars">${stars((s.days[k] || {}).stars || 0)}</span>
+            ${np > 1 && got && !(s.days[k] || {}).stars ? `<small>묶음 ${got}/${np} 완료</small>` : ""}
+            ${D.unit && known ? `<small>🧠 외운 문장 ${known}/${D.sentences.length}</small>` : ""}
+            ${s.part && s.part[k] && !(s.days[k] || {}).stars ? `<small>▶ 하던 중 ${Math.round(s.part[k].done / s.part[k].total * 100)}%</small>` : ""}
+          </button>`; }).join("")}
       </div>`, { onBack: () => { location.href = "index.html"; } });
     bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
-    on("[data-d]", (el) => startDay(+el.dataset.d));
+    on("[data-d]", (el) => { const n = +el.dataset.d, D = DAYS.find((d) => d.day === n), got = (state().cparts || {})[pk(D)] || 0, np = partsOf(n).length; startDay(n, got < np ? got : 0); });
     const r = app.querySelector("#rev"); if (r) r.addEventListener("click", () => startReview(due));
   }
 
@@ -239,43 +248,46 @@
   }
 
   // ---------- Day 학습 ----------
-  function startDay(n) {
-    const D = DAYS.find((d) => d.day === n), xs = byDay(n), name = `Day ${n} · ${D.title}`;
+  function startDay(n, p = 0) {
+    const D = DAYS.find((d) => d.day === n), parts = partsOf(n), xs = parts[p], key = pk(D), name = `${label(D)} · ${D.title}` + (parts.length > 1 ? ` (${p + 1}/${parts.length})` : "");
     // 오늘의 한 판(약 5분) = 듣기 → 순서 맞추기 → 떠올리기. 더 하고 싶으면 마지막에 빈칸 · 바꿔 말하기
-    const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sOrder, x })), ...xs.map((x) => ({ f: sRecall, x }))];
-    const extra = [...xs.map((x) => ({ f: sBlank, x })), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
+    // 상황 카드는 미니 퀴즈(빈칸)를 본 흐름에 넣어요: 듣기 → 순서 맞추기 → 빈칸 → 떠올리기
+    const blanks = xs.map((x) => ({ f: sBlank, x }));
+    const steps = [...xs.map((x) => ({ f: sListen, x })), ...xs.map((x) => ({ f: sOrder, x })), ...(D.unit ? blanks : []), ...xs.map((x) => ({ f: sRecall, x }))];
+    const extra = [...(D.unit ? [] : blanks), ...xs.filter((x) => x.swap).map((x) => ({ f: sSwap, x }))];
     title.textContent = name;
     // 한 문장을 끝낼 때마다(떠올리기 단계) 바로 저장: Day 중간에 닫아도 푼 문장은 복습에 남아요
     const hook = (step, done, total, missed) => {
       const s = state(), t = today(), x = step.x; s.part = s.part || {};
       if (step.f === sRecall && (!s.sent[x.id] || missed.has(x.id))) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) };
-      s.part[n] = { done, total, date: t };
+      s.part[key] = { done, total, date: t, p };
       if (!s.log.includes(t)) s.log.push(t);
       store.set(s);
     };
     run(steps, name, (mist, grew, missed) => {
-      const s = state(), t = today(), st = 3; if (s.part) delete s.part[n];   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
+      const s = state(), t = today(), st = 3; if (s.part) delete s.part[key];   // 틀린 횟수로 별을 깎지 않아요: 끝까지 하면 별 3개
       xs.forEach((x) => { if (!s.sent[x.id] || missed.has(x.id)) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });   // 틀린 문장은 내일 다시 복습
-      s.days[n] = { stars: Math.max((s.days[n] || {}).stars || 0, st), date: t };
+      s.cparts = s.cparts || {}; s.cparts[key] = Math.max(s.cparts[key] || 0, p + 1);
+      if (p + 1 >= parts.length) s.days[key] = { stars: Math.max((s.days[key] || {}).stars || 0, st), date: t };   // 카드의 모든 묶음을 끝내면 별 3개
       if (!s.log.includes(t)) s.log.push(t);
-      store.set(s); finishDay(D, xs, st, grew, extra, name);
+      store.set(s); finishDay(D, xs, st, grew, extra, name, p, parts.length);
     }, hook);
   }
 
-  function finishDay(D, xs, st, grew = [], extra = [], name = "") {
-    const hasNext = DAYS.some((d) => d.day === D.day + 1);
+  function finishDay(D, xs, st, grew = [], extra = [], name = "", p = 0, np = 1) {
+    const hasPart = p + 1 < np, hasNext = !hasPart && DAYS.some((d) => d.day === D.day + 1);
     show(`<div class="result">${mimi("happy")}<h2>Great job!</h2><div class="bigstars">${stars(st)}</div>
       <p>오늘의 문장을 외웠어요! 내일 다시 만나요 🌙</p>
       ${grewBox(grew, "💪 전에는 헷갈렸는데 이번엔 해냈어요!")}
       <div class="review">${xs.map((x) => `<button class="listen" data-s="${x.id}">🔊 ${esc(x.en)} <small>${esc(x.ko)}</small></button>`).join("")}</div>
       ${extra.length ? `<div class="opts"><button class="btn big" id="more" style="background:#4b6bfb;box-shadow:0 5px 0 #3149c4">🎮 더 해 볼까요? <small>빈칸 · 바꿔 말하기</small></button></div>` : ""}
-      <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${hasNext ? `<button class="btn good big" id="n">Day ${D.day + 1} ▶</button>` : ""}</div></div>`, { t: "Day " + D.day, onBack: home });
+      <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${hasPart ? `<button class="btn good big" id="n">다음 묶음 ▶</button>` : hasNext ? `<button class="btn good big" id="n">${label({ ...D, day: D.day + 1 })} ▶</button>` : ""}</div></div>`, { t: label(D), onBack: home });
     bindGrew(grew); on("[data-s]", (el) => speak([ALL.find((y) => y.id === el.dataset.s).en]));
     on("#more", () => run(extra, name, (m, g, missed) => {
       const s = state(), t = today(); xs.forEach((x) => { if (missed.has(x.id)) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });
-      store.set(s); finishDay(D, xs, 3, g, [], name);
+      store.set(s); finishDay(D, xs, 3, g, [], name, p, np);
     }));
-    on("#h", home); const nb = app.querySelector("#n"); if (nb) nb.addEventListener("click", () => startDay(D.day + 1));
+    on("#h", home); const nb = app.querySelector("#n"); if (nb) nb.addEventListener("click", () => (hasPart ? startDay(D.day, p + 1) : startDay(D.day + 1)));
   }
 
   // ---------- 복습 ----------

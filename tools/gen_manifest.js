@@ -29,9 +29,10 @@ for (const S of STORIES) {
   });
 }
 // 날짜별 문장 교재: 문장마다 장면 1장 (story/d<Day>-<번호>.png)
-for (const D of DAYS) D.sentences.forEach((x, i) => x.scene && items.push({ kind: "story", file: `story/d${D.day}-${i + 1}.png`, size: "1024x768",
-  desc: BLOCK ? `Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Show this sentence clearly: ${x.scene}`
-    : `Comic panel (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: ${x.scene}`,
+// 상황 카드 교재: 그림 파일 이름은 문장의 img 필드(예전 문장 d<옛Day>-<번호>, 새 문장 n01~), 장면 설명은 brief(없으면 scene)
+for (const D of DAYS) D.sentences.forEach((x, i) => (x.brief || x.scene) && items.push({ kind: "story", file: `story/${x.img || `d${D.day}-${i + 1}`}.png`, size: "1024x768",
+  desc: BLOCK ? `Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Show this sentence clearly: ${x.brief || x.scene}`
+    : `Comic panel (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: ${x.brief || x.scene}`,
   dialogue: [x.en + " (" + x.ko + ")"], placeholder: x.emoji }));
 for (const p of PAIRS) for (const s of ["a", "b"]) {
   const x = p[s];

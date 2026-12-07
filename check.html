@@ -54,7 +54,7 @@
     GRAM.ITEMS.forEach(function (it) { ["form", "neg", "q"].forEach(function (k) { if (it.noq && k === "q") return; by[it.verb === "be" ? "be동사" : it.verb === "have" ? "have 동사" : "can"].push(GRAM.en(it, k)); }); if (!it.noq) { by["짧은 대답"].push(GRAM.en(it, "yes")); by["짧은 대답"].push(GRAM.en(it, "no")); } });
     Object.keys(by).forEach(function (k) { groups.push([k, Array.from(new Set(by[k]))]); });
   } else if (typeof DAYS !== "undefined") {
-    DAYS.forEach(function (D) { groups.push(["Day " + D.day + " · " + D.title, D.sentences.map(function (x) { return x.en; })]); });
+    DAYS.forEach(function (D) { groups.push([(D.unit || "Day") + " " + D.day + " · " + D.title, D.sentences.map(function (x) { return x.en; })]); });
   } else if (typeof PAIRS !== "undefined") {
     var s = []; PAIRS.forEach(function (p) { s.push(p.a.s, p.b.s); }); groups.push(["반대말 예문", s]);
   }

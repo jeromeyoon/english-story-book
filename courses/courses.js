@@ -44,9 +44,10 @@ const COURSES = [
     subject: "영어",
     title: "게임 영상 영어",
     en: "Game Video English",
-    desc: "게임 영상에서 자주 나오는 구동사 26개와 문장 패턴 38개를 하루 4문장씩 듣고, 따라 말하고, 빈칸 · 순서 맞추기로 익혀요.",
-    days: 16,
-    sentences: 64,
+    unit: "상황 카드",                    // 날짜(Day) 대신 상황 카드 11장으로 나눈 교재
+    desc: "게임 영상에서 자주 나오는 구동사와 문장 패턴을 상황 카드 11장(도움 · 감탄 · 길 찾기 · 몬스터 · 위험 · 건설 · 채굴 · 아이템 · 음식 · 미션)으로 듣고, 따라 말하고, 빈칸 · 순서 맞추기로 익혀요.",
+    days: 11,
+    sentences: 102,
     cover: "courses/jjmikey/img/story/d1-1.jpg",
     color: "#7bd88f",
   },
