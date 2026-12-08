@@ -9,7 +9,7 @@
  "counts": {
   "story": {
    "total": 4,
-   "missing": 4
+   "missing": 0
   }
  },
  "items": [
@@ -27,7 +27,7 @@
     "There's a doll sitting on this chair. (이 의자 위에 인형이 앉아 있어.) [47:37]"
    ],
    "placeholder": "🔑",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -43,7 +43,7 @@
     "I thought there'd be an exit over here, but it's just a dead end. (여기 출구가 있을 줄 알았는데 막다른 길이야.) [55:48]"
    ],
    "placeholder": "🧭",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -59,7 +59,7 @@
     "So, in total, we managed to find three orange, two gray, and one purple gem. (결국 우리는 주황 세 개, 회색 두 개, 보라 한 개의 보석을 찾아냈어.) [22:34]"
    ],
    "placeholder": "📜",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -75,7 +75,7 @@
     "We might be able to escape from this stage if we could get it open. (그걸 열 수만 있다면 이 단계를 탈출할 수 있을지도 몰라.) [50:40]"
    ],
    "placeholder": "🚪",
-   "done": false
+   "done": true
   }
  ]
 }

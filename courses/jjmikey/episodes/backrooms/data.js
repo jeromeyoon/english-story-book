@@ -3,7 +3,7 @@
 //   문장 = [id, en, ko, emoji, time, focus]: id 는 학습 기록 키(고정) · time 은 영상에서 나오는 시간(m:ss) · focus 는 핵심 패턴. 문장 원문은 docs/jjmikey-leveled-sentences.md 와 같아요(대소문자·문장부호만 정리).
 //   카드 key("L1-1" …)는 별 기록 키예요. 씬에 img 가 있으면 그 씬은 다른 씬의 그림 파일(img/story/<img>.jpg)을 다시 써요.
 // 소리: node tools/gen_audio.js jjmikey/episodes/backrooms / 그림 지시서: node tools/gen_manifest.js jjmikey/episodes/backrooms
-const READY = new Set(["sc01","sc02","sc03","sc04","sc05","sc06","sc07","sc08","sc09","sc10","sc11","sc12","sc13","sc14"]);   // 그림 파일(img/story/<그림 id>.jpg)이 있는 그림 id — 새 그림을 넣으면 여기에 추가하세요
+const READY = new Set(["sc01","sc02","sc03","sc04","sc05","sc06","sc07","sc08","sc09","sc10","sc11","sc12","sc13","sc14","l2d","l3d","l4a","l4d"]);   // 그림 파일(img/story/<그림 id>.jpg)이 있는 그림 id — 새 그림을 넣으면 여기에 추가하세요
 const setting0 = "a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture";
 const EPART = "마인크래프트를 따라 한 그림체의 \"백룸\" — 노란 벽지 같은 좁은 복도, 윙윙거리는 형광등, 눅눅한 바닥, 문·사물함·포스터·화살표, 큰 창고. 몹은 **독자적인 초록 블록 몹** 1종(초록 네모 몸, 단순한 얼굴, 모든 씬에서 같은 모습 — 공식 크리퍼를 그대로 복제하지 말 것). 기존 14장이 이미 완성돼 있으니 새로 그릴 필요는 없고, 캐릭터 일관성의 기준으로 참고하세요.";
 const G = typeof window !== "undefined" ? window : globalThis;

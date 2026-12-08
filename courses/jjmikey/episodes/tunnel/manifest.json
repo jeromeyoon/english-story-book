@@ -9,7 +9,7 @@
  "counts": {
   "story": {
    "total": 3,
-   "missing": 3
+   "missing": 0
   }
  },
  "items": [
@@ -27,7 +27,7 @@
     "Cursed Thomas doesn't know our passcode, so it won't be able to get inside. (저주받은 토마스는 우리 비밀번호를 모르니 안으로 못 들어와.) [11:41]"
    ],
    "placeholder": "📹",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -43,7 +43,7 @@
     "This is fantastic, and I'm sure it should be more than enough security. (훌륭해, 이 정도면 보안은 충분하고도 남을 거야.) [9:17]"
    ],
    "placeholder": "🪤",
-   "done": false
+   "done": true
   },
   {
    "kind": "story",
@@ -58,7 +58,7 @@
     "That's why if worst comes to worst and our security is completely breached, we should hop on a train and flee the village. (그래서 최악의 경우 보안이 완전히 뚫리면 기차를 타고 마을을 떠나야 해.) [12:04]"
    ],
    "placeholder": "🏃",
-   "done": false
+   "done": true
   }
  ]
 }

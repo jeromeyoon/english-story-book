@@ -3,7 +3,7 @@
 //   문장 = [id, en, ko, emoji, time, focus]: id 는 학습 기록 키(고정) · time 은 영상에서 나오는 시간(m:ss) · focus 는 핵심 패턴. 문장 원문은 docs/jjmikey-leveled-sentences.md 와 같아요(대소문자·문장부호만 정리).
 //   카드 key("L1-1" …)는 별 기록 키예요. 씬에 img 가 있으면 그 씬은 다른 씬의 그림 파일(img/story/<img>.jpg)을 다시 써요.
 // 소리: node tools/gen_audio.js jjmikey/episodes/tunnel / 그림 지시서: node tools/gen_manifest.js jjmikey/episodes/tunnel
-const READY = new Set(["sc01","sc02","sc03","sc04","sc05","sc06","sc07","sc08","sc09","sc10","sc11","sc12","sc13","sc14"]);   // 그림 파일(img/story/<그림 id>.jpg)이 있는 그림 id — 새 그림을 넣으면 여기에 추가하세요
+const READY = new Set(["sc01","sc02","sc03","sc04","sc05","sc06","sc07","sc08","sc09","sc10","sc11","sc12","sc13","sc14","l3b","l3c","l4c"]);   // 그림 파일(img/story/<그림 id>.jpg)이 있는 그림 id — 새 그림을 넣으면 여기에 추가하세요
 const setting0 = "a blocky Minecraft-style village of cube houses, farm plots and fenced crops, with a dark abandoned stone train tunnel and old rails at the edge of the village; everything built from cube blocks with pixel textures";
 const EPART = "마인크래프트를 따라 한 그림체의 마을 + 버려진 기차 터널. 마을: 큐브 집, 밭, 울타리, 풍차. 터널: 어두운 돌벽·낡은 철길·거미줄·부서진 나무 기둥. 몹은 **독자적인 '기차 몬스터'** 1종 — 검은색·짙은 보라색 블록으로 만든 길쭉한 기관차 모양, 빨갛게 빛나는 네모 눈 2개와 삐죽삐죽한 네모 이빨, 연기 대신 보라색 블록 입자(애니메이션 속 특정 기차 캐릭터의 얼굴·색·번호를 그대로 따라 그리지 마세요). 역무원 '미스터 어텐던트'는 **남색 역무원 모자와 조끼를 입은 블록 아저씨**(회색 콧수염, 각진 머리, 모든 씬에서 같은 모습) 한 명이고, 마을 사람들은 색깔만 다른 단순한 블록 주민들이에요(공식 주민 모습 복제 금지). 에피소드 1과 똑같이 A(청록 셔츠·파란 바지)와 B(주황 후드티·갈색 바지) 두 블록 캐릭터가 주인공이에요.";
 const G = typeof window !== "undefined" ? window : globalThis;
@@ -67,7 +67,7 @@ const DAYS = [
     ] },
   ] },
   { day: 8, level: 2, key: "L2-4", unit: "상황 카드", title: "Build a Trap", ko: "함정을 만들 때", emoji: "🪤", color: "#8d6e63", setting: setting0, scenes: [
-    { id: "l2d", img: "sc10", title: "The deep pit", ko: "깊은 구덩이", brief: "A and B dig a deep square pit near the tunnel with pickaxes while above them a roof frame holds a row of heavy black anvils; roses lie scattered by the pit and green bubbling liquid glows at the bottom", sentences: [
+    { id: "l2d", img: "sc10", title: "The deep pit", ko: "깊은 구덩이", brief: "A and B build a dry deep square pit near the tunnel with pickaxes, with bare stone and earth at the bottom; above it a timber roof holds heavy black anvils, and a partly covered section shows layers of dirt, red roses and pale sand, with no liquid", sentences: [
       ["tn80","What kind of security should we build?","어떤 종류의 보안을 만들까?","⛏️","7:12","What kind of ~?"],
       ["tn81","This will definitely keep all of us safe.","이건 우리 모두를 확실히 안전하게 지켜 줄 거야.","⛏️","7:45","keep + 목적어 + 형용사 / definitely"],
       ["tn82","All right, we finished the actual pit.","좋아, 진짜 구덩이는 다 팠어.","⛏️","10:01","finished + 명사 (과거)"],
@@ -104,7 +104,7 @@ const DAYS = [
       ["tn97","So first up, I'll start by building a roof over here.","먼저 여기에 지붕부터 만들게.","⚒️","8:26","start by + ~ing"],
       ["tn98","This is fantastic, and I'm sure it should be more than enough security.","훌륭해, 이 정도면 보안은 충분하고도 남을 거야.","⚒️","9:17","I'm sure + 절 / more than enough"],
     ] },
-    { id: "l3d", img: "sc10", title: "The deep pit", ko: "깊은 구덩이", brief: "A and B dig a deep square pit near the tunnel with pickaxes while above them a roof frame holds a row of heavy black anvils; roses lie scattered by the pit and green bubbling liquid glows at the bottom", sentences: [
+    { id: "l3d", img: "sc10", title: "The deep pit", ko: "깊은 구덩이", brief: "A and B build a dry deep square pit near the tunnel with pickaxes, with bare stone and earth at the bottom; above it a timber roof holds heavy black anvils, and a partly covered section shows layers of dirt, red roses and pale sand, with no liquid", sentences: [
       ["tn99","So I think we should build a backup security measure.","예비 보안 장치도 만들어야 할 것 같아.","🌹","9:30","I think we should ~ / backup (예비)"],
       ["tn100","And then we'll plant lots of roses on top of that dirt.","그다음 그 흙 위에 장미를 잔뜩 심을 거야.","🌹","10:18","lots of ~ / on top of ~"],
       ["tn101","And then I'll place a layer of sand on top of these flowers.","그리고 이 꽃들 위에 모래를 한 겹 깔 거야.","🌹","10:34","And then (순서) / on top of ~"],
