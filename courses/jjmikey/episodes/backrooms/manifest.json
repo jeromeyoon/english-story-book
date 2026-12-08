@@ -8,234 +8,74 @@
  ],
  "counts": {
   "story": {
-   "total": 14,
-   "missing": 0
+   "total": 4,
+   "missing": 4
   }
  },
  "items": [
   {
    "kind": "story",
-   "file": "story/sc01.png",
+   "file": "story/l2d.png",
    "size": "1024x768",
-   "scene": "Chased!",
-   "situation": "Monster! (몬스터가 나타났을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Chased!\": Both adventurers notice the green blocky mob racing toward them down a long yellow hallway; A points back and shouts, B looks around for a place to hide behind boxes and lockers",
-   "dialogue": [
-    "Watch out! (조심해!) [12:15]",
-    "It's chasing us! (우리를 쫓아와!) [1:51]",
-    "We have to run! (도망쳐야 해!) [1:49]",
-    "Where can we hide? (우리 어디에 숨을까?) [2:01]"
-   ],
-   "placeholder": "👾",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc02.png",
-   "size": "1024x768",
-   "scene": "Stay quiet",
-   "situation": "Monster! (몬스터가 나타났을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Stay quiet\": Both adventurers crouch still behind a pillar in a dim hallway, A with a finger over his mouth, while the green mob wanders far away in the background; at the end of the hallway a green exit sign glows",
-   "dialogue": [
-    "Don't move. (움직이지 마.) [10:01]",
-    "Be quiet. (조용히 해.) [9:45]",
-    "Did we lose it? (따돌렸나?) [6:37]",
-    "Let's get out of here. (여기서 나가자.) [0:51]"
-   ],
-   "placeholder": "👾",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc03.png",
-   "size": "1024x768",
-   "scene": "The crossroads",
-   "situation": "Which Way? (길을 찾을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"The crossroads\": Both adventurers stand at a crossroads of identical yellow hallways like a maze, scratching their heads; A picks a dark corridor and starts walking with his flashlight",
-   "dialogue": [
-    "Where is the exit? (출구가 어디야?) [1:14]",
-    "It's like a maze. (미로 같아.) [0:58]",
-    "Which way? (어느 쪽이지?) [28:10]",
-    "Let's go this way. (이쪽으로 가 보자.) [35:51]"
-   ],
-   "placeholder": "🧭",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc04.png",
-   "size": "1024x768",
-   "scene": "Follow the arrows",
-   "situation": "Which Way? (길을 찾을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Follow the arrows\": Big white arrows are painted along a yellow hallway wall; B points at one, then both follow the line of arrows and spot a glowing doorway at the end",
-   "dialogue": [
-    "There's an arrow here. (여기 화살표가 있어.) [1:07]",
-    "Let's follow the arrows. (화살표를 따라가자.) [3:09]",
-    "This way! (이쪽이야!) [3:05]",
-    "Maybe this is the exit. (여기가 출구일지도 몰라.) [50:35]"
-   ],
-   "placeholder": "🧭",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc05.png",
-   "size": "1024x768",
-   "scene": "Looking for keys",
+   "scene": "Search the room",
    "situation": "Find It! (물건을 찾을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Looking for keys\": Both adventurers stand before a poster showing three keys, then open metal lockers one by one; B finally holds up a shiny golden key and A holds up one finger to show one more is needed",
+   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Search the room\": In a big dim blocky parking-lot room with yellow walls and humming ceiling lights, B points at a small red cube far away on the floor, A holds up a glowing orange gem in one hand and a flashlight in the other, and in the corner a cute plain blocky doll sits on a chair; floor lines of a parking lot are visible",
    "dialogue": [
-    "We need to find the keys. (열쇠를 찾아야 해.) [11:17]",
-    "Is it in here? (이 안에 있나?) [33:28]",
-    "I found one! (하나 찾았어!) [14:59]",
-    "One more to go. (하나만 더 하면 돼.) [12:28]"
+    "Let's start by investigating the parking lot. (주차장부터 조사해 보자.) [29:36]",
+    "Oh, JJ, there's something red over there. (아, JJ, 저기 빨간 게 있어.) [4:11]",
+    "It looks like it's an orange gem. (주황색 보석인 것 같아.) [22:02]",
+    "There's a doll sitting on this chair. (이 의자 위에 인형이 앉아 있어.) [47:37]"
    ],
    "placeholder": "🔑",
-   "done": true
+   "done": false
   },
   {
    "kind": "story",
-   "file": "story/sc06.png",
+   "file": "story/l3d.png",
    "size": "1024x768",
-   "scene": "Found the tools",
-   "situation": "Find It! (물건을 찾을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Found the tools\": In a big warehouse A points at something far away, then both point at a small screwdriver on a shelf and high-five; B packs it into a backpack",
+   "scene": "A dead end",
+   "situation": "Which Way? (길을 찾을 때)",
+   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"A dead end\": A and B stand at the end of a long yellow hallway that stops at a blank wall (a dead end); faint white arrows painted on the floor point back the way they came, A shrugs with open hands, B turns around, and far behind them in the hallway a tiny green blocky mob shape is coming; the floor ahead looks very dark",
    "dialogue": [
-    "There's something over there. (저기 뭔가 있어.) [4:11]",
-    "There it is! (저기 있다!) [51:30]",
-    "We found it! (우리가 찾았어!) [51:35]",
-    "Let's take it with us. (가져가자.) [36:25]"
+    "Yeah, how about we try following those arrows from earlier? (응, 아까 그 화살표들을 따라가 보면 어때?) [2:52]",
+    "Let's try to get as far away from it as possible. (가능한 한 멀리 떨어지자.) [46:37]",
+    "The ground below us is way too dark to see. (우리 아래 바닥은 너무 어두워서 안 보여.) [34:30]",
+    "I thought there'd be an exit over here, but it's just a dead end. (여기 출구가 있을 줄 알았는데 막다른 길이야.) [55:48]"
    ],
-   "placeholder": "🔑",
-   "done": true
+   "placeholder": "🧭",
+   "done": false
   },
   {
    "kind": "story",
-   "file": "story/sc07.png",
+   "file": "story/l4a.png",
    "size": "1024x768",
-   "scene": "The locked gate",
-   "situation": "Doors and Gates (문과 길을 지날 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"The locked gate\": A big iron gate with a padlock blocks the hallway; A tugs at it, B presses a big red button on the wall, and the gate swings open with bright light behind it",
-   "dialogue": [
-    "The door is locked. (문이 잠겨 있어.) [30:00]",
-    "Let's open the gate. (문을 열어 보자.) [13:24]",
-    "Let's push the button. (버튼을 누르자.) [13:57]",
-    "The door is open! (문이 열렸어!) [45:15]"
-   ],
-   "placeholder": "🚪",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc08.png",
-   "size": "1024x768",
-   "scene": "Climb and jump",
-   "situation": "Doors and Gates (문과 길을 지날 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Climb and jump\": In a dark warehouse, A climbs a tall ladder, both crouch through a narrow vent, then A jumps over a wide gap while B walks carefully along a thin platform",
-   "dialogue": [
-    "Let's climb up. (올라가 보자.) [28:25]",
-    "Crouch down. (몸을 낮춰.) [3:24]",
-    "Jump! (점프해!) [9:05]",
-    "Don't fall! (떨어지지 마!) [34:56]"
-   ],
-   "placeholder": "🚪",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc09.png",
-   "size": "1024x768",
-   "scene": "The poster",
+   "scene": "Gems and the code",
    "situation": "Hints (힌트를 읽을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"The poster\": B leans toward a poster on a yellow wall with a ladder drawing, head tilted; A points at the poster and a light bulb floats above their heads",
+   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Gems and the code\": A big blocky dungeon room with a long row of sixteen small stone doors along the back wall (no numbers or text), a table in front where A and B sort shiny gems into a tray: three orange, two gray and one purple, and a keypad panel on the wall beside the stone doors",
    "dialogue": [
-    "What's this? (이게 뭐지?) [0:33]",
-    "Look, there's a poster. (봐, 포스터가 있어.) [3:54]",
-    "Let's check out the poster. (포스터를 살펴보자.) [7:58]",
-    "Maybe it's a hint. (힌트일지도 몰라.) [0:37]"
+    "Well, Mikey, it's a game where we have to escape a dungeon full of all sorts of puzzles. (마이키, 이건 온갖 종류의 퍼즐로 가득한 던전을 탈출해야 하는 게임이야.) [0:06]",
+    "There are 16 stages in total, and we have to beat them all to escape. (전부 16단계가 있고, 탈출하려면 다 깨야 해.) [0:11]",
+    "We need to search this room for gems, then input the correct number of gems into the code. (이 방에서 보석을 찾고, 그다음 알맞은 개수를 암호에 입력해야 해.) [21:10]",
+    "So, in total, we managed to find three orange, two gray, and one purple gem. (결국 우리는 주황 세 개, 회색 두 개, 보라 한 개의 보석을 찾아냈어.) [22:34]"
    ],
    "placeholder": "📜",
-   "done": true
+   "done": false
   },
   {
    "kind": "story",
-   "file": "story/sc10.png",
+   "file": "story/l4d.png",
    "size": "1024x768",
-   "scene": "The puzzle",
-   "situation": "Hints (힌트를 읽을 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"The puzzle\": Both adventurers look around a library-like room, stare at a note with colors and numbers, then B snaps his fingers and both press a keypad",
+   "scene": "Levers and wires",
+   "situation": "Doors and Gates (문과 길을 지날 때)",
+   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Levers and wires\": A and B stand in front of a wall with three big levers in a row; an open metal box beside them shows colorful wires and B holds a pair of wire cutters over it while A points at the levers; right next to the levers a door glows with soft light, slightly open, leading somewhere new",
    "dialogue": [
-    "What does it mean? (무슨 뜻일까?) [9:37]",
-    "Let's look around. (주변을 둘러보자.) [7:56]",
-    "I get it! (알겠다!) [21:05]",
-    "Let's try. (해 보자.) [33:38]"
+    "According to this drawing, it looks like we need to cut some wires inside these boxes. (이 그림에 따르면 이 상자 안의 전선을 잘라야 하는 것 같아.) [48:43]",
+    "Oh, do you think that these three levers are the ones that the poster was referring to earlier? (이 레버 세 개가 아까 포스터가 가리키던 그것들일까?) [50:01]",
+    "And it looks like there's a door right next to it that leads somewhere new. (그 바로 옆에 어딘가 새로운 곳으로 이어지는 문이 있는 것 같아.) [50:29]",
+    "We might be able to escape from this stage if we could get it open. (그걸 열 수만 있다면 이 단계를 탈출할 수 있을지도 몰라.) [50:40]"
    ],
-   "placeholder": "📜",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc11.png",
-   "size": "1024x768",
-   "scene": "Together",
-   "situation": "Teamwork (함께하고 칭찬할 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Together\": A walks ahead with a flashlight and waves B to follow; B follows close behind, A gently holds B's shoulder at a dark edge, then both keep walking together",
-   "dialogue": [
-    "Follow me! (나를 따라와!) [52:55]",
-    "I'll follow you. (내가 따라갈게.) [5:05]",
-    "Be careful. (조심해.) [35:20]",
-    "Let's keep going. (계속 가자.) [10:39]"
-   ],
-   "placeholder": "🤝",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc12.png",
-   "size": "1024x768",
-   "scene": "Cheer!",
-   "situation": "Teamwork (함께하고 칭찬할 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"Cheer!\": B turns a big round valve and a light turns green; A high-fives B and cheers, both jump with joy in front of an open exit door with confetti blocks",
-   "dialogue": [
-    "Good job! (잘했어!) [5:58]",
-    "Way to go! (대단해!) [4:58]",
-    "We did it! (우리가 해냈어!) [3:43]",
-    "Sweet! (좋아!) [4:29]"
-   ],
-   "placeholder": "🤝",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc13.png",
-   "size": "1024x768",
-   "scene": "The dark room",
-   "situation": "Wow! Oh no! (놀라거나 무서울 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"The dark room\": A and B stand in a nearly black room with only a small circle of flashlight light, B stretches his arms to feel the way, then they switch their flashlights on and huddle together",
-   "dialogue": [
-    "It's so dark. (너무 어두워.) [37:33]",
-    "I can't see anything. (아무것도 안 보여.) [4:07]",
-    "Let's turn on our flashlights. (손전등을 켜자.) [27:25]",
-    "That was scary. (무서웠어.) [2:20]"
-   ],
-   "placeholder": "😱",
-   "done": true
-  },
-  {
-   "kind": "story",
-   "file": "story/sc14.png",
-   "size": "1024x768",
-   "scene": "A big surprise",
-   "situation": "Wow! Oh no! (놀라거나 무서울 때)",
-   "desc": "Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in a dim blocky maze of narrow yellowish hallways with humming ceiling lights and damp carpet-like floors; two generic blocky game adventurers (A in a teal shirt, B in an orange hoodie) and one generic green blocky mob look the same in every picture. One picture for the whole scene \"A big surprise\": The green blocky mob pops up again in the hallway; both adventurers hold their cheeks in surprise, then slip away and lean on a wall wiping their foreheads",
-   "dialogue": [
-    "Oh no! (이런!) [0:49]",
-    "No way! (말도 안 돼!) [2:08]",
-    "Seriously? (진짜?) [6:25]",
-    "That was close! (아슬아슬했어!) [48:20]"
-   ],
-   "placeholder": "😱",
-   "done": true
+   "placeholder": "🚪",
+   "done": false
   }
  ]
 }

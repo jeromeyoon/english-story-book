@@ -31,7 +31,7 @@ for (const S of STORIES) {
 // 날짜별 문장 교재: 문장마다 장면 1장 (story/d<Day>-<번호>.png)
 // 상황 카드 교재: 그림 파일 이름은 문장의 img 필드(예전 문장 d<옛Day>-<번호>, 새 문장 n01~), 장면 설명은 brief(없으면 scene)
 // 씬 교재(D.scenes): 그림은 문장별이 아니라 씬(이어지는 약 4문장)마다 1장 — story/<씬 id>.png
-for (const D of DAYS) for (const sc of D.scenes || []) items.push({ kind: "story", file: `story/${sc.id}.png`, size: "1024x768", scene: sc.title, situation: `${D.title} (${D.ko})`,
+for (const D of DAYS) for (const sc of D.scenes || []) if (!sc.img) items.push({ kind: "story", file: `story/${sc.id}.png`, size: "1024x768", scene: sc.title, situation: `${D.title} (${D.ko})`,
   desc: `Block-game style illustration (4:3, full background, no text, keep top 30% calm) set in ${D.setting}. One picture for the whole scene "${sc.title}": ${sc.brief}`,
   dialogue: sc.sentences.map((x) => x[1] + " (" + x[2] + ")" + (x[4] ? " [" + x[4] + "]" : "")), placeholder: D.emoji });
 for (const D of DAYS) if (!D.scenes) D.sentences.forEach((x, i) => (x.brief || x.scene) && items.push({ kind: "story", file: `story/${x.img || `d${D.day}-${i + 1}`}.png`, size: "1024x768",
@@ -79,6 +79,7 @@ if (BLOCK && DAYS.some((D) => D.scenes)) {
   const EID = ID.split("/").pop(), BF = "art/BRIEF-jjmikey.md";
   const miss = items.filter((i) => i.kind === "story" && !i.done), all = items.filter((i) => i.kind === "story");
   const scn = {}; for (const D of DAYS) for (const sc of D.scenes || []) scn[sc.id] = { D, sc };
+  const reuse = DAYS.flatMap((D) => (D.scenes || []).filter((sc) => sc.img).map((sc) => `${sc.id}→${sc.img}`));
   const head = `# 그림 지시서 — jjmikey 에피소드 (자동 생성: node tools/gen_manifest.js jjmikey/episodes/<에피소드 id>)
 
 그림은 **문장마다가 아니라 씬(장면)마다 1장**입니다. 한 씬은 같은 상황에서 이어지는 4문장이고, 앱은 그림 1장을 화면 위에 두고 그 씬의 문장들을 이어서 읽어요. 그림은 직접 그려서 \`courses/jjmikey/episodes/<에피소드 id>/img/story/<씬 id>.png\` 로 저장합니다 (앱용 JPEG는 변환 도구가 만듭니다).
@@ -92,7 +93,7 @@ if (BLOCK && DAYS.some((D) => D.scenes)) {
 - 코드(js/css/html)는 수정 금지. 끝나면 만든 파일 목록과 크기를 보고하세요.
 `;
   let sec = `<!-- ep:${EID} -->\n\n## 에피소드 \`${EID}\` — 필요한 그림 ${miss.length}개 / 전체 ${all.length}개\n\n` +
-    (EPART ? `**에피소드 설정**: ${EPART}\n` : "") + `\n저장 위치: \`${C}/img/story/<씬 id>.png\`\n`;
+    (EPART ? `**에피소드 설정**: ${EPART}\n` : "") + (reuse.length ? `\n**기존 그림 재사용(새로 그릴 필요 없음)**: ${reuse.join(", ")} (씬 id→그림 파일 id)\n` : "") + `\n저장 위치: \`${C}/img/story/<씬 id>.png\`\n`;
   if (!miss.length) sec += "\n없음 — 모든 그림이 준비되었습니다.\n";
   for (const it of miss) { const { D, sc } = scn[it.file.replace(/^story\/|\.png$/g, "")];
     sec += `\n### ${EID}/${sc.id} — ${sc.title} (${sc.ko})\n- 파일: \`${C}/img/${it.file}\` (1024×768) · 상황 카드 ${D.day}: ${D.title} (${D.ko})\n- 포함 문장 (영상 시간):\n` +

@@ -3,13 +3,13 @@
   const app = document.getElementById("app"), back = document.getElementById("back"), title = document.getElementById("title");
   const C = window.COURSE, list = window.EPISODES || [];
   const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-  const stars = (id) => { try { const d = JSON.parse(localStorage.getItem("oq:" + C.id + "-" + id) || "{}"); let n = 0; for (const k in d.days || {}) if (k.charAt(0) === "c") n += d.days[k].stars || 0; return n; } catch (e) { return 0; } };
+  const stars = (id) => { try { const d = JSON.parse(localStorage.getItem("oq:" + C.id + "-" + id) || "{}"); let n = 0; for (const k in d.days || {}) if (k.charAt(0) === "L") n += d.days[k].stars || 0; return n; } catch (e) { return 0; } };
   title.textContent = C.title; back.style.visibility = "visible"; back.onclick = () => { location.href = "index.html"; };
-  app.innerHTML = `<section class="hero"><div class="hello"><h2>영상을 골라요</h2><p>영상 한 편에서 자주 들리는 문장을 상황별로 배워요 🎬</p></div></section>
+  app.innerHTML = `<section class="hero"><div class="hello"><h2>영상을 골라요</h2><p>영상 한 편의 실제 자막 문장을 쉬운 문장부터 긴 문장까지 레벨별로 배워요 🎬</p></div></section>
     <div class="grid units">${list.map((e) => `
       <a class="card unit" href="play.html?c=${encodeURIComponent(C.id)}&e=${encodeURIComponent(e.id)}" style="--c:${e.color};text-decoration:none;color:inherit">
         <span class="big-emoji">${e.emoji}</span><b>${esc(e.title)}</b><span>${esc(e.ko)}</span>
-        <small>상황 카드 ${e.sit}장 · 문장 ${e.sentences}개 · 영상 ${esc(e.length)}</small>
+        <small>레벨 ${e.levels || 4}단계 · 상황 카드 ${e.sit}장 · 문장 ${e.sentences}개 · 영상 ${esc(e.length)}</small>
         <small>${esc(e.desc)}</small>
         <span class="stars">⭐ ${stars(e.id)}/${e.sit * 3}</span>
       </a>`).join("")}</div>`;

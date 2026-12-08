@@ -199,3 +199,14 @@ mark.right-ans { background: #bff0cf; color: #1f7a4a; } mark.wrong-ans { backgro
 
 /* 에피소드 교재: 문장이 나오는 영상 시간 */
 .vtime { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: #fff3c4; color: #7a5a00; font-size: .8em; font-weight: 700; vertical-align: middle; }
+
+/* 레벨 교재: 레벨 구분 제목 · 긴 문장(줄바꿈, 글자 줄이기) · 덩어리 순서 맞추기 */
+.lvh { margin: 18px 4px 8px; font-size: 1.25em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.lvh small { font-size: .65em; font-weight: 400; opacity: .7; }
+.lvh .lvb { background: var(--ink); color: #fff; border-radius: 999px; padding: 2px 14px; font-size: .85em; }
+.sent { overflow-wrap: anywhere; }
+.sent.long { font-size: clamp(1.25em, 4vmin, 1.9em); }
+.sent.xl { font-size: clamp(1.1em, 3.4vmin, 1.55em); line-height: 1.35; }
+.slots.chunk, .bank.chunk { gap: 8px; }
+.slots.chunk .chip, .bank.chunk .chip { font-size: clamp(1em, 3.4vmin, 1.35em); padding: 10px 14px; max-width: 100%; white-space: normal; overflow-wrap: anywhere; line-height: 1.25; }
+.review .listen, .listen { overflow-wrap: anywhere; }

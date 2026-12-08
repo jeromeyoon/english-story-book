@@ -14,7 +14,12 @@
   const today = () => iso(new Date());
   const addDays = (s, n) => { const d = new Date(s + "T12:00:00"); d.setDate(d.getDate() + n); return iso(d); };
   const INTERVALS = [1, 3, 7, 14, 30];             // 복습 간격(일): 외운 뒤 1일, 3일, 7일, 14일, 30일
-  const state = () => { const s = store.get(); s.sent = s.sent || {}; s.days = s.days || {}; s.log = s.log || []; return s; };
+  const state = () => {
+    const s = store.get(); s.sent = s.sent || {}; s.days = s.days || {}; s.log = s.log || [];
+    // 레벨별 개편: 같은 뜻으로 바뀐 문장은 예전 id 의 기록을 새 id 가 이어 받아요 (예전 기록은 지우지 않음)
+    const A = window.ID_ALIAS || {}; for (const o in A) { if (s.sent[o] && !s.sent[A[o]]) s.sent[A[o]] = s.sent[o]; }
+    return s;
+  };
   const streak = (log) => {
     const set = new Set(log); let d = today(); if (!set.has(d)) d = addDays(d, -1);
     let n = 0; while (set.has(d)) { n++; d = addDays(d, -1); } return n;
@@ -29,8 +34,10 @@
   const byDay = (n) => ALL.filter((x) => x.day === n);
   // 상황 카드 교재(D.unit 이 있는 교재): 카드 번호가 Day 번호 자리를 쓰되, 진행 기록은 "c<번호>" 키에 따로 저장해서
   // 예전 Day 기록(s.days[1..16], s.part)은 지우지 않고 그대로 둡니다. 문장 기록(s.sent·struggle·grew)은 문장 id 그대로 이어져요.
-  const label = (D) => (D.unit ? `${D.unit} ${D.day}` : `Day ${D.day}`);
-  const pk = (D) => (D.unit ? "c" + D.day : D.day);
+  // 레벨 교재(D.level 이 있는 교재): 카드 이름은 "Lv1 · 2", 진행 기록 키는 D.key("L1-2") — 개편 전 기록(c1~c7)과 섞이지 않아요
+  const label = (D) => (D.level ? `Lv${D.level} · ${String(D.key).split("-")[1]}` : D.unit ? `${D.unit} ${D.day}` : `Day ${D.day}`);
+  const pk = (D) => D.key || (D.unit ? "c" + D.day : D.day);
+  const sentCls = (en) => { const n = en.split(/\s+/).length; return n > 15 ? " xl" : n > 9 ? " long" : ""; };   // 긴 문장은 글자를 조금 줄여 줄바꿈
   const MAXPART = 6;   // 한 판에 최대 6문장 (8문장 이하 카드는 한 번에, 더 많으면 균등하게 나눔)
   const partsOf = (n) => { const xs = byDay(n), k = xs.length <= 8 ? 1 : Math.ceil(xs.length / MAXPART), sz = Math.ceil(xs.length / k); return Array.from({ length: k }, (_, j) => xs.slice(j * sz, (j + 1) * sz)); };
   const stars = (n, max = 3) => "⭐".repeat(n) + "<span class='dim'>" + "☆".repeat(max - n) + "</span>";
@@ -100,8 +107,10 @@
       <div class="streak"><span>🔥 ${st}일 연속</span><span class="week">${week}</span></div>
       ${grewBox(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4), "💪 내가 늘었어요! (전에는 어려웠던 문장)")}
       ${due.length ? `<button class="btn good big" id="rev" style="width:100%;margin-bottom:18px">🔁 복습하기 <small>${due.length}문장</small></button>` : ""}
-      <div class="grid units">
-        ${DAYS.map((D) => { const k = pk(D), np = partsOf(D.day).length, got = (s.cparts || {})[k] || 0, known = byDay(D.day).filter((x) => s.sent[x.id]).length;
+      ${(window.LEVELS || [null]).map((L) => { const cards = DAYS.filter((D) => !L || D.level === L.lv); if (!cards.length) return "";
+        const sc = cards.reduce((a, D) => a + ((s.days[pk(D)] || {}).stars ? 1 : 0), 0);
+        return (L ? `<h3 class="lvh" data-lv="${L.lv}"><span class="lvb">Lv${L.lv}</span> ${esc(L.name)} <small>${esc(L.range)} · 카드 ${sc}/${cards.length} 완료</small></h3>` : "") + `<div class="grid units">
+        ${cards.map((D) => { const k = pk(D), np = partsOf(D.day).length, got = (s.cparts || {})[k] || 0, known = byDay(D.day).filter((x) => s.sent[x.id]).length;
           return `
           <button class="card unit" data-d="${D.day}" style="--c:${D.color}">
             ${next && next.day === D.day ? '<em class="today">오늘 할 차례</em>' : ""}
@@ -112,7 +121,8 @@
             ${D.unit && known ? `<small>🧠 외운 문장 ${known}/${D.sentences.length}</small>` : ""}
             ${s.part && s.part[k] && !(s.days[k] || {}).stars ? `<small>▶ 하던 중 ${Math.round(s.part[k].done / s.part[k].total * 100)}%</small>` : ""}
           </button>`; }).join("")}
-      </div>`, { onBack: () => { location.href = window.HOME_URL || "index.html"; } });
+      </div>`; }).join("")}
+      `, { onBack: () => { location.href = window.HOME_URL || "index.html"; } });
     bindGrew(Object.values(s.grew || {}).sort((a, b) => (a.date < b.date ? 1 : -1)).slice(0, 4));
     on("[data-d]", (el) => { const n = +el.dataset.d, D = DAYS.find((d) => d.day === n), got = (state().cparts || {})[pk(D)] || 0, np = partsOf(n).length; startDay(n, got < np ? got : 0); });
     const r = app.querySelector("#rev"); if (r) r.addEventListener("click", () => startReview(due));
@@ -157,18 +167,18 @@
   const words = (en) => en.split(/\s+/).filter(Boolean);
   const cleanW = (w) => w.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
   function sListen(x, ctx) {
-    let n = 0; const [i, tot] = ctx.pos();
+    let n = 0; const [i, tot] = ctx.pos(), need = x.words.length > 14 ? 1 : 2;   // 아주 긴 문장은 한 번만 따라 말해요
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
       <div class="step">① 함께 읽어요 <small class="hint">(단어를 누르면 소리가 나요)</small>${x.time ? `<span class="vtime" title="영상에서 나오는 대략의 시간">▶ 영상 ${esc(x.time)}</span>` : ""}</div>
-      <p class="sent" id="rd">${words(x.en).map((w) => `<button class="w" type="button" data-w="${esc(cleanW(w))}">${esc(w)}</button>`).join(" ")}</p>${koHide(x.ko)}
+      <p class="sent${sentCls(x.en)}" id="rd">${words(x.en).map((w) => `<button class="w" type="button" data-w="${esc(cleanW(w))}">${esc(w)}</button>`).join(" ")}</p>${koHide(x.ko)}
       <div class="opts"><button class="btn" id="p1">🔊 듣기</button><button class="btn" id="p2">🐢 천천히</button><button class="btn" id="hl">${hlOn ? "✨ 따라가기 켜짐" : "🙈 따라가기 꺼짐"}</button></div>
       ${recHtml()}
-      <div class="opts"><button class="btn good big" id="said">따라 말했어요 <small id="n">0/2</small></button></div></div>`, { t: name0(), onBack: ctx.back });
+      <div class="opts"><button class="btn good big" id="said">따라 말했어요 <small id="n">0/${need}</small></button></div></div>`, { t: name0(), onBack: ctx.back });
     const box = app.querySelector("#rd"), hear = () => window.Karaoke.say(box, x.en, "", hlOn);
     on("#p1", hear); on("#p2", () => window.Karaoke.say(box, x.en, "slow", hlOn));
     on("#hl", (b) => { hlOn = !hlOn; b.textContent = hlOn ? "✨ 따라가기 켜짐" : "🙈 따라가기 꺼짐"; });
     on(".w", (b) => { window.Karaoke.stop(); speak([b.dataset.w]); });
-    on("#said", () => { n++; app.querySelector("#n").textContent = n + "/2"; beep(true); if (n >= 2) later(() => ctx.next(), 350); else hear(); });
+    on("#said", () => { if (n >= need) return; n++; app.querySelector("#n").textContent = n + "/" + need; beep(true); if (n >= need) later(() => ctx.next(), 350); else hear(); });
     later(hear, 250); bindRec(x);
   }
 
@@ -182,7 +192,7 @@
     const parts = x.words.map((w, k) => (k === pick.k ? `<mark id="m">____</mark>` : esc(w))).join(" ");
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
       <div class="step">② 빈칸에 알맞은 말은?</div>
-      <p class="sent">${parts}.</p>${koHide(x.ko)}
+      <p class="sent${sentCls(x.en)}">${parts}.</p>${koHide(x.ko)}
       <div class="opts">${opts.map((o) => `<button class="opt" data-w="${esc(o)}">${esc(o)}</button>`).join("")}</div>
       <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
     let solved = false;
@@ -198,20 +208,33 @@
   }
   const name0 = () => title.textContent;
 
-  // 3) 순서 맞추기
+  // 3) 순서 맞추기: 8단어 이하는 낱말 하나씩, 더 긴 문장은 덩어리(쉼표·2~4단어) 단위로 맞춰요
+  const chunksOf = (x) => {
+    const N = x.words.length; if (N <= 8) return x.words.map((w) => w);
+    const sz = N <= 12 ? 2 : N <= 16 ? 3 : 4, raw = x.en.split(/\s+/).filter((t) => cleanW(t)), segs = []; let cur = [];
+    raw.forEach((t) => { cur.push(cleanW(t)); if (/,$/.test(t)) { segs.push(cur); cur = []; } }); if (cur.length) segs.push(cur);
+    let pieces = [];
+    segs.forEach((sg) => { const n = Math.ceil(sg.length / sz); let at = 0; for (let j = 0; j < n; j++) { const len = Math.floor(sg.length / n) + (j < sg.length % n ? 1 : 0); pieces.push(sg.slice(at, at + len)); at += len; } });
+    for (let j = 0; j < pieces.length; j++) if (pieces[j].length === 1 && pieces.length > 1) {   // 낱말 하나짜리 덩어리는 옆 덩어리와 합쳐요
+      const t = j + 1 < pieces.length ? j + 1 : j - 1, a = Math.min(j, t), b = Math.max(j, t);
+      if (pieces[a].length + pieces[b].length <= sz + 1) { pieces.splice(a, 2, pieces[a].concat(pieces[b])); j = Math.max(-1, a - 1); }
+    }
+    return pieces.map((p) => p.join(" "));
+  };
   function sOrder(x, ctx) {
     const [i, tot] = ctx.pos();
-    let bank = x.words.map((w, k) => ({ w, k })), put = [], wrong = 0, over = false;
-    for (let t = 0; t < 8; t++) { const sh = shuffle(bank); bank = sh; if (sh.map((o) => o.k).join() !== x.words.map((_, k) => k).join()) break; }
+    const units = chunksOf(x), chunk = units.length !== x.words.length;
+    let bank = units.map((w, k) => ({ w, k })), put = [], wrong = 0, over = false;
+    for (let t = 0; t < 8; t++) { const sh = shuffle(bank); bank = sh; if (sh.map((o) => o.k).join() !== units.map((_, k) => k).join()) break; }
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
-      <div class="step">③ 순서대로 말을 눌러요</div>
+      <div class="step">③ 순서대로 ${chunk ? "덩어리를" : "말을"} 눌러요${chunk ? ' <small class="hint">(긴 문장은 덩어리로 맞춰요)</small>' : ""}</div>
       ${koHide(x.ko)}
-      <div class="slots" id="slots"></div><div class="bank" id="bank"></div>
+      <div class="slots${chunk ? " chunk" : ""}" id="slots"></div><div class="bank${chunk ? " chunk" : ""}" id="bank"></div>
       <div class="opts"><button class="btn big" id="nx" hidden>다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
     const draw = () => {
       app.querySelector("#slots").innerHTML = put.map((o, j) => `<button class="chip" data-j="${j}">${esc(o.w)}</button>`).join("") || `<span class="ph">여기에 순서대로</span>`;
       app.querySelector("#bank").innerHTML = bank.map((o, j) => `<button class="chip bk" data-b="${j}">${esc(o.w)}</button>`).join("");
-      on("[data-b]", (el) => { if (over) return; const o = bank.splice(+el.dataset.b, 1)[0]; put.push(o); speak([o.w]); draw(); if (!bank.length) check(); });
+      on("[data-b]", (el) => { if (over) return; const o = bank.splice(+el.dataset.b, 1)[0]; put.push(o); speak(o.w.split(" ")); draw(); if (!bank.length) check(); });
       on("[data-j]", (el) => { if (over) return; bank.push(put.splice(+el.dataset.j, 1)[0]); draw(); });
     };
     const finish = () => { over = true; const sl = app.querySelector("#slots"); sl.classList.add("ok"); beep(true); speak([x.en]); app.querySelector("#nx").hidden = false; };
@@ -219,7 +242,7 @@
       if (put.every((o, j) => o.k === j)) return finish();
       ctx.miss(); wrong++; beep(false); const sl = app.querySelector("#slots"); sl.classList.add("shake");
       later(() => {
-        if (wrong >= 3) { put = x.words.map((w, k) => ({ w, k })); bank = []; draw(); finish(); }
+        if (wrong >= 3) { put = units.map((w, k) => ({ w, k })); bank = []; draw(); finish(); }
         else { bank = put.concat(bank); put = []; draw(); }
       }, 600);
     };
@@ -232,7 +255,7 @@
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
       <div class="step">${review ? "🔁 복습" : "④ 영어로 말해 봐요"}</div>
       <p class="sent ko-big">${esc(x.ko)}</p>
-      <p class="sent" id="en" hidden>${esc(x.en)}</p>
+      <p class="sent${sentCls(x.en)}" id="en" hidden>${esc(x.en)}</p>
       <div class="opts" id="a1"><button class="btn big" id="show">🔍 정답 보기</button></div>
       <div class="opts" id="a2" hidden><button class="btn good big" id="ok">😊 말했어요!</button><button class="btn big" id="again">🔁 다시 해 볼래요</button></div>
       <div id="recwrap" hidden>${recHtml()}</div></div>`, { t: name0(), onBack: ctx.back });
@@ -291,13 +314,13 @@
   }
 
   function finishDay(D, xs, st, grew = [], extra = [], name = "", p = 0, np = 1) {
-    const hasPart = p + 1 < np, hasNext = !hasPart && DAYS.some((d) => d.day === D.day + 1);
+    const nextD = DAYS.find((d) => d.day === D.day + 1), hasPart = p + 1 < np, hasNext = !hasPart && !!nextD;
     show(`<div class="result">${mimi("happy")}<h2>Great job!</h2><div class="bigstars">${stars(st)}</div>
       <p>오늘의 문장을 외웠어요! 내일 다시 만나요 🌙</p>
       ${grewBox(grew, "💪 전에는 헷갈렸는데 이번엔 해냈어요!")}
       <div class="review">${xs.map((x) => `<button class="listen" data-s="${x.id}">🔊 ${esc(x.en)} <small>${esc(x.ko)}</small></button>`).join("")}</div>
       ${extra.length ? `<div class="opts"><button class="btn big" id="more" style="background:#4b6bfb;box-shadow:0 5px 0 #3149c4">🎮 더 해 볼까요? <small>빈칸 · 바꿔 말하기</small></button></div>` : ""}
-      <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${hasPart ? `<button class="btn good big" id="n">다음 묶음 ▶</button>` : hasNext ? `<button class="btn good big" id="n">${label({ ...D, day: D.day + 1 })} ▶</button>` : ""}</div></div>`, { t: label(D), onBack: home });
+      <div class="opts"><button class="btn big" id="h">🏠 처음으로</button>${hasPart ? `<button class="btn good big" id="n">다음 묶음 ▶</button>` : hasNext ? `<button class="btn good big" id="n">${label(nextD)} ▶</button>` : ""}</div></div>`, { t: label(D), onBack: home });
     bindGrew(grew); on("[data-s]", (el) => speak([ALL.find((y) => y.id === el.dataset.s).en]));
     on("#more", () => run(extra, name, (m, g, missed) => {
       const s = state(), t = today(); xs.forEach((x) => { if (missed.has(x.id)) s.sent[x.id] = { box: 1, next: addDays(t, INTERVALS[0]) }; });
