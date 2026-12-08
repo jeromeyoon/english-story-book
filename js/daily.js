@@ -154,7 +154,7 @@
     const [i, tot] = ctx.pos(), xs = g.sentences;
     show(`${bar(i, tot)}<div class="book">${scene(g, "big")}
       <div class="step">🎬 장면 ${esc(g.title)} <small class="hint">(문장을 누르면 소리가 나요)</small></div>
-      <div class="review">${xs.map((x, k) => `<button class="listen" data-k="${k}">🔊 ${esc(x.en)}${x.time ? ` <span class="vtime">▶ ${esc(x.time)}</span>` : ""} <small>${esc(x.ko)}</small></button>`).join("")}</div>
+      <div class="review">${xs.map((x, k) => `<button class="listen" data-k="${k}">🔊 ${esc(x.en)} <small>${esc(x.ko)}</small></button>`).join("")}</div>
       <div class="opts"><button class="btn" id="all">▶ 처음부터 이어서 듣기</button><button class="btn good big" id="nx">다음 ▶</button></div></div>`, { t: name0(), onBack: ctx.back });
     on("[data-k]", (el) => speak([xs[+el.dataset.k].en]));
     on("#all", () => speak(xs.map((x) => x.en)));
@@ -169,7 +169,7 @@
   function sListen(x, ctx) {
     let n = 0; const [i, tot] = ctx.pos(), need = x.words.length > 14 ? 1 : 2;   // 아주 긴 문장은 한 번만 따라 말해요
     show(`${bar(i, tot)}<div class="book">${scene(x, "big")}
-      <div class="step">① 함께 읽어요 <small class="hint">(단어를 누르면 소리가 나요)</small>${x.time ? `<span class="vtime" title="영상에서 나오는 대략의 시간">▶ 영상 ${esc(x.time)}</span>` : ""}</div>
+      <div class="step">① 함께 읽어요 <small class="hint">(단어를 누르면 소리가 나요)</small></div>
       <p class="sent${sentCls(x.en)}" id="rd">${words(x.en).map((w) => `<button class="w" type="button" data-w="${esc(cleanW(w))}">${esc(w)}</button>`).join(" ")}</p>${koHide(x.ko)}
       <div class="opts"><button class="btn" id="p1">🔊 듣기</button><button class="btn" id="p2">🐢 천천히</button><button class="btn" id="hl">${hlOn ? "✨ 따라가기 켜짐" : "🙈 따라가기 꺼짐"}</button></div>
       ${recHtml()}

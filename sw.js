@@ -1,4 +1,4 @@
-const CACHE = "oq-v34";
+const CACHE = "oq-v35";
 const CORE = ["./", "index.html", "play.html", "css/style.css", "css/landing.css", "js/app.js", "js/sound.js", "js/karaoke.js", "js/talk.js", "js/daily.js", "js/grammar.js", "js/stress.js", "js/stress-ui.js", "js/persist.js", "js/episodes.js", "courses/jjmikey/episodes.js", "courses/courses.js", "manifest.webmanifest", "icon.svg"];
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(CORE)).then(() => self.skipWaiting())));
 self.addEventListener("activate", e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())));

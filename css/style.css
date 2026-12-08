@@ -198,7 +198,6 @@ mark.right-ans { background: #bff0cf; color: #1f7a4a; } mark.wrong-ans { backgro
 #stressBtn .sy.s { font-weight: 900; text-decoration: underline; }
 
 /* 에피소드 교재: 문장이 나오는 영상 시간 */
-.vtime { display: inline-block; margin-left: 8px; padding: 1px 9px; border-radius: 999px; background: #fff3c4; color: #7a5a00; font-size: .8em; font-weight: 700; vertical-align: middle; }
 
 /* 레벨 교재: 레벨 구분 제목 · 긴 문장(줄바꿈, 글자 줄이기) · 덩어리 순서 맞추기 */
 .lvh { margin: 18px 4px 8px; font-size: 1.25em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
