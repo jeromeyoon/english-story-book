@@ -32,13 +32,13 @@
     var t = c.type, ep = new URLSearchParams(location.search).get("e");
     if (t === "episodes") {   // 에피소드 교재: ?e=<에피소드 id> 가 없으면 에피소드 목록, 있으면 그 에피소드를 날짜별(daily) 학습 화면으로 엽니다
       document.write('<script src="' + window.COURSE_BASE + 'episodes.js"><\/script>');
-      if (ep === "backrooms" && new URLSearchParams(location.search).get("m") === "week") {   // BACKROOMS 1주일 코스(역할극): 기록 키 oq:jjmikey-backrooms-week
-        window.EPISODE_ID = ep; window.COURSE_ID = c.id + "-" + ep + "-week";
+      if (ep === "backrooms" && new URLSearchParams(location.search).get("m") === "week") {   // BACKROOMS v3.1 코스(4주): 기록 키 oq:jjmikey-backrooms-v31
+        window.EPISODE_ID = ep; window.COURSE_ID = c.id + "-" + ep + "-v31";
         window.COURSE_BASE = "courses/" + c.id + "/episodes/" + ep + "/"; window.NO_MASCOT = true; window.HOME_URL = "play.html?c=" + encodeURIComponent(c.id);
-        c = Object.assign({}, c, { title: "BACKROOMS 7일 코스" }); window.COURSE = c;
+        c = Object.assign({}, c, { title: "BACKROOMS 4주 코스" }); window.COURSE = c;
         document.title = c.title;
         document.write('<link rel="stylesheet" href="css/week.css">');
-        ["audio.js", "course7.js", "week-audio.js"].forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
+        ["audio.js", "v31.js", "v31-audio.js"].forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
         document.write('<script src="js/persist.js"><\/script><script src="js/talk.js"><\/script><script src="js/week.js"><\/script>');
         return;
       }

@@ -19,7 +19,7 @@
 - 에피소드 추가(예: BACKROOMS, CURSED TUNNEL): ① `courses/jjmikey/episodes/<id>/data.js` 만들기(`backrooms/data.js` 를 본보기로: DAYS → scenes → 문장 `[id, en, ko, emoji, time, focus]`) ② `courses/jjmikey/episodes.js` 목록에 한 줄 + `courses/courses.js` 의 jjmikey 문장 수 갱신 ③ `node tools/gen_audio.js jjmikey/episodes/<id>` ④ `node tools/gen_manifest.js jjmikey/episodes/<id>` (그림 지시서 art/BRIEF-jjmikey.md) ⑤ `python3 tools/gen_stress.py` ⑥ `sw.js` 캐시 버전 올리기. 그림(`img/story/<씬 id>.jpg`)이 준비되면 data.js 의 `READY` 에 씬 id 를 추가하세요.
 - 학습 기록 키는 에피소드마다 `oq:jjmikey-<id>` (예전 `oq:jjmikey` 는 읽지 않고 그대로 둡니다). 옛 교재는 git 기록(커밋 63f0c5e 이전)에 남아 있어요.
 
-## BACKROOMS 7일 코스 (역할극)
-- 에피소드 고르기 화면 맨 위 카드 → `play.html?c=jjmikey&e=backrooms&m=week`. 설계는 `docs/jjmikey-course7.md`(v2.1), 코드는 `js/week.js` + `css/week.css`, 데이터는 `courses/jjmikey/episodes/backrooms/course7.js`(장면 6·줄 36·사다리 13·고르는 순간 6·복습 일정), 기록 키는 `oq:jjmikey-backrooms-week`.
-- 소리: `node tools/gen_audio_week.js` → `backrooms/week-audio/`(줄은 JJ·Mikey 목소리 `jj_`/`mikey_`, 줄의 단어별 시간표 포함) + `week-audio.js`. 기존 `backrooms/audio/`를 지우지 않아요(`gen_audio.js`를 backrooms에 다시 돌려도 week-audio는 그대로).
+## BACKROOMS 4주 코스 (v3.1: 문장 주고받기 + 사다리)
+- 에피소드 고르기 화면 맨 위 카드 → `play.html?c=jjmikey&e=backrooms&m=week`. 설계는 `docs/jjmikey-v3-plan.md`(v3.1), 코드는 `js/week.js` + `css/week.css`, 데이터는 `courses/jjmikey/episodes/backrooms/v31.js`(상황 6 · 대화 18세트(4줄) · 사다리 12 · Lv4 원문 24줄 · 점검 20줄 · 28일 일정), 기록 키는 `oq:jjmikey-backrooms-v31`(예전 7일 코스 키와 달라요).
+- 소리: `node tools/gen_audio_v31.js` → `backrooms/v31-audio/`(대화 줄은 JJ·Mikey 목소리 `jj_`/`mikey_`, 줄의 단어별 시간표 포함) + `v31-audio.js`. 기존 `backrooms/audio/`는 그대로 써요.
 - 장면 6 그림 자리: `backrooms/img/story/sc15.jpg`(Codex가 추가, 없으면 안내 판이 보여요). 말하기 판정은 1단계(소리 감지 + 아이 점검 3종 + 부모 확인)이고 음성 인식은 아직 없어요.
