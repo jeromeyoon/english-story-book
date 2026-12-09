@@ -259,7 +259,7 @@
   function stepLad(n) {
     return (next) => {
       const d = DAYS[n], [lo, hi] = B.ladRange[d.lv], ls = ladderOf(d.s);
-      show(`<div class="card1"><h2>🪜 문장 늘리기</h2><p>짧은 말에서 시작해서 한 칸씩 길게!</p><small>${ls.map((x) => esc(x.ko)).join(" · ")}</small><button class="btn good big" id="n">시작 ▶</button></div>`, { onBack: leave });
+      show(`<div class="card1"><h2>🪜 문장 늘리기</h2><p>방금 한 말을 한 칸씩 길게!</p><small>${ls.map((x) => esc(x.ko)).join(" · ")}</small><button class="btn good big" id="n">시작 ▶</button></div>`, { onBack: leave });
       $("#n").onclick = () => { let k = 0; const nx = () => { if (k >= ls.length) return next(); ladder(ls[k++], lo, hi, nx); }; nx(); };
     };
   }
@@ -360,7 +360,7 @@
     if (n === 1) D.role = null;
     S.set.lastDay = n; save();
     const steps = d.check ? [stepCheck(n), stepWeak(n)]
-      : d.lv <= 3 ? [stepIntro(n), stepR(n), stepLad(n), stepRP(n)] : [stepIntro(n), stepR(n), stepLad(n), stepL4(n)];
+      : d.lv <= 3 ? [stepIntro(n), stepR(n), stepRP(n), stepLad(n)] : [stepIntro(n), stepR(n), stepL4(n), stepLad(n)];   // 대화(문장)로 바로 시작하고, 사다리는 대화 뒤에 해요. 단어만 따로 읽는 단계는 없어요
     steps.push(() => finishDay());
     runSteps(steps);
   }
