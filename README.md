@@ -18,3 +18,8 @@
 - 구조: 교재 `jjmikey` → 에피소드(영상 1편) → **레벨 4단계**(Lv1 3~6단어 / Lv2 7~9 / Lv3 10~14 / Lv4 15+) → 상황 카드(1~2씬) → 씬(그림 1장 + 이어지는 약 4문장). 문장은 **자막에서 찾은 실제 문장**(후보 목록·제외 기준: `docs/jjmikey-leveled-sentences.md`)이고, 새로 지어내지 않아요. 문장마다 영상 시간(`time`)은 데이터에는 남기되 화면에는 표시하지 않아요. 카드 별 기록 키는 `L<레벨>-<번호>`(개편 전 `c1~c7` 기록은 지우지 않고 그대로 둠), 문장 기록은 문장 id 그대로(같은 뜻으로 바뀐 문장은 `ID_ALIAS` 로 이어받음). 긴 문장(9단어 초과)은 글자를 줄여 줄바꿈하고, 순서 맞추기는 8단어 초과부터 덩어리 단위로 해요. 씬에 `img` 가 있으면 다른 씬의 그림 파일을 다시 써요.
 - 에피소드 추가(예: BACKROOMS, CURSED TUNNEL): ① `courses/jjmikey/episodes/<id>/data.js` 만들기(`backrooms/data.js` 를 본보기로: DAYS → scenes → 문장 `[id, en, ko, emoji, time, focus]`) ② `courses/jjmikey/episodes.js` 목록에 한 줄 + `courses/courses.js` 의 jjmikey 문장 수 갱신 ③ `node tools/gen_audio.js jjmikey/episodes/<id>` ④ `node tools/gen_manifest.js jjmikey/episodes/<id>` (그림 지시서 art/BRIEF-jjmikey.md) ⑤ `python3 tools/gen_stress.py` ⑥ `sw.js` 캐시 버전 올리기. 그림(`img/story/<씬 id>.jpg`)이 준비되면 data.js 의 `READY` 에 씬 id 를 추가하세요.
 - 학습 기록 키는 에피소드마다 `oq:jjmikey-<id>` (예전 `oq:jjmikey` 는 읽지 않고 그대로 둡니다). 옛 교재는 git 기록(커밋 63f0c5e 이전)에 남아 있어요.
+
+## BACKROOMS 7일 코스 (역할극)
+- 에피소드 고르기 화면 맨 위 카드 → `play.html?c=jjmikey&e=backrooms&m=week`. 설계는 `docs/jjmikey-course7.md`(v2.1), 코드는 `js/week.js` + `css/week.css`, 데이터는 `courses/jjmikey/episodes/backrooms/course7.js`(장면 6·줄 36·사다리 13·고르는 순간 6·복습 일정), 기록 키는 `oq:jjmikey-backrooms-week`.
+- 소리: `node tools/gen_audio_week.js` → `backrooms/week-audio/`(줄은 JJ·Mikey 목소리 `jj_`/`mikey_`, 줄의 단어별 시간표 포함) + `week-audio.js`. 기존 `backrooms/audio/`를 지우지 않아요(`gen_audio.js`를 backrooms에 다시 돌려도 week-audio는 그대로).
+- 장면 6 그림 자리: `backrooms/img/story/s6-trap.jpg`(없으면 안내 판이 보여요). 말하기 판정은 1단계(소리 감지 + 아이 점검 3종 + 부모 확인)이고 음성 인식은 아직 없어요.
