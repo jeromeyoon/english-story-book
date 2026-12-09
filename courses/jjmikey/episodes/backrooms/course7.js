@@ -50,7 +50,7 @@
         ["M", "I found another one.", "다른 걸 찾았어.", "🔑➕", "31:26", 2],
         ["J", "Please work.", "제발 열려라.", "🙏🔑", "31:36", null],
         ["M", "Oh, we got it.", "오, 해냈다.", "🎉🚪", "31:41", 3]] },
-    { n: 6, title: "Trap and escape", ko: "덫을 놓고 괴물을 유인해요. 이제 탈출할 수 있어요!", art: "s6-trap", emoji: "🪤", pending: true,
+    { n: 6, title: "Trap and escape", ko: "덫을 놓고 괴물을 유인해요. 이제 탈출할 수 있어요!", art: "sc15", emoji: "🪤",
       sum: "We make a trap and we escape.", sumKo: "우리는 덫을 만들고 탈출해.", parent: "덫(trap은 '트랩', r 소리)을 놓고 괴물을 유인해요. escape는 '이스케이프'(첫 소리는 '이').",
       lines: [
         ["J", "Let's set up a trap.", "덫을 놓자.", "🪤", "58:17", 2],

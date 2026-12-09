@@ -161,7 +161,7 @@
 - 7~8단어였던 `Let's set up a trap and find out.`는 앞 조각 `Let's set up a trap.`만 줄로 쓰고, `…and find out.`는 연결어로 시작하는 조각이라 **사다리 6-a 보너스**에서만 이어 말해요. v1의 `Can we even do that?`(even 뜻 모름)는 뺐어요.
 - 줄 5 `Wow.`는 59:04 자막의 감탄이에요. 59:05에도 같은 `Wow.`가 있어서 **JJ/Mikey 어느 쪽이든 자연스러워요**(감탄 줄이라 Day 6에서 **듣고 따라만 하는 줄**).
 - 영상에서는 뒤에 "괴물을 물리쳤다(we killed the monster, 59:07)"가 나오지만, 아이용으로는 **괴물을 유인해 덫에 걸리게 하고 탈출**하는 것으로 보여 줘요. 줄 4 `It's coming.`은 괴물이 덫 쪽으로 오는 순간이에요. 이 줄과 줄 5 사이에 **고르는 순간 D6**이 들어가요(§D).
-- 줄 1·3의 `trap`(상위 2천 밖)은 그림 필수. 줄 6 `escape`는 장면 6 그림의 빛나는 출구 문으로 연결해요. **그림 자리**: `courses/jjmikey/episodes/backrooms/img/story/s6-trap.jpg`(새 그림이 이 이름으로 들어오면 자동으로 보여요. 없으면 앱이 🪤🚪 안내 판을 보여 줘요).
+- 줄 1·3의 `trap`(상위 2천 밖)은 그림 필수. 줄 6 `escape`는 장면 6 그림의 빛나는 출구 문으로 연결해요. **그림 자리**: `courses/jjmikey/episodes/backrooms/img/story/sc15.jpg`(추가됨, 앱이 자동으로 보여요).
 
 ### 줄 수·길이·확신도 요약
 

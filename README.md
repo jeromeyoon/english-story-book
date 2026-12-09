@@ -22,4 +22,4 @@
 ## BACKROOMS 7일 코스 (역할극)
 - 에피소드 고르기 화면 맨 위 카드 → `play.html?c=jjmikey&e=backrooms&m=week`. 설계는 `docs/jjmikey-course7.md`(v2.1), 코드는 `js/week.js` + `css/week.css`, 데이터는 `courses/jjmikey/episodes/backrooms/course7.js`(장면 6·줄 36·사다리 13·고르는 순간 6·복습 일정), 기록 키는 `oq:jjmikey-backrooms-week`.
 - 소리: `node tools/gen_audio_week.js` → `backrooms/week-audio/`(줄은 JJ·Mikey 목소리 `jj_`/`mikey_`, 줄의 단어별 시간표 포함) + `week-audio.js`. 기존 `backrooms/audio/`를 지우지 않아요(`gen_audio.js`를 backrooms에 다시 돌려도 week-audio는 그대로).
-- 장면 6 그림 자리: `backrooms/img/story/s6-trap.jpg`(없으면 안내 판이 보여요). 말하기 판정은 1단계(소리 감지 + 아이 점검 3종 + 부모 확인)이고 음성 인식은 아직 없어요.
+- 장면 6 그림 자리: `backrooms/img/story/sc15.jpg`(Codex가 추가, 없으면 안내 판이 보여요). 말하기 판정은 1단계(소리 감지 + 아이 점검 3종 + 부모 확인)이고 음성 인식은 아직 없어요.
