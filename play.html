@@ -42,6 +42,17 @@
         document.write('<script src="js/persist.js"><\/script><script src="js/talk.js"><\/script><script src="js/week.js"><\/script>');
         return;
       }
+      if (ep === "backrooms" && new URLSearchParams(location.search).get("m") === "fast") {   // BACKROOMS 빠른 이해(문장 은행 + 3지선다 + 간격 반복): 기록 키 oq:jjmikey-backrooms-fast
+        window.EPISODE_ID = ep; window.COURSE_ID = c.id + "-" + ep + "-fast";
+        window.COURSE_BASE = "courses/" + c.id + "/episodes/" + ep + "/"; window.NO_MASCOT = true; window.HOME_URL = "play.html?c=" + encodeURIComponent(c.id);
+        c = Object.assign({}, c, { title: "BACKROOMS 빠른 이해" }); window.COURSE = c;
+        document.title = c.title;
+        document.write('<link rel="stylesheet" href="css/week.css"><link rel="stylesheet" href="css/fast.css">');
+        if (new URLSearchParams(location.search).get("test") === "1") document.write('<script src="js/fast-test-hook.js"><\/script>');
+        ["bank/index.js", "v31.js"].forEach(function (f) { document.write('<script src="' + window.COURSE_BASE + f + '"><\/script>'); });
+        document.write('<script src="js/persist.js"><\/script><script src="js/talk.js"><\/script><script src="js/fast.js"><\/script>');
+        return;
+      }
       if (ep && /^[a-z0-9-]+$/.test(ep)) {
         window.EPISODE_ID = ep; window.COURSE_ID = c.id + "-" + ep;                    // 기록 키: oq:jjmikey-<에피소드 id> (예전 oq:jjmikey 는 읽지 않아요)
         window.COURSE_BASE = "courses/" + c.id + "/episodes/" + ep + "/";
