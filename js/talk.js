@@ -3,9 +3,9 @@
   const OK = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia && (window.AudioContext || window.webkitAudioContext));
   // opts: { onLevel(0~1), onHeard(), onNone(), onFail(), timeout(ms) } → { cancel() }
   function listen(opts) {
-    let done = false, stream = null, ctx = null, iv = null, t1 = 0;
+    let done = false, stream = null, ctx = null, iv = null, t1 = 0; const cur = { voiced: 0, bursts: 0, ms: 0 };
     const cleanup = () => { done = true; if (iv) clearInterval(iv); if (stream) stream.getTracks().forEach((t) => t.stop()); try { ctx && ctx.close(); } catch (e) {} };
-    const handle = { cancel() { if (!done) cleanup(); } };
+    const handle = { cancel() { if (!done) cleanup(); }, stats() { return { voiced: cur.voiced, bursts: cur.bursts, ms: cur.ms }; } };
     const Ctx = window.AudioContext || window.webkitAudioContext;
     try { ctx = new Ctx(); if (ctx.resume) ctx.resume(); } catch (e) { ctx = null; }   // 터치한 바로 그 순간에 만들어야 iPad 에서 동작해요
     navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }).then((s) => {
@@ -19,6 +19,7 @@
         if (t < 400) { base += rms; nb++; return; }                       // 처음 0.4초: 주변 소리 크기를 재요
         const th = Math.max(0.03, (base / Math.max(nb, 1)) * 2.5 + 0.015);
         if (opts.onLevel) opts.onLevel(Math.min(1, rms / (th * 3)));
+        cur.voiced = voiced; cur.bursts = bursts; cur.ms = Math.round(t);
         if (rms > th) { voiced += 50; quiet = 0; gap = 0; if (!inV) { inV = true; bursts++; } } else { if (voiced) quiet += 50; gap += 50; if (gap >= 150) inV = false; }
         if ((voiced >= 300 && quiet >= 700) || voiced >= 3000) finish(true);   // 말하고 잠깐 멈추면 끝
         else if (t > (opts.timeout || 9000)) finish(voiced >= 200);

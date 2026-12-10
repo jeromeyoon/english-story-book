@@ -17,7 +17,7 @@ const dflt = (t, tok) => { const k = slug(t); if (k && (tok || !old.has(k))) add
 Object.values(B.dialogs).forEach(d => d.lines.forEach(l => add((l.who === "J" ? "jj_" : "mikey_") + slug(l.en), l.en, VOICES[l.who], true)));
 B.ladders.forEach(l => l.cells.forEach(c => dflt(c.en, false)));
 Object.values(B.lv4).forEach(a => a.forEach(l => dflt(l.en, true)));
-B.check.forEach(l => dflt(l.en, true));
+B.pool.forEach(l => dflt(l.en, true));
 fs.mkdirSync(OUT, { recursive: true });
 function align(sentence, toks) {   // gen_audio.js 와 같은 규칙: 공백 단위 낱말마다 [시작, 끝] 초
   const T = toks.filter(t => /[A-Za-z0-9]/.test(t[0]) && t[1] != null && t[2] != null), out = []; let ti = 0;

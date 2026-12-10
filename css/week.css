@@ -45,3 +45,15 @@
 .wk .tabs { display: flex; gap: 6px; flex-wrap: wrap; } .wk .tabs .b2 { min-height: 40px; padding: 4px 14px; }
 .honest { position: fixed; left: 50%; bottom: 90px; transform: translate(-50%, 20px); background: #fff7d1; border-radius: 99px; padding: 10px 22px; font-weight: 800; opacity: 0; transition: .35s; z-index: 20; box-shadow: 0 4px 12px rgba(0,0,0,.15); }
 .honest.on { opacity: 1; transform: translate(-50%, 0); }
+/* v3.1 이어지는 대화 화면: 한 화면 안에 말풍선이 하나씩 나타나요 */
+.wk .dlg .art { width: min(100%, 360px, 26vh); margin: 2px auto; }
+.wk .sub2 { font-size: .85em; opacity: .8; margin: 2px 0; }
+.wk .bubs { display: grid; gap: 6px; margin: 6px auto; max-width: 520px; text-align: left; }
+.wk .bub { display: flex; gap: 10px; align-items: center; background: #fff; border-radius: 18px; padding: 6px 12px; box-shadow: 0 3px 0 rgba(0,0,0,.06); }
+.wk .bub.me { background: #fff8e1; } .wk .bub.active { outline: 4px solid var(--brand); }
+.wk .bub .en { display: block; font-size: 1.05em; } .wk .bub .ko { display: block; opacity: .65; }
+.wk .bub .av.f { background: #7e57c2; font-size: 1.2em; }
+.wk .bub.k-ind { background: #e7f9ef; } .wk .bub.k-unc { opacity: .8; }
+.wk .chips { display: grid; gap: 8px; margin: 10px auto; max-width: 420px; }
+.wk .chip { background: #fff; border-radius: 16px; padding: 10px 14px; border: 3px solid transparent; box-shadow: 0 4px 0 #cfd8e3; }
+.wk .chip.sel { border-color: #e67e22; background: #fff1e0; }

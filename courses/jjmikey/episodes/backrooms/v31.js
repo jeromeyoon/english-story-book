@@ -1696,146 +1696,726 @@
    }
   ]
  },
- "check": [
+ "pool": [
   {
    "id": "CK.0",
-   "en": "We'll have to be careful.",
-   "group": "learned",
+   "pref": 1,
+   "en": "Well, let's get to it.",
+   "ko": "자, 시작해 보자.",
+   "time": "0:28",
    "words": 5,
    "h2": 2
   },
   {
    "id": "CK.1",
-   "en": "I just have to find the exit.",
-   "group": "learned",
-   "words": 7,
-   "h2": 3
+   "pref": 1,
+   "en": "I guess we go this way.",
+   "ko": "이쪽으로 가야 하나 봐.",
+   "time": "7:29",
+   "words": 6,
+   "h2": 2
   },
   {
    "id": "CK.2",
-   "en": "So where would it go?",
-   "group": "learned",
+   "pref": 1,
+   "en": "There's a button in here.",
+   "ko": "여기 안에 버튼이 있어.",
+   "time": "14:11",
    "words": 5,
    "h2": 2
   },
   {
    "id": "CK.3",
-   "en": "I wonder where they'll lead us this time.",
-   "group": "learned",
-   "words": 8,
-   "h2": 3
-  },
-  {
-   "id": "CK.4",
-   "en": "All right, let's take a look.",
-   "group": "learned",
+   "pref": 1,
+   "en": "Yeah, let's go check it out.",
+   "ko": "응, 가서 확인해 보자.",
+   "time": "18:40",
    "words": 6,
    "h2": 2
   },
   {
-   "id": "CK.5",
-   "en": "Hm, I hope we can get away.",
-   "group": "learned",
+   "id": "CK.4",
+   "pref": 1,
+   "en": "I want to get out of here.",
+   "ko": "여기서 나가고 싶어.",
+   "time": "24:16",
    "words": 7,
    "h2": 3
   },
   {
+   "id": "CK.5",
+   "pref": 1,
+   "en": "Hmm, there's something over here, Mikey.",
+   "ko": "음, 미키, 여기 뭔가 있어.",
+   "time": "29:39",
+   "words": 6,
+   "h2": 2
+  },
+  {
    "id": "CK.6",
-   "en": "This looks like the exit.",
-   "group": "learned",
+   "pref": 1,
+   "en": "Is there something in here?",
+   "ko": "여기 안에 뭔가 있어?",
+   "time": "32:15",
    "words": 5,
    "h2": 2
   },
   {
    "id": "CK.7",
-   "en": "This is the first stage.",
-   "group": "learned",
+   "pref": 1,
+   "en": "There's a lock down here.",
+   "ko": "여기 아래에 자물쇠가 있어.",
+   "time": "36:46",
    "words": 5,
    "h2": 2
   },
   {
    "id": "CK.8",
-   "en": "That is a star shape.",
-   "group": "learned",
-   "words": 5,
+   "pref": 1,
+   "en": "Look, there's a poster over here.",
+   "ko": "봐, 여기 포스터가 있어.",
+   "time": "42:28",
+   "words": 6,
    "h2": 2
   },
   {
    "id": "CK.9",
-   "en": "Oh, should we go that way?",
-   "group": "learned",
+   "pref": 1,
+   "en": "But, there's a doll over there.",
+   "ko": "그런데 저기 인형이 있어.",
+   "time": "46:48",
    "words": 6,
    "h2": 2
   },
   {
    "id": "CK.10",
-   "en": "Mhm, I hope nothing else happens.",
-   "group": "new",
-   "words": 6,
+   "pref": 1,
+   "en": "Okay, then let's get started.",
+   "ko": "좋아, 그럼 시작하자.",
+   "time": "0:22",
+   "words": 5,
    "h2": 2
   },
   {
    "id": "CK.11",
-   "en": "At least we're back together.",
-   "group": "new",
-   "words": 5,
-   "h2": 2
+   "pref": 1,
+   "en": "I can't even tell what that's supposed to be.",
+   "ko": "저게 뭘 그린 건지 모르겠어.",
+   "time": "8:07",
+   "words": 9,
+   "h2": 3
   },
   {
    "id": "CK.12",
-   "en": "Mhm, this path is dangerous.",
-   "group": "new",
-   "words": 5,
+   "pref": 1,
+   "en": "Maybe we can crouch through here.",
+   "ko": "어쩌면 여기로 웅크리고 지나갈 수 있을지도 몰라.",
+   "time": "14:30",
+   "words": 6,
    "h2": 2
   },
   {
    "id": "CK.13",
-   "en": "In that case, I'll try cutting them in order.",
-   "group": "new",
+   "pref": 1,
+   "en": "I guess that means we can keep moving on.",
+   "ko": "계속 앞으로 가도 된다는 뜻인가 봐.",
+   "time": "19:45",
    "words": 9,
    "h2": 3
   },
   {
    "id": "CK.14",
-   "en": "There was some kind of electric wave thing behind you.",
-   "group": "new",
-   "words": 10,
-   "h2": 3
-  },
-  {
-   "id": "CK.15",
-   "en": "They went off that way.",
-   "group": "new",
-   "words": 5,
-   "h2": 2
-  },
-  {
-   "id": "CK.16",
-   "en": "It came as soon as it heard you.",
-   "group": "new",
-   "words": 8,
-   "h2": 3
-  },
-  {
-   "id": "CK.17",
-   "en": "Oh, it's the third picture.",
-   "group": "new",
-   "words": 5,
-   "h2": 2
-  },
-  {
-   "id": "CK.18",
-   "en": "There may be other hints around.",
-   "group": "new",
+   "pref": 1,
+   "en": "Hmm, let's look around the room.",
+   "ko": "음, 방을 둘러보자.",
+   "time": "24:56",
    "words": 6,
    "h2": 2
   },
   {
+   "id": "CK.15",
+   "pref": 1,
+   "en": "Let's head back to the door.",
+   "ko": "문으로 돌아가자.",
+   "time": "31:09",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.16",
+   "pref": 1,
+   "en": "Looks like there's a key here, too.",
+   "ko": "여기에도 열쇠가 있는 것 같아.",
+   "time": "37:20",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.17",
+   "pref": 1,
+   "en": "We just have to find the star button.",
+   "ko": "별 버튼만 찾으면 돼.",
+   "time": "43:05",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.18",
+   "pref": 1,
+   "en": "There's a doll sitting on this chair.",
+   "ko": "이 의자에 인형이 앉아 있어.",
+   "time": "47:37",
+   "words": 7,
+   "h2": 3
+  },
+  {
    "id": "CK.19",
-   "en": "I guess that means we can keep moving on.",
-   "group": "new",
+   "pref": 1,
+   "en": "I'll lead us to the exit.",
+   "ko": "내가 출구로 데려갈게.",
+   "time": "52:57",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.20",
+   "pref": 2,
+   "en": "This is the first stage.",
+   "ko": "여기가 첫 번째 단계야.",
+   "time": "0:25",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.21",
+   "pref": 2,
+   "en": "Let's try the next one.",
+   "ko": "다음 걸 해 보자.",
+   "time": "12:22",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.22",
+   "pref": 2,
+   "en": "Let's head back to where we spawned in.",
+   "ko": "우리가 처음 나타난 곳으로 돌아가자.",
+   "time": "15:29",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.23",
+   "pref": 2,
+   "en": "Oh, it looks like it worked.",
+   "ko": "아, 된 것 같아.",
+   "time": "23:12",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.24",
+   "pref": 2,
+   "en": "And is that a monster on the left?",
+   "ko": "그리고 왼쪽에 있는 거 괴물이야?",
+   "time": "27:40",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.25",
+   "pref": 2,
+   "en": "All right, let's see where we are now.",
+   "ko": "좋아, 지금 어디인지 보자.",
+   "time": "31:45",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.26",
+   "pref": 2,
+   "en": "Now we can move on.",
+   "ko": "이제 앞으로 갈 수 있어.",
+   "time": "38:00",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.27",
+   "pref": 2,
+   "en": "There's a door over here.",
+   "ko": "여기 문이 있어.",
+   "time": "42:43",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.28",
+   "pref": 2,
+   "en": "Look, there's a doll there.",
+   "ko": "봐, 저기 인형이 있어.",
+   "time": "47:19",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.29",
+   "pref": 2,
+   "en": "Oh, there's another one over here.",
+   "ko": "아, 여기 하나 더 있어.",
+   "time": "49:54",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.30",
+   "pref": 2,
+   "en": "Maybe it's a hint on how to escape.",
+   "ko": "어쩌면 탈출 방법을 알려 주는 힌트일지도 몰라.",
+   "time": "0:37",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.31",
+   "pref": 2,
+   "en": "Yeah, let's find them as fast as we can.",
+   "ko": "응, 최대한 빨리 찾아보자.",
+   "time": "6:11",
    "words": 9,
    "h2": 3
+  },
+  {
+   "id": "CK.32",
+   "pref": 2,
+   "en": "I thought we were done.",
+   "ko": "다 끝난 줄 알았는데.",
+   "time": "13:18",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.33",
+   "pref": 2,
+   "en": "There's something purple over there.",
+   "ko": "저기 보라색 뭔가가 있어.",
+   "time": "18:43",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.34",
+   "pref": 2,
+   "en": "All right, let's take a look.",
+   "ko": "좋아, 한번 보자.",
+   "time": "25:02",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.35",
+   "pref": 2,
+   "en": "No, this is only stage 10.",
+   "ko": "아니, 아직 10단계밖에 안 됐어.",
+   "time": "29:19",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.36",
+   "pref": 2,
+   "en": "Is this the only path?",
+   "ko": "이 길밖에 없어?",
+   "time": "36:39",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.37",
+   "pref": 2,
+   "en": "There aren't going to be any monsters here, right?",
+   "ko": "여기엔 괴물이 없겠지?",
+   "time": "41:56",
+   "words": 9,
+   "h2": 3
+  },
+  {
+   "id": "CK.38",
+   "pref": 2,
+   "en": "Let's move further in for now.",
+   "ko": "일단 더 안쪽으로 가 보자.",
+   "time": "46:34",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.39",
+   "pref": 2,
+   "en": "Hmm, well, I did it.",
+   "ko": "음, 어쨌든 내가 했어.",
+   "time": "52:46",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.40",
+   "pref": 3,
+   "en": "It's like a maze in here.",
+   "ko": "여기는 미로 같아.",
+   "time": "0:58",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.41",
+   "pref": 3,
+   "en": "It looks like there's another poster.",
+   "ko": "포스터가 또 있는 것 같아.",
+   "time": "10:59",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.42",
+   "pref": 3,
+   "en": "But where could the exit be?",
+   "ko": "그런데 출구가 어디 있을까?",
+   "time": "15:56",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.43",
+   "pref": 3,
+   "en": "So where would it go?",
+   "ko": "그럼 이건 어디로 갈까?",
+   "time": "23:26",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.44",
+   "pref": 3,
+   "en": "It looks like a locker.",
+   "ko": "사물함 같아.",
+   "time": "29:42",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.45",
+   "pref": 3,
+   "en": "This place looks dangerous, so be careful.",
+   "ko": "여기 위험해 보여, 그러니까 조심해.",
+   "time": "36:04",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.46",
+   "pref": 3,
+   "en": "Is the exit this way?",
+   "ko": "출구가 이쪽이야?",
+   "time": "40:44",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.47",
+   "pref": 3,
+   "en": "That is a star shape.",
+   "ko": "저건 별 모양이야.",
+   "time": "43:55",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.48",
+   "pref": 3,
+   "en": "Is it in this room, Mikey?",
+   "ko": "미키, 이 방에 있어?",
+   "time": "33:31",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.49",
+   "pref": 3,
+   "en": "Do you think it could be on these shelves?",
+   "ko": "이 선반에 있을까?",
+   "time": "51:12",
+   "words": 9,
+   "h2": 3
+  },
+  {
+   "id": "CK.50",
+   "pref": 3,
+   "en": "Maybe we can escape through here.",
+   "ko": "어쩌면 여기로 탈출할 수 있을지도 몰라.",
+   "time": "3:16",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.51",
+   "pref": 3,
+   "en": "I thought there weren't any monsters here.",
+   "ko": "여기엔 괴물이 없는 줄 알았는데.",
+   "time": "5:31",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.52",
+   "pref": 3,
+   "en": "Let's go find the other two.",
+   "ko": "나머지 두 개를 찾으러 가자.",
+   "time": "12:05",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.53",
+   "pref": 3,
+   "en": "Skin walkers are monsters that transform to trick you.",
+   "ko": "스킨워커는 변신해서 속이는 괴물이야.",
+   "time": "18:04",
+   "words": 9,
+   "h2": 3
+  },
+  {
+   "id": "CK.54",
+   "pref": 3,
+   "en": "All right, let's input these.",
+   "ko": "좋아, 이걸 입력하자.",
+   "time": "22:45",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.55",
+   "pref": 3,
+   "en": "I wonder if we're trapped in this library.",
+   "ko": "우리가 이 도서관에 갇힌 걸까?",
+   "time": "27:09",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.56",
+   "pref": 3,
+   "en": "I think we need to input the correct colors.",
+   "ko": "맞는 색깔을 입력해야 하는 것 같아.",
+   "time": "32:06",
+   "words": 9,
+   "h2": 3
+  },
+  {
+   "id": "CK.57",
+   "pref": 3,
+   "en": "Oh, and we're able to take it.",
+   "ko": "아, 그리고 이걸 가져갈 수 있어.",
+   "time": "40:02",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.58",
+   "pref": 3,
+   "en": "There are even slides and everything.",
+   "ko": "미끄럼틀이랑 별게 다 있어.",
+   "time": "44:10",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.59",
+   "pref": 3,
+   "en": "Did that really stop the monster from attacking?",
+   "ko": "그게 정말 괴물이 공격하는 걸 막았을까?",
+   "time": "53:31",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.60",
+   "pref": 4,
+   "en": "This place is so huge.",
+   "ko": "여기 정말 커.",
+   "time": "1:04",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.61",
+   "pref": 4,
+   "en": "What did I do wrong?",
+   "ko": "내가 뭘 잘못했지?",
+   "time": "10:22",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.62",
+   "pref": 4,
+   "en": "Are we going the right way?",
+   "ko": "우리 제대로 가고 있는 거야?",
+   "time": "16:13",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.63",
+   "pref": 4,
+   "en": "Let's go back to the computer.",
+   "ko": "컴퓨터로 돌아가자.",
+   "time": "22:42",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.64",
+   "pref": 4,
+   "en": "Ugh, we need to get out of here.",
+   "ko": "으, 여기서 나가야 해.",
+   "time": "29:31",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.65",
+   "pref": 4,
+   "en": "Where should we go from here?",
+   "ko": "여기서 어디로 가야 할까?",
+   "time": "35:46",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.66",
+   "pref": 4,
+   "en": "You mean the exit is over here?",
+   "ko": "출구가 여기 있다는 말이야?",
+   "time": "40:48",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.67",
+   "pref": 4,
+   "en": "Isn't this the star-shaped button?",
+   "ko": "이거 별 모양 버튼 아니야?",
+   "time": "43:52",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.68",
+   "pref": 4,
+   "en": "Oh, look, Mikey, the door's open.",
+   "ko": "아, 봐, 미키, 문이 열렸어.",
+   "time": "48:13",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.69",
+   "pref": 4,
+   "en": "We managed to find our way back.",
+   "ko": "간신히 돌아가는 길을 찾았어.",
+   "time": "51:51",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.70",
+   "pref": 4,
+   "en": "Yeah, nothing seems out of place yet.",
+   "ko": "응, 아직은 이상한 게 없어 보여.",
+   "time": "1:12",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.71",
+   "pref": 4,
+   "en": "You found the third valve?",
+   "ko": "세 번째 밸브를 찾았어?",
+   "time": "5:15",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.72",
+   "pref": 4,
+   "en": "And a big ear with a check mark.",
+   "ko": "그리고 체크 표시가 있는 큰 귀.",
+   "time": "9:38",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.73",
+   "pref": 4,
+   "en": "Is that a nervous person walking through the cave?",
+   "ko": "저건 동굴을 걸어가는 겁먹은 사람이야?",
+   "time": "17:07",
+   "words": 9,
+   "h2": 3
+  },
+  {
+   "id": "CK.74",
+   "pref": 4,
+   "en": "We have three colors so far.",
+   "ko": "지금까지 색깔 세 개를 찾았어.",
+   "time": "22:06",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.75",
+   "pref": 4,
+   "en": "I think they mean yes or no.",
+   "ko": "예와 아니오라는 뜻인 것 같아.",
+   "time": "26:31",
+   "words": 7,
+   "h2": 3
+  },
+  {
+   "id": "CK.76",
+   "pref": 4,
+   "en": "This stage has fake doors?",
+   "ko": "이 단계에는 가짜 문이 있어?",
+   "time": "30:51",
+   "words": 5,
+   "h2": 2
+  },
+  {
+   "id": "CK.77",
+   "pref": 4,
+   "en": "I don't know what's going on.",
+   "ko": "무슨 일인지 모르겠어.",
+   "time": "36:12",
+   "words": 6,
+   "h2": 2
+  },
+  {
+   "id": "CK.78",
+   "pref": 4,
+   "en": "But I'm sure we can ignore this poster.",
+   "ko": "그래도 이 포스터는 무시해도 될 거야.",
+   "time": "43:02",
+   "words": 8,
+   "h2": 3
+  },
+  {
+   "id": "CK.79",
+   "pref": 4,
+   "en": "Let's just cut them at random.",
+   "ko": "그냥 아무거나 잘라 보자.",
+   "time": "52:05",
+   "words": 6,
+   "h2": 2
   }
  ],
  "days": [
@@ -1844,224 +2424,196 @@
    "lv": 1,
    "s": "A",
    "check": false,
-   "words": 17,
-   "rate": 2.6
+   "words": 17
   },
   {
    "n": 2,
    "lv": 1,
    "s": "B",
    "check": false,
-   "words": 26,
-   "rate": 5.6
+   "words": 26
   },
   {
    "n": 3,
    "lv": 1,
    "s": "C",
    "check": false,
-   "words": 36,
-   "rate": 11.3
+   "words": 36
   },
   {
    "n": 4,
    "lv": 1,
    "s": "D",
    "check": false,
-   "words": 46,
-   "rate": 13.0
+   "words": 46
   },
   {
    "n": 5,
    "lv": 1,
    "s": "E",
    "check": false,
-   "words": 54,
-   "rate": 21.6
+   "words": 54
   },
   {
    "n": 6,
    "lv": 1,
    "s": "F",
    "check": false,
-   "words": 71,
-   "rate": 24.3
+   "words": 71
   },
   {
    "n": 7,
    "lv": 1,
    "s": null,
    "check": true,
-   "words": 71,
-   "rate": null
+   "words": 71
   },
   {
    "n": 8,
    "lv": 2,
    "s": "A",
    "check": false,
-   "words": 79,
-   "rate": 26.4
+   "words": 79
   },
   {
    "n": 9,
    "lv": 2,
    "s": "B",
    "check": false,
-   "words": 89,
-   "rate": 31.4
+   "words": 89
   },
   {
    "n": 10,
    "lv": 2,
    "s": "C",
    "check": false,
-   "words": 96,
-   "rate": 33.1
+   "words": 96
   },
   {
    "n": 11,
    "lv": 2,
    "s": "D",
    "check": false,
-   "words": 106,
-   "rate": 35.8
+   "words": 106
   },
   {
    "n": 12,
    "lv": 2,
    "s": "E",
    "check": false,
-   "words": 112,
-   "rate": 36.8
+   "words": 112
   },
   {
    "n": 13,
    "lv": 2,
    "s": "F",
    "check": false,
-   "words": 116,
-   "rate": 37.0
+   "words": 116
   },
   {
    "n": 14,
    "lv": 2,
    "s": null,
    "check": true,
-   "words": 116,
-   "rate": null
+   "words": 116
   },
   {
    "n": 15,
    "lv": 3,
    "s": "A",
    "check": false,
-   "words": 118,
-   "rate": 37.2
+   "words": 118
   },
   {
    "n": 16,
    "lv": 3,
    "s": "B",
    "check": false,
-   "words": 122,
-   "rate": 38.0
+   "words": 122
   },
   {
    "n": 17,
    "lv": 3,
    "s": "C",
    "check": false,
-   "words": 135,
-   "rate": 40.8
+   "words": 135
   },
   {
    "n": 18,
    "lv": 3,
    "s": "D",
    "check": false,
-   "words": 139,
-   "rate": 41.5
+   "words": 139
   },
   {
    "n": 19,
    "lv": 3,
    "s": "E",
    "check": false,
-   "words": 148,
-   "rate": 44.2
+   "words": 148
   },
   {
    "n": 20,
    "lv": 3,
    "s": "F",
    "check": false,
-   "words": 156,
-   "rate": 45.9
+   "words": 156
   },
   {
    "n": 21,
    "lv": 3,
    "s": null,
    "check": true,
-   "words": 156,
-   "rate": null
+   "words": 156
   },
   {
    "n": 22,
    "lv": 4,
    "s": "A",
    "check": false,
-   "words": 163,
-   "rate": 46.2
+   "words": 163
   },
   {
    "n": 23,
    "lv": 4,
    "s": "B",
    "check": false,
-   "words": 172,
-   "rate": 47.6
+   "words": 172
   },
   {
    "n": 24,
    "lv": 4,
    "s": "C",
    "check": false,
-   "words": 179,
-   "rate": 51.2
+   "words": 179
   },
   {
    "n": 25,
    "lv": 4,
    "s": "D",
    "check": false,
-   "words": 179,
-   "rate": 51.2
+   "words": 179
   },
   {
    "n": 26,
    "lv": 4,
    "s": "E",
    "check": false,
-   "words": 188,
-   "rate": 52.4
+   "words": 188
   },
   {
    "n": 27,
    "lv": 4,
    "s": "F",
    "check": false,
-   "words": 196,
-   "rate": 53.3
+   "words": 196
   },
   {
    "n": 28,
    "lv": 4,
    "s": null,
    "check": true,
-   "words": 196,
-   "rate": null
+   "words": 196
   }
  ],
  "artDir": "img/story/",
@@ -2071,11 +2623,11 @@
    2
   ],
   "2": [
-   2,
+   3,
    3
   ],
   "3": [
-   3,
+   4,
    4
   ],
   "4": [

@@ -20,6 +20,6 @@
 - 학습 기록 키는 에피소드마다 `oq:jjmikey-<id>` (예전 `oq:jjmikey` 는 읽지 않고 그대로 둡니다). 옛 교재는 git 기록(커밋 63f0c5e 이전)에 남아 있어요.
 
 ## BACKROOMS 4주 코스 (v3.1: 문장 주고받기 + 사다리)
-- 에피소드 고르기 화면 맨 위 카드 → `play.html?c=jjmikey&e=backrooms&m=week`. 설계는 `docs/jjmikey-v3-plan.md`(v3.1), 코드는 `js/week.js` + `css/week.css`, 데이터는 `courses/jjmikey/episodes/backrooms/v31.js`(상황 6 · 대화 18세트(4줄) · 사다리 12 · Lv4 원문 24줄 · 점검 20줄 · 28일 일정), 기록 키는 `oq:jjmikey-backrooms-v31`(예전 7일 코스 키와 달라요).
+- 에피소드 고르기 화면 맨 위 카드 → `play.html?c=jjmikey&e=backrooms&m=week`. 설계는 `docs/jjmikey-v3-plan.md`(v3.1), 코드는 `js/week.js` + `css/week.css`, 데이터는 `courses/jjmikey/episodes/backrooms/v31.js`(상황 6 · 대화 18세트(4줄) · 사다리 12 · Lv4 원문 24줄 · 점검 문항 풀 80줄(7일마다 새 20줄) · 28일 일정), 기록 키는 `oq:jjmikey-backrooms-v31`(예전 7일 코스 키와 달라요).
 - 소리: `node tools/gen_audio_v31.js` → `backrooms/v31-audio/`(대화 줄은 JJ·Mikey 목소리 `jj_`/`mikey_`, 줄의 단어별 시간표 포함) + `v31-audio.js`. 기존 `backrooms/audio/`는 그대로 써요.
-- 장면 6 그림 자리: `backrooms/img/story/sc15.jpg`(Codex가 추가, 없으면 안내 판이 보여요). 말하기 판정은 1단계(소리 감지 + 아이 점검 3종 + 부모 확인)이고 음성 인식은 아직 없어요.
+- 장면 6 그림 자리: `backrooms/img/story/sc15.jpg`(Codex가 추가, 없으면 안내 판이 보여요). 말하기 판정은 소리 감지만 해요(음성 인식 없음). 성공 기록은 모방 완료 / 글자·정답 도움 / 독립 회상 / 미확인 넷으로 나누고, 복습은 학습일 기준 전날 2줄 + 3일 전 1줄 + 7일 전 1줄(최대 4줄)이에요. 줄 이해율 숫자는 `python3 tools/line_rate.py --vtt <자막.vtt>`로 다시 계산해요(‘단어 지식 상한 추정’, 80%/90% 기준).
