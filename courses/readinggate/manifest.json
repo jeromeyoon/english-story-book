@@ -12,8 +12,8 @@
    "missing": 0
   },
   "story": {
-   "total": 33,
-   "missing": 5
+   "total": 38,
+   "missing": 10
   }
  },
  "items": [
@@ -406,6 +406,61 @@
     "They shout with joy. (그들은 기뻐서 소리쳐요.)"
    ],
    "placeholder": "🎉",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d9-1.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a calm sunny pond with reeds where a family of yellow ducks lives, a friendly farm nearby; the same ducks in every picture (simple round faces, flat style); an information story, separate from the others. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: A yellow duck swimming on a calm blue pond in the front while another duck flaps its wings flying above the reeds into a bright sky",
+   "dialogue": [
+    "Ducks can swim and fly. (오리는 헤엄치고 날 수 있어요.)"
+   ],
+   "placeholder": "🦆",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d9-2.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a calm sunny pond with reeds where a family of yellow ducks lives, a friendly farm nearby; the same ducks in every picture (simple round faces, flat style); an information story, separate from the others. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: A duck diving head-first into the pond with its tail and feet sticking up out of the water, a small fish swimming just below it, splashes around",
+   "dialogue": [
+    "They dive to catch fish. (그들은 물고기를 잡으려고 물속으로 뛰어들어요.)"
+   ],
+   "placeholder": "🐟",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d9-3.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a calm sunny pond with reeds where a family of yellow ducks lives, a friendly farm nearby; the same ducks in every picture (simple round faces, flat style); an information story, separate from the others. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: A close-up of a duck's orange webbed feet paddling under clear pond water, with a small spider web drawn lightly next to it for comparison",
+   "dialogue": [
+    "Their feet look like webs. (그들의 발은 거미줄 같아 보여요.)"
+   ],
+   "placeholder": "🦶",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d9-4.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a calm sunny pond with reeds where a family of yellow ducks lives, a friendly farm nearby; the same ducks in every picture (simple round faces, flat style); an information story, separate from the others. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: A duck gliding fast across the pond, its webbed feet pushing the water behind it, a small wave trailing behind and a happy smile on its face",
+   "dialogue": [
+    "They help ducks swim. (그것들은 오리가 헤엄치는 것을 도와요.)"
+   ],
+   "placeholder": "🏊",
+   "done": false
+  },
+  {
+   "kind": "story",
+   "file": "story/d9-5.png",
+   "size": "1024x768",
+   "desc": "Comic panel (4:3, full background, no text, keep top 30% calm) set in a calm sunny pond with reeds where a family of yellow ducks lives, a friendly farm nearby; the same ducks in every picture (simple round faces, flat style); an information story, separate from the others. Mimi (child bunny) and, if natural, Mom bunny. Show this sentence clearly: A friendly farm scene where a farmer family holds a basket with eggs, a soft pillow stuffed with white feathers and a plate of cooked duck meat on a table, a duck standing proudly nearby",
+   "dialogue": [
+    "They provide us with meat, eggs, and feathers. (그들은 우리에게 고기와 알과 깃털을 줘요.)"
+   ],
+   "placeholder": "🥚",
    "done": false
   }
  ]
